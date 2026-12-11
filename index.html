@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color:#FAF8F4">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#131e36">
+  <title>Donny Deutsch · Tokyo, Hakone &amp; Kyoto · December 2026 · Happy Camper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Palette hardcoded as hex throughout (iOS Safari var() safety). */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%;height:100%;background-color:#FAF8F4}
+    body{font-family:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background-color:#FAF8F4;color:#141B2D;line-height:1.55;-webkit-font-smoothing:antialiased;height:100%;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    input{font-family:inherit}
+
+    /* ── HEADER ── */
+    #app-header{position:fixed;top:0;left:0;right:0;z-index:9999;background-color:#131e36;background-image:linear-gradient(160deg,#131e36 0%,#1a2848 100%);border-bottom:1px solid rgba(255,255,255,.08)}
+    .hdr-top{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 2px 14px}
+    .hdr-left{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .hdr-dest{font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;font-weight:400;letter-spacing:.4px;color:#FFFFFF;white-space:nowrap}
+    .hdr-hc{font-size:8px;color:rgba(255,255,255,.45);letter-spacing:.8px;text-transform:uppercase;margin-top:1px}
+    .hdr-ver{display:inline-block;margin-left:6px;font-size:9px;font-weight:600;letter-spacing:.06em;color:#131e36;background-color:#c8627c;border-radius:4px;padding:0 5px;vertical-align:1px}
+    .hdr-names{text-align:center;padding:0 14px 7px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .hdr-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,5vw,34px);font-weight:300;letter-spacing:.4px;color:#FFFFFF;line-height:1.15}
+    .hdr-name2{font-size:clamp(9px,1.8vw,11px);color:rgba(255,255,255,.5);letter-spacing:1.4px;text-transform:uppercase;margin-top:3px}
+    .hdr-chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+    .hdr-chip{font-size:10px;font-weight:500;color:#FFFFFF;background-color:rgba(200,98,124,.22);border:1px solid rgba(200,98,124,.45);border-radius:20px;padding:2px 9px;white-space:nowrap}
+    .hdr-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    #jst-clock{font-family:'SF Mono',Menlo,monospace;font-size:12px;font-weight:300;letter-spacing:1px;color:#FFFFFF;display:block;text-align:right;white-space:nowrap}
+    #trip-day-label{font-size:8px;color:rgba(255,255,255,.45);letter-spacing:.4px;margin-top:1px;display:block;text-align:right;white-space:nowrap}
+
+    /* ── FAMILY SWITCH ── */
+    .fam-switch{display:flex;justify-content:center;gap:4px;margin:7px auto 0;background-color:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:3px;width:max-content;max-width:100%}
+    .fam-switch button{border:none;border-radius:99px;padding:5px 13px;font-size:10.5px;font-weight:600;letter-spacing:.5px;min-height:30px;background-color:transparent!important;color:rgba(255,255,255,.6)!important}
+    .fam-switch button.on{background-color:#c8627c!important;color:#FFFFFF!important}
+
+    /* ── TAB NAV ── */
+    .tab-nav{display:flex;border-top:1px solid rgba(255,255,255,.07);overflow-x:auto;scrollbar-width:none;background-color:#131e36}
+    .tab-nav::-webkit-scrollbar{display:none}
+    .tab-btn{flex-shrink:0;background-color:transparent!important;border:none;border-bottom:2px solid transparent;color:rgba(255,255,255,.5)!important;font-size:10.5px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:10px 13px 8px;white-space:nowrap;min-height:40px}
+    .tab-btn.active{color:#E79AAE!important;border-bottom-color:#c8627c!important}
+
+    /* ── MAIN ── */
+    #main-content{overflow-y:auto;-webkit-overflow-scrolling:touch;height:100vh;background-color:#FAF8F4}
+    .tab-panel{display:none;padding:14px 14px 80px;background-color:#FAF8F4;animation:panelFade .22s ease both}
+    .tab-panel.active{display:block}
+    @keyframes panelFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ── WELCOME (who is viewing) ── */
+    .welcome{position:fixed;inset:0;z-index:100001;background-color:#0c1426;background-image:linear-gradient(160deg,#131e36 0%,#0c1426 100%);display:none;align-items:center;justify-content:center;padding:24px}
+    .welcome.active{display:flex}
+    .welcome-box{max-width:420px;width:100%;text-align:center;color:#FFFFFF}
+    .welcome-kana{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:13px;color:#E79AAE;letter-spacing:1px}
+    .welcome h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:34px;margin:8px 0 6px;line-height:1.1}
+    .welcome p{font-size:13px;color:rgba(255,255,255,.65);margin-bottom:22px}
+    .welcome-btn{display:block;width:100%;margin-bottom:10px;padding:15px 16px;border-radius:14px;text-align:left;border:1px solid rgba(255,255,255,.16)!important;background-color:rgba(255,255,255,.06)!important;color:#FFFFFF!important;min-height:60px}
+    .welcome-btn strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:500}
+    .welcome-btn span{font-size:11.5px;color:rgba(255,255,255,.6)}
+    .welcome-btn.both{border-color:rgba(200,98,124,.55)!important;background-color:rgba(200,98,124,.16)!important}
+    .welcome-foot{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:8px}
+
+    /* ── BANNER ── */
+    .trip-banner,.disc-banner{background-color:#131e36;background-image:linear-gradient(135deg,#1a2848 0%,#131e36 60%,#0c1426 100%);border-radius:18px;padding:22px 20px 20px;margin-bottom:14px;color:#FFFFFF;position:relative;overflow:hidden}
+    .trip-banner::after{content:'';position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(200,98,124,.28) 0%,rgba(200,98,124,0) 70%)}
+    .trip-banner-kana{font-family:'Cormorant Garamond',Georgia,serif;font-size:12px;font-style:italic;opacity:.6;letter-spacing:1px;margin-bottom:4px}
+    .trip-banner h2,.disc-banner h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:300;letter-spacing:1px;margin-bottom:4px}
+    .banner-dates{font-size:13px;opacity:.75}
+    .disc-banner p{font-size:12px;opacity:.65}
+    .banner-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:1}
+    .banner-chip{background-color:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:4px 10px;font-size:11px}
+    .banner-chip.rose{background-color:rgba(200,98,124,.25);border-color:rgba(200,98,124,.5)}
+
+    /* ── OVERVIEW STRIP ── */
+    .ov-card{background-color:#FFFFFF;border-radius:18px;border:1px solid #ECEEF4;box-shadow:0 2px 12px rgba(19,30,54,.09);padding:14px 12px 12px;margin-bottom:12px}
+    .ov-strip{display:flex;gap:4px;justify-content:space-between}
+    .ov-day{flex:1;min-width:0;text-align:center;background-color:transparent!important;border:none;padding:0}
+    .ov-dot{width:22px;height:22px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:600;color:#FFFFFF}
+    .ov-dot.together{background-color:#3E7D57}
+    .ov-dot.split{background-color:#D09A2C}
+    .ov-dot.apart{background-color:#8A94A8}
+    .ov-dot.solo{background-color:#c8627c}
+    .ov-dot.today{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #131e36}
+    .ov-lbl{font-size:8.5px;color:#7A869E;letter-spacing:.2px;white-space:nowrap;overflow:hidden}
+    .ov-legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:10px;font-size:10.5px;color:#55607A}
+    .ov-legend span{display:inline-flex;align-items:center;gap:5px}
+    .ov-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+    /* ── ROUTE ── */
+    .route-card{background-color:#FFFFFF;border-radius:18px;border:1px solid #ECEEF4;box-shadow:0 2px 12px rgba(19,30,54,.09);padding:12px 14px 8px;margin-bottom:12px}
+    .route-fam{font-size:9.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;padding:6px 0 2px}
+    .route-fam.L{color:#A84862}.route-fam.M{color:#2E5C8A}
+    .route-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #F1F2F6}
+    .route-row:last-child{border-bottom:none}
+    .route-dates{width:92px;flex-shrink:0;font-size:10.5px;font-weight:600;color:#7A869E;letter-spacing:.3px;text-transform:uppercase}
+    .route-city{font-size:13.5px;font-weight:600;color:#141B2D}
+    .route-hotel{font-size:11px;color:#55607A}
+
+    /* ── SECTION BADGES ── */
+    .section-label{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:#7A869E;padding:10px 2px 7px}
+    .sec-num{width:22px;height:22px;border-radius:50%;background-color:#c8627c;color:#FFFFFF;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;letter-spacing:0;flex-shrink:0}
+
+    /* ── LEGEND ── */
+    .booking-legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 14px;background-color:#FFFFFF;border-radius:12px;margin-bottom:10px;border:1px solid #ECEEF4}
+    .bl-item{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#55607A;font-weight:500}
+    .bl-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+    .bl-dot.confirmed{background-color:#D9EAD3;border:1px solid rgba(27,94,32,.35)}
+    .bl-dot.requested{background-color:#9EEFF5;border:1px solid rgba(0,77,86,.35)}
+    .bl-dot.walk-in{background-color:#FFF2CC;border:1px solid rgba(107,80,0,.35)}
+    .bl-dot.self-booked{background-color:#F4CCCC;border:1px solid rgba(123,26,26,.35)}
+    .bl-dot.suggestion{background-color:#BBDEFB;border:1px solid rgba(13,60,110,.35)}
+    .bl-dot.pending{background-color:#ECEFF1;border:1px solid rgba(84,110,122,.35)}
+
+    /* ── DAY CARDS ── */
+    .day-card{background-color:#FFFFFF;border-radius:18px;margin-bottom:10px;box-shadow:0 2px 12px rgba(19,30,54,.09),0 1px 3px rgba(19,30,54,.05);overflow:hidden;border:1px solid #ECEEF4;animation:cardIn .28s ease both}
+    @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .day-card.is-today{border-color:#c8627c;box-shadow:0 0 0 1.5px #c8627c,0 2px 12px rgba(19,30,54,.10)}
+    .day-card.is-past{opacity:.6}
+    .day-header{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background-color:#FFFFFF}
+    .day-num{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background-color:#EEF0F6;color:#55607A}
+    .day-card.is-today .day-num{background-color:#c8627c;color:#FFFFFF}
+    .day-card.has-feature .day-num{background-color:#FBEFF2;color:#A84862;border:1px solid rgba(200,98,124,.35)}
+    .day-header-info{flex:1;min-width:0}
+    .day-name{font-size:15px;font-weight:600;color:#141B2D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .day-sub{font-size:11px;color:#7A869E;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .day-city-badge{font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:5px;background-color:#E9EDF7;color:#1a2848}
+    .day-city-badge.r-kansai{background-color:#F6ECE2;color:#7A4A1E}
+    .day-city-badge.r-hakone{background-color:#E6EEF2;color:#2F5566}
+    .day-city-badge.r-snow{background-color:#E6F1F8;color:#1F5A7A}
+    .day-city-badge.r-mountain{background-color:#EDEAF6;color:#4B3F7A}
+    .mode-pill{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px}
+    .mode-pill.together{background-color:#E7F2EA;color:#2F6B48;border:1px solid rgba(62,125,87,.25)}
+    .mode-pill.split{background-color:#FBF1DE;color:#8A5E12;border:1px solid rgba(208,154,44,.3)}
+    .mode-pill.apart{background-color:#EEF0F4;color:#55607A;border:1px solid rgba(138,148,168,.3)}
+    .today-pill{font-size:10px;font-weight:700;background-color:#c8627c;color:#FFFFFF;padding:2px 8px;border-radius:20px}
+    .occasion-pill{font-size:10px;font-weight:600;background-color:#FFF6E0;color:#8A5E12;padding:2px 8px;border-radius:20px;border:1px solid rgba(176,124,34,.25)}
+    .day-chevron{color:#9AA4B8;font-size:14px;flex-shrink:0;transition:transform .25s cubic-bezier(.4,0,.2,1)}
+    .day-card.open .day-chevron{transform:rotate(180deg)}
+    .day-body{max-height:0;overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1);background-color:#FFFFFF}
+    .day-card.open .day-body{max-height:14000px}
+    .day-body-inner{padding:0 16px 16px;background-color:#FFFFFF}
+    .day-headline{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:500;color:#141B2D;margin:0 0 10px;line-height:1.25}
+
+    .hotel-bar{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 13px;margin-bottom:8px;background-color:#EEF1F8;border-left:3px solid #1a2848}
+    .hotel-bar.L{border-left-color:#c8627c}.hotel-bar.M{border-left-color:#2E5C8A}
+    .hotel-bar.none{background-color:#F3F5F7;border-left-color:#90A4AE}
+    .hb-fam{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7A869E}
+    .hb-name{font-size:12.5px;font-weight:600;color:#131e36}
+    .hb-detail{font-size:11px;color:#3A4866;margin-top:1px}
+    .hb-link{font-size:11px;font-weight:500;flex-shrink:0;color:#131e36!important;background-color:#FFFFFF!important;border:1px solid #D6DCE8!important;border-radius:8px;padding:6px 10px}
+    .hb-links{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+    .day-note-bar{background-color:#F7F3EE;border-radius:12px;border-left:3px solid #c8627c;padding:10px 13px;font-size:12.5px;color:#2A3450;line-height:1.6;margin:4px 0 12px}
+    .other-fam{background-color:#F3F5F9;border-radius:12px;padding:9px 13px;font-size:12px;color:#3A4866;line-height:1.5;margin-bottom:12px;border:1px dashed #C9D2E2}
+    .other-fam strong{color:#131e36}
+    .checklist-link{display:flex;align-items:center;gap:8px;background-color:#FDF1F4;border-radius:12px;border:1px solid rgba(200,98,124,.25);padding:10px 13px;margin-top:4px;font-size:12px;color:#7E2F45;font-weight:500;width:100%;text-align:left}
+
+    .weather-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .weather-widget{flex:1 1 220px;display:flex;align-items:center;gap:10px;background-color:#FBF6EC;border-radius:12px;border:1px solid rgba(176,124,34,.15);padding:10px 13px}
+    .wx-icon{font-size:26px}.wx-info{flex:1}.wx-temp{font-size:14px;font-weight:600;color:#141B2D}.wx-desc{font-size:11px;color:#55607A;margin-top:2px}.wx-rain{font-size:12px;font-weight:500;color:#1D6FAD;flex-shrink:0}
+
+    /* ── TIMELINE ── */
+    .timeline{position:relative;padding-left:86px}
+    .stop-item{position:relative;margin-bottom:14px}
+    .stop-item::after{content:'';position:absolute;left:-16px;top:29px;bottom:-14px;width:2px;background-color:#E2E6EF;z-index:1}
+    .stop-item:last-child::after{display:none}
+    .stop-time{position:absolute;left:-86px;top:10px;width:52px;text-align:right;font-size:10.5px;font-weight:600;color:#7A869E;line-height:1.3;white-space:normal;overflow-wrap:break-word}
+    .stop-dot{position:absolute;left:-25px;top:9px;width:18px;height:18px;border-radius:50%;border:2.5px solid #ccc;background-color:#FFFFFF;z-index:2}
+    .stop-dot.t-restaurant{border-color:#c8627c;background-color:#FBEFF2}
+    .stop-dot.t-activity{border-color:#6650CC;background-color:#EEE8FF}
+    .stop-dot.t-transport{border-color:#1a2848;background-color:#EEF1F8}
+    .stop-dot.t-hotel{border-color:#2E7D32;background-color:#E8F5E9}
+    .stop-dot.t-flight{border-color:#0277BD;background-color:#E1F5FE}
+    .stop-dot.t-pending{border-color:#78909C;background-color:#ECEFF1}
+    .meet-marker{position:relative;margin:4px 0 16px;padding:8px 12px;border-radius:10px;background-color:#E7F2EA;color:#2F6B48;font-size:11.5px;font-weight:600;border:1px solid rgba(62,125,87,.25)}
+    .stop-card{background-color:#FAF8F4;border-radius:12px;border:1px solid #ECEEF4;padding:11px 13px}
+    .stop-card.lane-L{border-left:3px solid #c8627c}
+    .stop-card.lane-M{border-left:3px solid #2E5C8A}
+    .stop-card.is-pending{background-color:#F5F6F8;border-color:rgba(96,125,139,.18);border-style:dashed}
+    .stop-card.is-feature{background-color:#FFFFFF;border-color:rgba(200,98,124,.3);box-shadow:0 1px 8px rgba(200,98,124,.08)}
+    .stop-card.is-feature.lane-L{border-left:3px solid #c8627c}
+    .stop-card.is-feature.lane-M{border-left:3px solid #2E5C8A}
+    .stop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .stop-title-wrap{flex:1;min-width:0}
+    .stop-icon{font-size:13px;margin-right:5px}
+    .stop-title{font-size:14px;font-weight:600;color:#141B2D;line-height:1.3}
+    .stop-card.is-feature .stop-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;letter-spacing:.2px}
+    .stop-subtitle{font-size:11px;color:#55607A;margin-top:2px}
+    .who-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:1px 7px;border-radius:4px;margin-bottom:4px}
+    .who-tag.L{background-color:#FBEFF2;color:#A84862}
+    .who-tag.M{background-color:#E6EEF7;color:#2E5C8A}
+    .who-tag.B{background-color:#E7F2EA;color:#2F6B48}
+    .stop-badge{font-size:9.5px;font-weight:600;padding:3px 9px;border-radius:5px;flex-shrink:0;white-space:nowrap}
+    .stop-badge.confirmed{background-color:#D9EAD3;color:#1B5E20;border:1px solid rgba(27,94,32,.2)}
+    .stop-badge.requested{background-color:#9EEFF5;color:#004D56;border:1px solid rgba(0,77,86,.2)}
+    .stop-badge.walk-in{background-color:#FFF2CC;color:#6B5000;border:1px solid rgba(107,80,0,.2)}
+    .stop-badge.self-booked{background-color:#F4CCCC;color:#7B1A1A;border:1px solid rgba(123,26,26,.2)}
+    .stop-badge.suggestion{background-color:#BBDEFB;color:#0D3C6E;border:1px solid rgba(13,60,110,.2)}
+    .stop-badge.pending{background-color:#ECEFF1;color:#546E7A;border:1px solid rgba(84,110,122,.22)}
+    .stop-badge.iko{background-color:#D9D2E9!important;color:#46307A!important;border:1px solid rgba(70,48,122,.2)}
+    .bl-dot.iko{background-color:#D9D2E9;border:1px solid rgba(70,48,122,.35)}
+    .person-pill{font-size:10px;font-weight:600;background-color:#FBEFF2;color:#A84862;padding:2px 8px;border-radius:20px;border:1px solid rgba(200,98,124,.25)}
+    .people-bar{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 13px;margin-bottom:12px;position:relative;z-index:1;background-color:#FBEFF2;border:1px solid rgba(200,98,124,.2)}
+    .people-bar .pb-name{font-size:12.5px;font-weight:600;color:#7E2F45}
+    .people-bar .pb-role{font-size:11px;color:#9A5468;margin-top:1px}
+    .pb-more{margin:-6px 0 12px;border-radius:0 0 12px 12px;background-color:#FFFFFF;border:1px solid rgba(200,98,124,.2);border-top:none;padding:0 13px}
+    .pb-more summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:600;color:#A84862;padding:10px 0;min-height:40px;display:flex;align-items:center;gap:6px}
+    .pb-more summary::-webkit-details-marker{display:none}
+    .pb-more[open] summary{border-bottom:1px solid #F3DCE2}
+    .pb-bio{font-size:12.5px;color:#2A3450;line-height:1.62;padding:10px 0 2px}
+    .pb-tags{display:flex;flex-wrap:wrap;gap:5px;padding:4px 0 12px}
+    .pb-tag{font-size:10.5px;font-weight:500;color:#A84862;background-color:#FBEFF2;border-radius:6px;padding:3px 8px}
+    .pb-btn{margin-left:auto;font-size:11px;font-weight:600;flex-shrink:0;padding:7px 11px;border-radius:8px;background-color:#c8627c!important;color:#FFFFFF!important;border:none}
+    .stop-badge.logistics{background-color:#FFE7C7;color:#9A3412;border:1px solid rgba(154,52,18,.2)}
+    .stop-facts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+    .fact{font-size:10.5px;font-weight:500;color:#2A3450;background-color:#EEF1F8;border-radius:6px;padding:3px 8px}
+    .fact.rose{background-color:#FBEFF2;color:#A84862}
+    .stop-notes{font-size:12.5px;color:#2A3450;line-height:1.62;margin-top:8px;padding-top:8px;border-top:1px solid #ECEEF4}
+    .stop-alert{display:flex;align-items:flex-start;gap:6px;margin-top:8px;padding:8px 10px;background-color:#FFF8EB;border-radius:8px;border-left:3px solid #E0A030;font-size:11.5px;color:#8A4B0B;font-weight:500;line-height:1.45}
+    .map-actions{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+    .map-btn{flex:1 1 0;min-width:64px;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 5px;border-radius:8px;font-size:11.5px;font-weight:500;min-height:40px;border:1px solid #D6DCE8!important;background-color:#FFFFFF!important;color:#2A3450!important}
+    .map-btn:active{transform:scale(.96)}
+    .map-btn.mp{background-color:#131e36!important;color:#FFFFFF!important;border-color:#131e36!important;font-weight:600}
+    .map-btn.taxi{background-color:#FFF6E0!important;color:#8A5E12!important;border-color:rgba(176,124,34,.35)!important}
+    .opt-list{margin-top:8px;padding-top:8px;border-top:1px solid #ECEEF4}
+    .opt-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #E2E6EF}
+    .opt-item:last-child{border-bottom:none}
+    .opt-info{flex:1;min-width:0}
+    .opt-name{font-size:13px;font-weight:600;color:#141B2D}
+    .opt-note{font-size:11.5px;color:#55607A;margin-top:1px;line-height:1.45}
+    .opt-map{flex-shrink:0;font-size:11px;font-weight:600;padding:7px 10px;border-radius:8px;min-height:36px;display:flex;align-items:center;border:1px solid #D6DCE8!important;background-color:#FFFFFF!important;color:#131e36!important}
+    .map-btn.wa{background-color:#25A35A!important;color:#FFFFFF!important;border-color:#25A35A!important}
+
+    /* ── TABLES ── */
+    .res-card{background-color:#FFFFFF;border-radius:18px;margin-bottom:10px;box-shadow:0 2px 12px rgba(19,30,54,.09);border:1px solid #ECEEF4;overflow:hidden}
+    .res-row{display:flex;align-items:center;gap:14px;padding:14px 16px;background-color:#FFFFFF}
+    .res-row+.res-row{border-top:1px solid #ECEEF4}
+    .res-date{width:58px;text-align:center;flex-shrink:0}
+    .res-date-d{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;color:#131e36;line-height:1}
+    .res-date-m{font-size:9px;font-weight:600;letter-spacing:.6px;white-space:nowrap;text-transform:uppercase;color:#7A869E;margin-top:2px}
+    .res-info{flex:1;min-width:0}
+    .res-name{font-size:15px;font-weight:600;color:#141B2D}
+    .res-meta{font-size:11px;color:#55607A;margin-top:2px}
+    .res-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+    .res-map{padding:9px 12px;border-radius:8px;font-size:13px;border:1px solid #D6DCE8!important;background-color:#FFFFFF!important;color:#2A3450!important;flex-shrink:0}
+
+    /* ── UTILITIES ── */
+    .util-card{background-color:#FFFFFF;border-radius:18px;padding:18px;box-shadow:0 2px 12px rgba(19,30,54,.09);border:1px solid #ECEEF4;margin-bottom:12px}
+    .util-card-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:500;color:#141B2D;margin-bottom:12px;letter-spacing:.3px}
+    .util-p{font-size:13px;color:#2A3450;line-height:1.62;margin-bottom:10px}
+    .util-p:last-child{margin-bottom:0}
+    .fx-cur{display:flex;gap:6px;margin-bottom:12px}
+    .fx-cur button{flex:1;padding:9px 0;border-radius:8px;font-size:12px;font-weight:600;border:1px solid #D6DCE8!important;background-color:#FFFFFF!important;color:#2A3450!important;min-height:40px}
+    .fx-cur button.on{background-color:#131e36!important;color:#FFFFFF!important;border-color:#131e36!important}
+    .fx-row{display:flex;gap:8px;align-items:flex-end}
+    .fx-group{flex:1;min-width:0}
+    .fx-label{display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#7A869E;margin-bottom:5px}
+    .fx-input{width:100%;padding:10px 12px;border:1.5px solid #D6DCE8;border-radius:8px;font-size:18px;font-weight:500;color:#141B2D!important;background-color:#FAF8F4!important;outline:none;-webkit-appearance:none}
+    .fx-input:focus{border-color:#131e36}
+    .fx-swap-btn{width:40px;height:40px;border-radius:50%;background-color:#EEF1F8!important;border:none;color:#131e36!important;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .fx-rate-note{font-size:11px;color:#7A869E;text-align:center;margin-top:10px;line-height:1.5}
+    .info-list{list-style:none}
+    .info-list li{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid #ECEEF4;font-size:13px;line-height:1.55}
+    .info-list li:last-child{border-bottom:none;padding-bottom:0}
+    .info-emoji{font-size:17px;flex-shrink:0;margin-top:1px}
+    .info-text{color:#2A3450}
+    .info-text strong{color:#141B2D;display:block;margin-bottom:1px}
+    .rule-item{padding:10px 0;border-bottom:1px solid #ECEEF4;display:flex;gap:10px;font-size:12.5px;line-height:1.55;color:#2A3450}
+    .rule-item:last-child{border-bottom:none}
+    .rule-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+    .rule-text strong{color:#141B2D;display:block}
+    .rule-text em{font-style:italic;color:#141B2D}
+    .rule-item.critical{background-color:#FDF1F4;margin:0 -18px;padding:12px 18px;border-left:3px solid #c8627c}
+    .callout{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;line-height:1.45;color:#7E2F45;background-color:#FBF6EC;border-radius:10px;padding:12px 14px;margin:10px 0 2px;border-left:3px solid #C9A84C}
+    .check-list{list-style:none}
+    .check-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #ECEEF4;font-size:13px;color:#2A3450}
+    .check-list li:last-child{border-bottom:none}
+    .check-box{width:18px;height:18px;border-radius:5px;border:1.5px solid #c8627c;flex-shrink:0;margin-top:1px}
+    .tagline{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#B08A36;font-size:16px;text-align:center;margin-top:10px}
+/* Show-the-chef diet card (dc-*) */
+.dc-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:12px;border-radius:12px;border:none;background-color:#131e36 !important;color:#FFFFFF !important;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dc-btn:active{background-color:#1a2848 !important}
+.dc-card{background-color:#FFFFFF !important;border-radius:16px;padding:20px 18px;border:1px solid #ECEEF4;color:#000000}
+.dc-jp{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;color:#000000}
+.dc-h{font-size:22px;font-weight:600;text-align:center;line-height:1.4;padding-bottom:12px;border-bottom:2px solid #000000}
+.dc-sub{font-size:12px;color:#55607A;text-align:center;margin-top:6px;font-style:italic}
+.dc-sec{font-size:17px;font-weight:600;margin:18px 0 6px}
+.dc-list{list-style:none;margin:0;padding:0}
+.dc-list li{font-size:19px;line-height:1.5;padding:4px 0 4px 22px;position:relative}
+.dc-list li::before{content:'✕';position:absolute;left:0;top:5px;font-size:15px;color:#B3261E}
+.dc-person{border-top:1px solid #DADDE5;padding:12px 0 4px}
+.dc-name{font-size:20px;font-weight:600}
+.dc-name small{font-family:'Jost','DM Sans',sans-serif;font-size:12px;font-weight:400;color:#55607A;margin-left:6px}
+.dc-plus{font-size:15px;color:#333333;margin:4px 0 2px}
+.dc-note{font-size:16px;line-height:1.55;margin-top:4px}
+.dc-foot{border-top:2px solid #000000;margin-top:16px;padding-top:12px}
+.dc-thanks{font-size:18px;text-align:center;margin-top:12px}
+/* Dining etiquette v2 additions (dn-*) */
+.dn-intro{font-size:12.5px;color:#55607A;line-height:1.55;margin:-2px 2px 10px;font-style:italic}
+.dn-chop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.dn-chop-item{background-color:#FAF8F4 !important;border:1px solid #ECEEF4;border-radius:12px;padding:10px 11px}
+.dn-chop-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:600;color:#141B2D;line-height:1.2}
+.dn-chop-txt{font-size:12px;color:#2A3450;line-height:1.45;margin-top:2px}
+.dn-genre{background-color:#FFFFFF !important;border:1px solid #ECEEF4;border-radius:14px;margin-bottom:8px;overflow:hidden}
+.dn-genre:last-child{margin-bottom:0}
+.dn-genre summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 14px;min-height:48px;background-color:#FFFFFF !important;-webkit-tap-highlight-color:transparent}
+.dn-genre summary::-webkit-details-marker{display:none}
+.dn-genre-ico{font-size:18px;flex-shrink:0}
+.dn-genre-t{flex:1;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600;color:#141B2D;line-height:1.2}
+.dn-genre-t small{display:block;font-family:'Jost','DM Sans',sans-serif;font-size:11px;font-weight:400;color:#7A869E;letter-spacing:.2px;margin-top:2px}
+.dn-genre-chev{color:#c8627c;font-size:14px;transition:transform .2s ease}
+.dn-genre[open] .dn-genre-chev{transform:rotate(90deg)}
+.dn-genre-body{padding:0 14px 6px;background-color:#FFFFFF !important}
+.dn-ph-group{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:#7A869E;margin:14px 0 4px}
+.dn-ph-group:first-child{margin-top:0}
+.dn-ph{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background-color:#FFFFFF !important;border:none;border-bottom:1px solid #ECEEF4;padding:10px 0;min-height:52px;cursor:pointer;font:inherit;color:#2A3450 !important;-webkit-tap-highlight-color:transparent}
+.dn-ph:last-child{border-bottom:none}
+.dn-ph-main{flex:1;min-width:0}
+.dn-ph-ro{display:block;font-size:14px;font-weight:600;color:#141B2D}
+.dn-ph-en{display:block;font-size:12px;color:#55607A;margin-top:1px}
+.dn-ph-jp{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;font-size:13px;color:#7A869E;flex-shrink:0;max-width:42%;text-align:right;line-height:1.35}
+.dn-ph-show{font-size:11px;font-weight:600;color:#A84862 !important;background-color:#FDF1F4 !important;border-radius:999px;padding:4px 9px;flex-shrink:0}
+.dn-show-jp{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;font-size:32px;line-height:1.45;color:#000000;font-weight:600;padding:18px 6px;border-top:2px solid #000000;border-bottom:2px solid #000000}
+.dn-show-ro{font-size:15px;font-weight:600;color:#141B2D;margin-top:16px}
+.dn-show-en{font-size:12px;color:#55607A;margin-top:4px;font-style:italic}
+    .cta-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:11px 16px;border-radius:10px;font-size:13px;font-weight:600;background-color:#c8627c!important;color:#FFFFFF!important}
+    .diet-person{padding:10px 0;border-bottom:1px solid #ECEEF4}
+    .diet-person:last-child{border-bottom:none}
+    .diet-name{font-size:13.5px;font-weight:600;color:#141B2D}
+    .diet-txt{font-size:12.5px;color:#2A3450;margin-top:2px;line-height:1.5}
+
+    /* ── DISCOVER ── */
+    .disc-switch{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+    .disc-switch button{flex:1 1 40%;padding:10px 0;border-radius:10px;font-size:12.5px;font-weight:600;border:1px solid #D6DCE8!important;background-color:#FFFFFF!important;color:#2A3450!important;min-height:42px}
+    .disc-switch button.on{background-color:#131e36!important;color:#FFFFFF!important;border-color:#131e36!important}
+    .disc-feature{background-color:#131e36;background-image:linear-gradient(180deg,#131e36 0%,#1a2848 100%);color:#F3EEE0;border-radius:18px;padding:22px 20px 20px;margin-bottom:14px;border:1px solid rgba(200,98,124,.25)}
+    .disc-feature.plum{background-color:#2a1426;background-image:linear-gradient(180deg,#2a1426 0%,#3d1d35 100%)}
+    .disc-feature-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#E79AAE;font-weight:600;margin-bottom:12px}
+    .disc-feature-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:300;margin:0 0 4px;color:#F3EEE0}
+    .disc-feature-by{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:15px;color:#E79AAE;margin-bottom:14px}
+    .disc-feature-p{font-size:13px;line-height:1.6;color:rgba(243,238,224,.8);margin:0 0 16px}
+    .disc-feature-cta{display:inline-flex;align-items:center;gap:6px;background-color:#c8627c!important;color:#FFFFFF!important;padding:10px 18px;border-radius:99px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+    .disc-feature-ig{display:inline-flex;align-items:center;gap:5px;padding:9px 14px;border-radius:99px;font-size:11.5px;font-weight:600;color:#F3EEE0!important;border:1px solid rgba(244,229,191,.3)}
+    .disc-card{background-color:#FFFFFF;border:1px solid #ECEEF4;border-radius:18px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 12px rgba(19,30,54,.09)}
+    .disc-card-head{padding:14px 18px 10px;border-bottom:1px solid #ECEEF4;background-color:#FFFFFF}
+    .disc-card-head-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:500;color:#141B2D}
+    .disc-card-body{padding:8px 12px 12px;background-color:#FFFFFF}
+    .disc-item{display:flex;align-items:center;gap:12px;padding:11px 10px;background-color:#F7F4EF;border-radius:10px;margin-bottom:6px;border:1px solid #ECEEF4;min-height:46px}
+    .disc-item:last-child{margin-bottom:0}
+    .disc-item-info{flex:1;min-width:0}
+    .disc-item-name{font-size:13.5px;font-weight:600;color:#141B2D;line-height:1.25}
+    .disc-item-sub{font-size:11px;color:#55607A;margin-top:2px;font-style:italic}
+    .disc-arrow{font-size:16px;color:#c8627c;flex-shrink:0}
+
+    /* ── EMERGENCY ── */
+    .emergency-banner{background-color:#131e36;border-radius:18px;padding:18px 20px;color:#FFFFFF;margin-bottom:14px;text-align:center}
+    .emergency-banner h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:300;margin-bottom:4px}
+    .emergency-banner p{font-size:12px;opacity:.75}
+    .contact-card{background-color:#FFFFFF;border-radius:18px;overflow:hidden;box-shadow:0 2px 12px rgba(19,30,54,.09);border:1px solid #ECEEF4;margin-bottom:12px}
+    .contact-row{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #ECEEF4;gap:10px;background-color:#FFFFFF}
+    .contact-row:last-child{border-bottom:none}
+    .contact-left{display:flex;align-items:center;gap:12px;min-width:0}
+    .contact-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+    .ci-r{background-color:#FFEBEE}.ci-b{background-color:#E3F2FD}.ci-n{background-color:#EEF1F8}.ci-o{background-color:#FFF3E0}
+    .contact-label{font-size:13px;font-weight:600;color:#141B2D}
+    .contact-sub{font-size:11.5px;color:#55607A;margin-top:1px}
+    .call-btn{display:inline-flex;align-items:center;gap:5px;padding:9px 14px;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap;border:none;flex-shrink:0;min-height:40px}
+    .cn{background-color:#131e36!important;color:#FFFFFF!important}.cr{background-color:#C62828!important;color:#FFFFFF!important}.cb{background-color:#0277BD!important;color:#FFFFFF!important}.cw{background-color:#25A35A!important;color:#FFFFFF!important}
+
+    /* ── STATEMENT (encrypted) ── */
+    .st-lock{background-color:#FFFFFF;border-radius:18px;padding:26px 20px 22px;box-shadow:0 2px 12px rgba(19,30,54,.09);border:1px solid #ECEEF4;text-align:center}
+    .st-lock-icon{width:56px;height:56px;border-radius:50%;background-color:#FBEFF2;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px}
+    .st-lock h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:400;color:#141B2D;margin-bottom:4px}
+    .st-lock p{font-size:12px;color:#55607A;margin-bottom:16px}
+    .st-pw{width:100%;padding:13px 14px;border:1.5px solid #D6DCE8!important;border-radius:10px;font-size:16px;color:#141B2D!important;background-color:#FAF8F4!important;outline:none;-webkit-appearance:none;text-align:center;letter-spacing:1px}
+    .st-pw:focus{border-color:#131e36!important}
+    .st-btn{width:100%;margin-top:10px;padding:13px;border:none;border-radius:10px;font-size:14px;font-weight:600;letter-spacing:.4px;background-color:#131e36!important;color:#FFFFFF!important;min-height:46px}
+    .st-btn:disabled{opacity:.6}
+    .st-err{font-size:12px;color:#C62828;margin-top:10px;min-height:16px}
+    .st-hero{background-color:#131e36;background-image:linear-gradient(135deg,#1a2848 0%,#131e36 60%,#0c1426 100%);border-radius:18px;padding:20px;color:#FFFFFF;margin-bottom:12px}
+    .st-hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .st-hero-label{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;opacity:.6}
+    .st-hero-amt{font-family:'Cormorant Garamond',Georgia,serif;font-size:44px;font-weight:300;line-height:1.1;margin-top:6px}
+    .st-hero-sub{font-size:12px;opacity:.65;margin-top:2px}
+    .st-view-pill{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;background-color:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+    .st-view-pill.staff{background-color:#C9A84C;border-color:#C9A84C;color:#131e36}
+    .st-lockbtn{font-size:11px;font-weight:600;padding:6px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.25)!important;background-color:transparent!important;color:#FFFFFF!important}
+    .st-card{background-color:#FFFFFF;border-radius:18px;box-shadow:0 2px 12px rgba(19,30,54,.09);border:1px solid #ECEEF4;margin-bottom:12px;overflow:hidden}
+    .st-card-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;color:#141B2D;padding:14px 16px 8px}
+    .st-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 16px;border-top:1px solid #ECEEF4;background-color:#FFFFFF}
+    .st-row-l{min-width:0}
+    .st-row-name{font-size:13.5px;font-weight:600;color:#141B2D}
+    .st-row-sub{font-size:11px;color:#55607A;margin-top:1px}
+    .st-row-amt{font-size:14px;font-weight:600;color:#141B2D;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .st-row.total{background-color:#F7F9FC}
+    .st-row.balance{background-color:#FBF6EC}
+    .st-row.balance .st-row-name,.st-row.balance .st-row-amt{color:#8A5E12;font-size:16px}
+    .st-note{font-size:11.5px;color:#55607A;line-height:1.55;padding:10px 16px;border-top:1px solid #ECEEF4}
+    .st-pay{display:block;margin:4px 16px 14px;padding:13px;border-radius:10px;text-align:center;font-weight:600;font-size:14px;background-color:#635BFF!important;color:#FFFFFF!important}
+    .st-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+    .st-table th{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:#7A869E;text-align:right;padding:8px 10px;border-top:1px solid #ECEEF4}
+    .st-table th:first-child,.st-table td:first-child{text-align:left;padding-left:16px}
+    .st-table th:last-child,.st-table td:last-child{padding-right:16px}
+    .st-table td{padding:9px 10px;border-top:1px solid #ECEEF4;text-align:right;color:#141B2D}
+    .st-table tr.tot td{font-weight:700;background-color:#F7F9FC}
+    .st-staff-note{font-size:11.5px;color:#8A4B0B;background-color:#FFF8EB;border-left:3px solid #E0A030;padding:9px 12px;margin:0 16px 8px;border-radius:6px;line-height:1.45}
+    .st-foot{font-size:10.5px;color:#9AA4B8;text-align:center;margin-top:6px}
+
+    /* ── TAXI CARD ── */
+    .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background-color:rgba(12,20,38,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:100000;display:none;align-items:flex-end;justify-content:center}
+    .modal-overlay.active{display:flex}
+    .modal{background-color:#FAF8F4;width:100%;max-width:620px;max-height:92vh;border-radius:22px 22px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 22px calc(28px + env(safe-area-inset-bottom));animation:modalUp .35s cubic-bezier(.16,1,.3,1)}
+    @keyframes modalUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+    .modal-grabber{width:38px;height:4px;background-color:#9AA4B8;border-radius:99px;margin:0 auto 16px;opacity:.5}
+    .modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:12px}
+    .modal-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:500;color:#141B2D;line-height:1.2}
+    .modal-title-jp{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;font-size:16px;color:#2A3450;margin-top:3px}
+    .modal-close{font-size:24px;color:#55607A!important;background-color:#FFFFFF!important;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;border:1px solid #ECEEF4!important}
+    .modal-footer-note{font-size:11.5px;color:#55607A;text-align:center;margin-top:18px;padding-top:14px;border-top:1px solid #ECEEF4;line-height:1.6}
+    .taxi-card{background-color:#FFFFFF;border-radius:16px;padding:26px 22px;text-align:center;border:1px solid #ECEEF4}
+    .taxi-to{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#55607A;margin-bottom:14px}
+    .taxi-name{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;font-size:30px;line-height:1.3;color:#000000;font-weight:600;margin-bottom:6px}
+    .taxi-name-en{font-size:13px;color:#55607A;margin-bottom:20px}
+    .taxi-addr{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;font-size:25px;line-height:1.65;color:#000000;font-weight:600;padding:18px 10px;border-top:2px solid #000000;border-bottom:2px solid #000000}
+    .taxi-ask{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;font-size:19px;color:#000000;margin-top:20px;line-height:1.5}
+    .taxi-ask-en{font-size:12px;color:#55607A;margin-top:5px;font-style:italic}
+    .taxi-actions{display:flex;gap:9px;margin-top:20px}
+    .taxi-act{flex:1;padding:12px 8px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:1px solid #D6DCE8!important;background-color:#FFFFFF!important;color:#2A3450!important}
+    .taxi-act.pri{background-color:#131e36!important;color:#FFFFFF!important;border-color:#131e36!important}
+
+    #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background-color:rgba(19,30,54,.94);color:#FFFFFF;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:500;pointer-events:none;opacity:0;transition:all .22s cubic-bezier(.4,0,.2,1);z-index:100002;white-space:nowrap;max-width:90vw}
+    #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    @media(min-width:700px){
+      .tab-nav{padding:0 30px;justify-content:center}
+      .tab-btn{font-size:12px;padding:11px 18px}
+      .tab-panel{max-width:900px;margin-left:auto;margin-right:auto;padding:24px 32px 60px}
+      .disc-switch button{flex:1 1 0}
+    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body style="background-color:#FAF8F4">
+
+<header id="app-header" style="position:fixed;top:0;left:0;right:0;z-index:9999;background-color:#131e36;background-image:linear-gradient(160deg,#131e36 0%,#1a2848 100%);">
+  <div class="hdr-top">
+    <div class="hdr-left">
+      <div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v1</span></div>
+        <div class="hdr-hc">Happy Camper</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div>
+        <span id="jst-clock">--:--</span>
+        <span id="trip-day-label">Japan Standard Time</span>
+      </div>
+      <img class="hdr-logo" src="data:image/png;base64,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" alt="Happy Camper" height="56" style="display:block;height:56px;width:auto;flex-shrink:0;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5));">
+    </div>
+  </div>
+  <div class="hdr-names">
+    <div class="hdr-name" id="hdr-name">Donny Deutsch</div>
+    <div class="hdr-name2" id="hdr-name2">London · Daisy · Tokyo, Hakone &amp; Kyoto</div>
+    <div class="hdr-chips" id="hdr-chips"></div>
+  </div>
+  <nav class="tab-nav" aria-label="Sections">
+    <button class="tab-btn active" data-tab="itinerary">Itinerary</button>
+    <button class="tab-btn" data-tab="tables">Tables</button>
+    <button class="tab-btn" data-tab="wishlist">Wish List</button>
+    <button class="tab-btn" data-tab="dining">Dining Etiquette</button>
+    <button class="tab-btn" data-tab="discover">Discover</button>
+    <button class="tab-btn" data-tab="utilities">Utilities</button>
+    <button class="tab-btn" data-tab="statement">Statement</button>
+    <button class="tab-btn" data-tab="emergency">Emergency</button>
+  </nav>
+</header>
+
+<main id="main-content" style="background-color:#FAF8F4">
+  <section id="tab-itinerary" class="tab-panel active" aria-label="Itinerary" style="background-color:#FAF8F4"></section>
+  <section id="tab-tables"    class="tab-panel" aria-label="Reservations" style="background-color:#FAF8F4"></section>
+  <section id="tab-wishlist"  class="tab-panel" aria-label="Wish list" style="background-color:#FAF8F4"></section>
+  <section id="tab-dining"    class="tab-panel" aria-label="Dining etiquette" style="background-color:#FAF8F4"></section>
+  <section id="tab-discover"  class="tab-panel" aria-label="Discover" style="background-color:#FAF8F4"></section>
+  <section id="tab-utilities" class="tab-panel" aria-label="Utilities" style="background-color:#FAF8F4"></section>
+  <section id="tab-statement" class="tab-panel" aria-label="Statement" style="background-color:#FAF8F4"></section>
+  <section id="tab-emergency" class="tab-panel" aria-label="Emergency" style="background-color:#FAF8F4"></section>
+</main>
+
+<div class="modal-overlay" id="chef-modal" onclick="if(event.target===this)closeChef()" style="background-color:rgba(12,20,38,.72)">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Show the chef">
+    <div class="modal-grabber"></div>
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Show the chef</div>
+        <div class="modal-title-jp">料理人の方にお見せください</div>
+      </div>
+      <button type="button" class="modal-close" onclick="closeChef()" aria-label="Close">&times;</button>
+    </div>
+    <div id="chef-body"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="phrase-modal" onclick="if(event.target===this)closePhrase()" style="background-color:rgba(12,20,38,.72)">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Show the staff">
+    <div class="modal-grabber"></div>
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Show the staff</div>
+        <div class="modal-title-jp">お店の方にお見せください</div>
+      </div>
+      <button type="button" class="modal-close" onclick="closePhrase()" aria-label="Close">&times;</button>
+    </div>
+    <div id="phrase-body"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="taxi-modal" onclick="if(event.target===this)closeTaxi()">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Show the driver">
+    <div class="modal-grabber"></div>
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Show the driver</div>
+        <div class="modal-title-jp">タクシーの運転手にお見せください</div>
+      </div>
+      <button type="button" class="modal-close" onclick="closeTaxi()" aria-label="Close">&times;</button>
+    </div>
+    <div id="taxi-body"></div>
+    <div class="modal-footer-note">住所は日本語表記です。<br><em>Address shown in Japanese for the driver.</em></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ═══════════════════════════════════════════════════════
+   CONFIG — the whole UI renders from this block
+   Source: HCI Canvas for Donny DEUTSCH 2026/12 (Google Sheet, read 11 Dec 2026)
+           CANVAS · Confirmation · Diet tabs
+           Happy Camper Proposal v14 (3 Dec 2026) for narrative
+   Dining follows the Confirmation tab (12-reservation table programme).
+═══════════════════════════════════════════════════════ */
+var CONFIG = {
+  version: 'v1',
+  tripTitle: 'Tokyo, Hakone & Kyoto',
+  client: 'Donny Deutsch',
+  startDate: '2026-12-17',
+  endDate:   '2026-12-27',
+  guests: ['Donny','London','Daisy'],
+  guestsFull: ['Donny Deutsch','London Lederman','Daisy Deutsch'],
+  contacts: {
+    gerhard: { name:'Gerhard', role:'Happy Camper · WhatsApp', tel:'+818069892107', wa:'818069892107' },
+    tomoko:  { name:'Tomoko-san', role:'Happy Camper · Tokyo office · main line', tel:'+819061589006', wa:'819061589006' }
+  },
+  /* Key people — header chips and day pills (guides, drivers), not restaurants.
+     tel:null → the contact button routes via Gerhard on WhatsApp. nochip:true → no header chip */
+  people: {
+    iko: { display:'Iko-san', fullName:'Ikuko Tamura · Iko-san', chip:'🧭 Iko-san · Your chaperone', role:'Your chaperone · every day, 18–26 December', icon:'🧭', tel:null,
+      intro:'Iko-san is with you every day from 18 to 26 December, in Tokyo, Hakone and Kyoto. She translates, smooths the way at every door, keeps the days running and knows when to give you space.',
+      bio:[
+        'Iko-san brings together two worlds of hospitality. She spent ten years with Emirates, the last six in First Class, then worked as a chairman’s personal assistant in Abu Dhabi and as a VIP attendant and private guide for overseas visitors to Japan.',
+        'She learned the quiet attentiveness of the ryokan with the Hanairo-tei group in Shizuoka, and went to school in both California and Aomori, so she moves easily between Japanese and Western expectations.',
+        'When a free hour opens up, she will know the café or the boutique around the corner. In Hakone she travels with you too, while leaving you time for the spa and the onsen.'
+      ],
+      tags:['Ex-Emirates First Class','Ryokan omotenashi','Japanese & English','Tokyo · Hakone · Kyoto'] },
+    joni: { display:'Joni Waka', fullName:'Joni Waka', chip:'🎨 Joni Waka · Art days', role:'Your guide to the art world · 20 & 26 December', icon:'🎨', tel:null,
+      intro:'Joni Waka shapes your two art days himself: a private artist’s studio on Sunday 20 December, and Mariko Mori’s retrospective on Saturday 26 December.',
+      bio:[
+        'Joni Waka is one of Tokyo’s most distinctive cultural figures: an art-world insider, curator and storyteller. As director of the Tokyo Art & Culture Foundation, he bridges Japan’s contemporary creative scene with international collectors and museums, and has worked with the Guggenheim, MoMA, Tate and LACMA.',
+        'His value lies in the people he can introduce: artists, architects, designers and master craftsmen, and studios and private collections rarely open to visitors. For a collector of Warhol, Basquiat and Haring, he has chosen the studio visit around your collection.'
+      ],
+      tags:['Curator','Tokyo Art & Culture Foundation','Studios & private collections'] },
+    tomoko: { display:'Tomoko-san', fullName:'Tomoko Morikawa', chip:'', nochip:true, role:'Happy Camper founder · Toyosu at dawn', icon:'🐟', tel:'+819061589006', wa:'819061589006', bio:null, tags:null },
+    driver: { display:'Your driver', fullName:'Private driver', chip:'🚘 Private car & driver · every day', role:'Tokyo, Hakone & Kyoto', icon:'🚘', tel:null, bio:null, tags:null }
+  },
+  hosts: ['iko','joni'],
+  /* FX defaults (offline). JPY per 1 unit. USD from planning canvas (JPYUSD 0.00618686). */
+  fx: { USD:161.63, EUR:175.30, GBP:202.90 },
+  weather: {
+    Tokyo:  { lat:35.6762, lng:139.6503, norm:'typically 3–12°C, dry and bright' },
+    Hakone: { lat:35.2430, lng:139.0630, norm:'typically −1–9°C, cold in the mountains' },
+    Kyoto:  { lat:35.0116, lng:135.7681, norm:'typically 1–10°C, crisp' }
+  },
+  region: { Tokyo:'', Hakone:'r-hakone', Kyoto:'r-kansai' },
+  diet: { url:'https://diet.happycamper.food' }
+};
+
+/* Hotels · all booked through FF Global Group · mapsLink: paste verbatim maps.app.goo.gl links (preferred over q) */
+var HOTELS = {
+  aman:      { name:'Aman Tokyo', area:'Otemachi · Tokyo', city:'Tokyo', q:'Aman Tokyo', addr:'The Otemachi Tower, 1-5-6 Otemachi, Chiyoda-ku, Tokyo 100-0004', mapsLink:null, tel:'+81352243333' },
+  espacio:   { name:'Espacio Hakone', area:'Miyanoshita · Hakone', city:'Hakone', q:'ESPACIO HAKONE GEIHINNKAN Rin-Po-Ki-Ryu', addr:'72 Miyanoshita, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0404', mapsLink:null, tel:'+81460879200' },
+  sixsenses: { name:'Six Senses Kyoto', area:'Higashiyama · Kyoto', city:'Kyoto', q:'Six Senses Kyoto', addr:'431 Myohoin Maekawacho, Higashiyama-ku, Kyoto 605-0932', mapsLink:null, tel:'+81755310700' },
+  bulgari:   { name:'Bulgari Hotel Tokyo', area:'Yaesu · Tokyo', city:'Tokyo', q:'Bvlgari Hotel Tokyo', addr:'Tokyo Midtown Yaesu, 2-2-1 Yaesu, Chuo-ku, Tokyo 104-0028', mapsLink:null, tel:'+81362623333' }
+};
+
+/* ═══════════════════════════════════════════════════════
+   BOOKING STATUS (spreadsheet colour legend)
+   confirmed D9EAD3 · requested 00FFFF (being secured since the deposit) · walk-in FFF2CC
+   self-booked F4CCCC (hotels via FF Global Group) · suggestion BBDEFB (name hidden, no link)
+   iko — guided visit with Iko-san, no booking needed · pending — open / optional / being chosen · logistics — travel
+   tbc:true — a table in the 12-reservation programme whose venue is still being chosen
+═══════════════════════════════════════════════════════ */
+var FRAGRANCE = 'No perfume, cologne or scented products, including fabric softener on clothing. Remove watches and rings at the counter.';
+var NOSCENT = 'No perfume or scented products, please, fabric softener included.';
+var GRILL = 'Grill smoke: wear something you won’t mind smelling of the grill. No perfume, please.';
+var IKO = 'With Iko-san';
+var REQ = 'Requested';
+
+/* Each day: cities (badges + weather), hotel key (null = departure), people keys,
+   stops chronological */
+var DAYS = [
+
+  /* ── DAY 1 · Thu 17 Dec · Arrival ── */
+  { date:'2026-12-17', dayNum:1, weekday:'Thursday, 17 December', cities:['Tokyo'], hotel:'aman', people:[], occasion:'Arrival',
+    headline:'Welcome to Tokyo',
+    notes:'A gentle first day: a VIP arrival in the late afternoon, time to rest high above the Imperial Palace gardens, and dinner at the hotel. Iko-san joins you tomorrow morning.',
+    stops:[
+      { time:'16:45', type:'flight', badge:'Logistics', status:'logistics',
+        title:'Arrive at Haneda · JL 5', sub:'From New York JFK (12:20, 16 Dec) · Haneda Terminal 3 · about 16:45–17:15',
+        q:'Haneda Airport Terminal 3', addr:'Haneda Airport Terminal 3, Ota-ku, Tokyo 144-0041',
+        notes:'A VIP airport service meets you and assists through arrival formalities, and your driver waits in the arrivals hall. Your luggage is handled for you. Aman Tokyo is about 30 minutes from Haneda.' },
+      { time:'18:00', type:'hotel', badge:'Self-booked', status:'self-booked',
+        title:'Aman Tokyo', sub:'Otemachi · your home for the first four nights',
+        q:'Aman Tokyo', addr:HOTELS.aman.addr,
+        notes:'Aman Tokyo occupies the top floors of the Otemachi Tower, and arriving is a moment in itself: the lift opens onto a 30-metre atrium lined with washi paper, with a stone garden and the city falling away below. The rooms look over the Imperial Palace gardens, and on a clear morning to Mount Fuji. Booked through FF Global Group.' },
+      { time:'Evening', type:'activity', badge:'Optional', status:'pending',
+        title:'Marunouchi winter lights', sub:'A short walk, just below the hotel',
+        q:'Marunouchi Naka-dori Ave', addr:'Marunouchi Naka-dori, Chiyoda-ku, Tokyo',
+        notes:'If you feel like stretching your legs after the flight: Naka-dori’s trees are lit in champagne gold for the season, with the red-brick Tokyo Station at the end of the street.' },
+      { time:'Evening', type:'restaurant', badge:'At the hotel', status:'pending',
+        title:'Dinner at the Aman', sub:'One of the Aman’s restaurants, or room service',
+        notes:'Decided on the day, depending on how you feel after the journey. We hold no outside table tonight.' }
+    ] },
+
+  /* ── DAY 2 · Fri 18 Dec · Printmaker, Ad Museum, Juttoku ── */
+  { date:'2026-12-18', dayNum:2, weekday:'Friday, 18 December', cities:['Tokyo'], hotel:'aman', people:['iko'], occasion:null, feature:true,
+    headline:'From ukiyo-e to Madison Avenue',
+    notes:'A slow morning, then Japanese advertising from the Edo woodblock print to today: a master printmaker, the Ad Museum Tokyo with a curator, and the incense boutique you asked for.',
+    stops:[
+      { time:'Morning', type:'hotel', badge:'At leisure', status:'pending',
+        title:'A slow start at the Aman', sub:'Breakfast, the spa, the view',
+        notes:'Nothing planned before noon.' },
+      { time:'12:00', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'A master printmaker’s workshop', sub:'Private session · about 1.5 hours',
+        facts:['Woodblock printing','Private','Print your own sheet'],
+        notes:'The Edo woodblock print was Japan’s first mass medium: kabuki stars, courtesans and sake brewers used it to sell, and its flat colour and bold line went on to shape Western graphic design and pop art. A printer shows you how the great ukiyo-e posters were carved, inked and pressed, then you print a sheet of your own to take home. The printmaker’s fee is invoiced separately; the venue follows with the confirmation.' },
+      { time:'13:30', type:'restaurant', badge:'On the day', status:'pending',
+        title:'Lunch in Ginza', sub:'Chosen on the day with Iko-san',
+        notes:'No reservation: Iko-san will suggest something easy and good nearby.' },
+      { time:'14:45', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'The Ad Museum Tokyo', sub:'Caretta Shiodome · curator’s introduction requested',
+        q:'Ad Museum Tokyo', addr:'Caretta Shiodome, 1-8-2 Higashi-Shimbashi, Minato-ku, Tokyo 105-7090',
+        notes:'Japan’s only museum of advertising, run by the Yoshida Hideo Memorial Foundation of Dentsu: Edo-period woodblock posters and shop signs, Meiji labels and matchbox art, and the great Japanese television commercials. For the man behind Deutsch Inc. and On Brand, a fascinating hour on how a nation learned to sell. About an hour; the museum closes at 18:00.' },
+      { time:'16:00', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Juttoku · incense', sub:'Bentencho, near Kagurazaka station · open until 17:00',
+        q:'Juttoku', addr:'23 Bentencho, Shinjuku-ku, Tokyo 162-0851',
+        notes:'The incense boutique from your list: fine Japanese incense, scent for the home and beautiful holders, in a quiet shop a short walk from Kagurazaka. Back at the Aman around 17:30 to rest before dinner.' },
+      { time:'Evening', type:'restaurant', badge:'Being chosen', status:'pending', tbc:true,
+        title:'Dinner · being chosen', sub:'A lively contemporary restaurant, à la carte',
+        notes:'Tomoko-san is choosing a lively, contemporary room for your first full evening, à la carte so everyone orders what they feel like. Details to follow on WhatsApp and here.' }
+    ] },
+
+  /* ── DAY 3 · Sat 19 Dec · Nezu, vintage, SAVOY, perfume, Shima ── */
+  { date:'2026-12-19', dayNum:3, weekday:'Saturday, 19 December', cities:['Tokyo'], hotel:'aman', people:['iko'], occasion:null, feature:true,
+    headline:'Vintage, a bespoke scent and steak at Shima',
+    notes:'The Nezu Museum and its garden, the vintage houses of Omotesando, pizza at SAVOY, a perfumer or a designer, Edenworks and the Aoyama shops you asked for, and dinner at Shima.',
+    stops:[
+      { time:'10:00', type:'activity', badge:REQ, status:'requested',
+        title:'Nezu Museum', sub:'Minami-Aoyama · opening-time tickets',
+        q:'Nezu Museum', addr:'6-5-1 Minami-Aoyama, Minato-ku, Tokyo 107-0062',
+        notes:'Japanese and East Asian art in Kengo Kuma’s building, approached along a long bamboo-lined path, and one of Tokyo’s loveliest strolling gardens, with teahouses and stone lanterns among the maples. About 1 hour 15 minutes.' },
+      { time:'11:30', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'AMORE Vintage & Paradise Vintage', sub:'Omotesando · private appointments requested',
+        q:'AMORE Vintage AOYAMA', addr:'2F, 5-1-6 Jingumae, Shibuya-ku, Tokyo 150-0001',
+        notes:'Tokyo’s best-known vintage houses for Chanel and Hermès, a few minutes apart. AMORE’s archive of vintage Chanel is the deepest anywhere, and Paradise Vintage curates pieces in remarkable condition. Iko-san will add independent boutiques around your list as time allows.',
+        opts:[['AMORE Vintage Aoyama','Vintage Chanel, Hermès and more · from 10:00','AMORE Vintage AOYAMA'],
+              ['AMORE Omotesando','The flagship, a few doors away','AMORE Omotesando'],
+              ['Paradise Vintage','Opens at 12:00','Paradise Vintage Tokyo']] },
+      { time:'13:30', type:'restaurant', badge:REQ, status:'requested', featured:true,
+        title:'SAVOY', sub:'Lunch · Neapolitan pizza · Azabu-Juban',
+        facts:['Pizza','3 covers','13:30'],
+        q:'SAVOY Azabujuban', addr:'Orient Azabu 1F, 2-20-12 Azabu-Juban, Minato-ku, Tokyo 105-0045',
+        notes:'Your must. SAVOY began as a tiny counter with one wood-fired oven and a menu of four pizzas, and still treats the dough with a Japanese obsession: thin, blistered, fragrant and soft at the centre, out of the oven in about a minute. Start with a margherita or a marinara to see the dough at its best, then the house signature, the tuna pizza, which sounds unlikely and is wonderful. About fifteen minutes by car from Omotesando.' },
+      { time:'15:00', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'A perfumer or a designer · your choice', sub:'Omotesando · atelier appointment',
+        q:'THE NOTE BAR Omotesando', addr:'1F-B, 3-4-7 Jingumae, Shibuya-ku, Tokyo 150-0001',
+        notes:'Blend a fragrance of your own with a perfumer, choosing from hundreds of natural notes and naming the bottle, or a private appointment with a young Japanese jewellery or fashion designer in their atelier. Tell Iko-san which you prefer.',
+        opts:[['The Note Bar','Blend your own fragrance · Omotesando','THE NOTE BAR Omotesando'],
+              ['Ann Fragrance atelier','Five notes from 36 bases · Omotesando','ann fragrance Omotesando atelier'],
+              ['A young designer’s atelier','Jewellery or fashion · private appointment',null]] },
+      { time:'16:30', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Edenworks, Hakuhodo & ARTS&SCIENCE', sub:'Harajuku, Cat Street & Aoyama at your own pace',
+        q:'EW.Pharmacy Harajuku', addr:'Harajuku Quest 1F, 1-13-14 Jingumae, Shibuya-ku, Tokyo 150-0001',
+        notes:'The lanes of Omotesando and Cat Street: EW.Pharmacy by Edenworks, the flower pharmacy of dried flowers in glass jars; Hakuhodo’s Minami Aoyama flagship for hand-made Japanese makeup brushes; and the ARTS&SCIENCE shops in Aoyama. Then back to the Aman.',
+        opts:[['EW.Pharmacy by Edenworks','Dried flowers, scent and matcha · Harajuku','EW.Pharmacy Harajuku'],
+              ['Hakuhodo Minami Aoyama','Hand-made makeup brushes · 3F','HAKUHODO Minami Aoyama'],
+              ['ARTS&SCIENCE Aoyama','The flagship','ARTS&SCIENCE Aoyama women flagship'],
+              ['ARTS&SCIENCE &SHOP','Across the street, in a 1980s apartment block','ARTS&SCIENCE &SHOP Aoyama']] },
+      { time:'20:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
+        title:'Shima', sub:'Dinner · Wagyu steak · Nihonbashi',
+        facts:['Wagyu steak','3 covers','20:30'],
+        q:'Shima Nihonbashi', addr:'Heiwa Fudosan Nihonbashi Bldg B1, 3-5-12 Nihonbashi, Chuo-ku, Tokyo 103-0027',
+        notes:'Chef Manabu Oshima’s basement steak counter is a Tokyo institution and one of the hardest seats in the city: we have secured a special late seating at 20:30 for the three of you. Wagyu sirloin and fillet are ordered by the 100 grams and cooked in front of you with absolute precision. Around it, the classics people return for: the onion gratin soup, a cold seafood platter, and the famous wagyu sando, perhaps the most celebrated sandwich in Japan. Order a little less than you think; you can always add another 100 grams.',
+        alert:NOSCENT }
+    ] },
+
+  /* ── DAY 4 · Sun 20 Dec · Ninomaru, Lambert, Joni Waka ── */
+  { date:'2026-12-20', dayNum:4, weekday:'Sunday, 20 December', cities:['Tokyo'], hotel:'aman', people:['iko','joni'], occasion:'Art day', feature:true,
+    headline:'Inside Tokyo’s art world with Joni Waka',
+    notes:'A castle garden and matcha in the morning; then Joni Waka takes you inside Tokyo’s art world. The priority of the day is a private artist’s studio.',
+    stops:[
+      { time:'09:30', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Ninomaru Garden', sub:'Imperial Palace East Gardens · five minutes from the Aman',
+        q:'Ninomaru Garden', addr:'1-1 Chiyoda, Chiyoda-ku, Tokyo 100-0001',
+        notes:'Ponds, pines and winter camellias on the grounds of Edo Castle, laid out after a plan by the 17th-century tea master Kobori Enshu, with the stone walls of the old keep above. Free, and quiet on a Sunday morning.' },
+      { time:'10:45', type:'restaurant', badge:REQ, status:'requested', featured:true,
+        title:'LAMBERT', sub:'Matcha café · Shinjuku',
+        facts:['Matcha','3 covers','10:45'],
+        q:'LAMBERT', addr:'3-22-15 Hyakunincho, Shinjuku-ku, Tokyo 169-0073',
+        notes:'From your list: a matcha café and gallery in a restored 70-year-old wooden house, with tatami, a garden and a koi pond, tucked into a residential street. The matcha is excellent, served pure or as a latte, and the seats inside are very few, so we reserve them for you.' },
+      { time:'12:30', type:'restaurant', badge:'Joni’s choice', status:'pending',
+        title:'Lunch with Joni Waka', sub:'Chosen by Joni around the day',
+        notes:'Joni Waka picks the place, close to where the afternoon begins.' },
+      { time:'14:00', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'A private studio visit', sub:'With Joni Waka · the priority of the day',
+        facts:['Contemporary art','Private','With the artist'],
+        notes:'Joni introduces you to a Japanese contemporary artist in their studio: see the work where it is made and talk with the artist. Joni is choosing the artist around your collection, subject to availability, and we confirm the name in writing.' },
+      { time:'16:00', type:'activity', badge:REQ, status:'requested',
+        title:'Joni’s Tokyo · Nakameguro & Daikanyama', sub:'A private collection or gallery, then the shops',
+        q:'Tsutaya Books Daikanyama', addr:'Daikanyama T-Site, 17-5 Sarugakucho, Shibuya-ku, Tokyo 150-0033',
+        notes:'A private collection or a gallery opened for you, shaped by Joni on the day, ending in Nakameguro and Daikanyama with the places from your list.',
+        opts:[['JANTIQUES','Vintage clothing and textiles · Nakameguro','Jantiques Nakameguro'],
+              ['Daikanyama T-Site','The bookshops, art books and magazines','Tsutaya Books Daikanyama'],
+              ['Liberta Perfume','Custom perfume lab · Nakameguro','Liberta Perfume Naka-Meguro']] },
+      { time:'Evening', type:'restaurant', badge:'Being chosen', status:'pending', tbc:true,
+        title:'Dinner · being chosen', sub:'A relaxed local favourite, à la carte, open on Sunday',
+        notes:'Many of Tokyo’s best restaurants close on Sundays. Tomoko-san is choosing a relaxed local favourite where you can order as you like. Details to follow.' }
+    ] },
+
+  /* ── DAY 5 · Mon 21 Dec · Toyosu, drive to Hakone ── */
+  { date:'2026-12-21', dayNum:5, weekday:'Monday, 21 December', cities:['Tokyo','Hakone'], hotel:'espacio', people:['iko','tomoko'], occasion:null, feature:true,
+    headline:'Toyosu at dawn, then the road to Hakone',
+    notes:'The fish market at dawn with Tomoko-san, breakfast back at the Aman, then an unhurried drive into the mountains with Iko-san, the spa and a kaiseki dinner. Your large luggage is forwarded to Espacio.',
+    stops:[
+      { time:'04:30', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'Toyosu fish market at dawn, with Tomoko-san', sub:'Tuna auction · wholesale market · sushi breakfast',
+        facts:['Leave the Aman 04:30','With Tomoko-san','Sushi breakfast'],
+        q:'Toyosu Fisheries Intermediate Wholesale Market', addr:'6-5-1 Toyosu, Koto-ku, Tokyo 135-0061',
+        notes:'Tomoko-san, Happy Camper’s founder, takes you in: the tuna auction, then the nakaoroshi, the intermediate wholesale market where Tokyo’s top chefs buy their fish each morning, and a sushi breakfast. Wear warm layers and flat, closed shoes that can get wet; floors are hosed down constantly. If the private visit is not possible on this date, it moves to Saturday 19 December at 05:00.' },
+      { time:'09:20', type:'hotel', badge:'At leisure', status:'pending',
+        title:'Back at the Aman', sub:'Breakfast until 10:00 · pack',
+        q:'Aman Tokyo', addr:HOTELS.aman.addr,
+        notes:'Rest, or breakfast before the 10:00 last order. Your large luggage is forwarded to Espacio; keep an overnight bag with you.' },
+      { time:'11:30', type:'transport', badge:'With Iko-san', status:'iko',
+        title:'A slow drive to Hakone', sub:'With Iko-san and your driver',
+        notes:'About two hours, unhurried, with views of Mount Fuji if the sky is clear.' },
+      { time:'Afternoon', type:'activity', badge:'Optional', status:'pending',
+        title:'Lake Ashi & Hakone Shrine', sub:'If time and the weather allow',
+        q:'Hakone Shrine', addr:'80-1 Motohakone, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0522',
+        notes:'Fuji across the lake, and the shrine’s red torii standing in the water. If Fuji is hiding, the Hakone Open-Air Museum, with its Picasso pavilion and sculptures in the hills, is a fine alternative.',
+        opts:[['Hakone Shrine','The torii in the lake','Hakone Shrine'],
+              ['Lake Ashi','Fuji views on a clear day','Lake Ashi'],
+              ['Hakone Open-Air Museum','If Fuji is hidden','The Hakone Open-Air Museum']] },
+      { time:'16:00', type:'hotel', badge:'Self-booked', status:'self-booked',
+        title:'Espacio Hakone', sub:'Miyanoshita · two nights',
+        q:HOTELS.espacio.q, addr:HOTELS.espacio.addr,
+        notes:'Only nine villas at the bottom of the Hayakawa valley in Dogashima, one of Hakone’s seven historic hot springs, reached by the hotel’s own little funicular down the gorge. Rooms look over the river and the waterfall, each with its own onsen. Booked through FF Global Group.' },
+      { time:'16:30', type:'activity', badge:REQ, status:'requested',
+        title:'Spa treatments at Espacio', sub:'Donny 16:30 · London & Daisy 18:30',
+        notes:'The spa has a single treatment room, so the times are staggered. Reserved by us, charged by the hotel.' },
+      { time:'20:00', type:'restaurant', badge:REQ, status:'requested', featured:true,
+        title:'Kaiseki at Espacio', sub:'Dinner · Kaiseki · at the hotel',
+        facts:['Kaiseki','3 covers','20:00'],
+        q:HOTELS.espacio.q, addr:HOTELS.espacio.addr,
+        notes:'The hotel’s kaiseki: a seasonal progression of small courses built on mountain and Sagami Bay produce, served in the calm of the valley. Your dietary preferences are shared with the kitchen in advance.' }
+    ] },
+
+  /* ── DAY 6 · Tue 22 Dec · Pola, Lalique, Orient Express, THE HIRAMATSU ── */
+  { date:'2026-12-22', dayNum:6, weekday:'Tuesday, 22 December', cities:['Hakone'], hotel:'espacio', people:['iko'], occasion:null, feature:true,
+    headline:'Lalique, the Orient Express and THE HIRAMATSU',
+    notes:'The Pola Museum, then René Lalique’s glass and a private tea in his Orient Express carriage, and dinner off property at THE HIRAMATSU.',
+    stops:[
+      { time:'Morning', type:'hotel', badge:'At leisure', status:'pending',
+        title:'Breakfast and the onsen', sub:'Espacio Hakone',
+        notes:'A slow morning in the valley.' },
+      { time:'11:00', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Pola Museum of Art', sub:'Sengokuhara · about 1.5 hours',
+        q:'Pola Museum of Art', addr:'1285 Kozukayama, Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
+        notes:'Monet, Renoir, Picasso and Japanese modern painting in a glass building sunk into the beech forest, with a woodland walk outside. The collection was built by the founder of Pola, the cosmetics house, which makes it a neat companion to the afternoon.' },
+      { time:'13:00', type:'restaurant', badge:REQ, status:'requested', tbc:true,
+        title:'Soba lunch in Hakone', sub:'Hand-made soba at a Hakone house',
+        notes:'A simple, very good soba lunch between the two museums. The name follows with the confirmation.' },
+      { time:'14:15', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Lalique Museum, Hakone', sub:'Sengokuhara · closes 16:00',
+        q:'Lalique Museum, Hakone', addr:'186-1 Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
+        notes:'René Lalique’s jewellery and glass, including the perfume bottles he designed for François Coty that first made his name: early proof that the bottle can sell the scent.' },
+      { time:'15:20', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'Private tea on the Orient Express', sub:'Lalique’s 1929 Pullman carriage · until 16:00',
+        facts:['Private','Tea & dessert','Three guests'],
+        q:'Lalique Museum, Hakone', addr:'186-1 Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
+        notes:'The museum’s 1929 Orient Express Pullman carriage, lined with more than 150 glass panels by Lalique, reserved for the three of you alone, with tea and dessert on board. Then back to Espacio for the onsen.' },
+      { time:'19:30', type:'restaurant', badge:'Held for you', status:'requested', featured:true,
+        title:'THE HIRAMATSU, Sengokuhara', sub:'Dinner · Italian tasting menu · Sengokuhara',
+        facts:['Italian tasting menu','3 covers','19:30'],
+        q:'THE HIRAMATSU HOTELS & RESORTS SENGOKUHARA', addr:'1245-337 Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
+        notes:'Hiramatsu made its name with French and Italian cooking of real seriousness, and its Hakone hotel is a quiet showcase for it: an Italian tasting menu built on local ingredients, with bread people talk about long after. After the main course, a look at the hotel’s paintings, with works by Chagall and Feininger, then dessert upstairs. We hold this table for you.',
+        alert:NOSCENT }
+    ] },
+
+  /* ── DAY 7 · Wed 23 Dec · Shinkansen, ikebana, teamLab, Gogyo ── */
+  { date:'2026-12-23', dayNum:7, weekday:'Wednesday, 23 December', cities:['Hakone','Kyoto'], hotel:'sixsenses', people:['iko'], occasion:null, feature:true,
+    headline:'Bullet train to Kyoto, ikebana and ramen',
+    notes:'The Shinkansen to Kyoto, ikebana with a floral artist, then Japan’s largest teamLab or a quiet evening, and an easy ramen dinner. Your luggage travels separately to Six Senses.',
+    stops:[
+      { time:'10:00', type:'transport', badge:'With Iko-san', status:'iko',
+        title:'Depart Espacio', sub:'About 40 minutes to Odawara Station',
+        q:'Odawara Station', addr:'1-1-1 Shiroyama, Odawara, Kanagawa 250-0045' },
+      { time:'11:00', type:'transport', badge:REQ, status:'requested',
+        title:'Shinkansen to Kyoto', sub:'Green Car · about 2 hours · with Iko-san',
+        q:'Odawara Station', addr:'1-1-1 Shiroyama, Odawara, Kanagawa 250-0045',
+        notes:'First-class Green Car seats for the four of you. Mount Fuji appears on the right-hand side soon after Odawara: the D seats are at that window. Your Kyoto driver meets you on the platform side of the ticket gates.' },
+      { time:'13:15', type:'restaurant', badge:'On the day', status:'pending',
+        title:'Lunch near Kyoto Station', sub:'Chosen on the day with Iko-san',
+        notes:'Something quick and good before the afternoon.' },
+      { time:'14:30', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'Ikebana with a floral artist', sub:'Private session · about 1.5 hours',
+        facts:['Ikebana','Private','Your own arrangement'],
+        notes:'A private session bringing together traditional ikebana and the work of a contemporary floral artist: the ideas behind it, then an arrangement of your own with seasonal branches and flowers. The floral artist’s fee is invoiced separately; the studio follows with the confirmation.' },
+      { time:'16:30', type:'activity', badge:'Optional', status:'pending',
+        title:'teamLab Biovortex Kyoto', sub:'Near Kyoto Station · open until 21:00',
+        q:'teamLab Biovortex Kyoto', addr:'21-5 Higashikujo Higashiiwamotocho, Minami-ku, Kyoto 601-8006',
+        notes:'From your list: teamLab’s largest museum in Japan, a sequence of rooms of light, water and moving images that respond to you. Allow at least two hours. Or straight to Six Senses for a quiet evening.' },
+      { time:'18:30', type:'hotel', badge:'Self-booked', status:'self-booked',
+        title:'Six Senses Kyoto', sub:'Higashiyama · three nights',
+        q:'Six Senses Kyoto', addr:HOTELS.sixsenses.addr,
+        notes:'Calm and wellness-minded, beside the Toyokuni shrine and walking distance from Sanjusangen-do, Kiyomizu and the lanes of Higashiyama. The spa, with its baths and saunas, is one of the best in Kyoto. Booked through FF Global Group.' },
+      { time:'20:00', type:'restaurant', badge:REQ, status:'requested', featured:true,
+        title:'Kyoto Gogyo', sub:'Dinner · Burnt-miso ramen · Nakagyo',
+        facts:['Ramen','3 covers','20:00'],
+        q:'KYOTO GOGYO', addr:'452 Jumonjicho, Nakagyo-ku, Kyoto 604-8121',
+        notes:'Casual and fun after the journey. Gogyo’s famous bowl is kogashi miso: miso scorched in very hot lard until it turns black and smoky, then poured over rich broth and noodles. It looks alarming and tastes deep, bitter-sweet and addictive. Served in a timbered old merchant house; the shoyu version is there for anyone who prefers it lighter.',
+        alert:GRILL }
+    ] },
+
+  /* ── DAY 8 · Thu 24 Dec · Christmas Eve ── */
+  { date:'2026-12-24', dayNum:8, weekday:'Thursday, 24 December', cities:['Kyoto'], hotel:'sixsenses', people:['iko'], occasion:'Christmas Eve', feature:true,
+    headline:'Shoguns, a sword master and a potter',
+    notes:'The shogun’s palace and its garden, a private lesson with a sword master, a hands-on hour with a potter in Kiyomizu, and Christmas Eve at one of Kyoto’s great counters.',
+    stops:[
+      { time:'09:30', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Nijo Castle · Ninomaru Palace & Garden', sub:'From your list',
+        q:'Nijo Castle', addr:'541 Nijojocho, Nakagyo-ku, Kyoto 604-8301',
+        notes:'The shoguns’ Kyoto palace, built by Tokugawa Ieyasu in 1603: nightingale floors that sing underfoot to warn of intruders, rooms of painted screens by the Kano school, and the Ninomaru Garden from your list.' },
+      { time:'12:00', type:'restaurant', badge:'On the day', status:'pending',
+        title:'Lunch in Kyoto', sub:'Chosen on the day with Iko-san' },
+      { time:'14:00', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'A private samurai sword session', sub:'With a sword master · about 1.5 hours',
+        facts:['Private','Etiquette, stances, the draw'],
+        notes:'A private class with a sword master: the etiquette, the stances and the draw, handling a blade under the instructor’s safety rules. The dojo fee is invoiced separately; the dojo follows with the confirmation.' },
+      { time:'16:00', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'Ceramics with a potter · Kiyomizu', sub:'Private, hands-on · about 1.5 hours',
+        facts:['Kiyomizu-yaki','Private','Finished & shipped'],
+        notes:'The lanes below Kiyomizu-dera have fired Kyoto’s Kiyomizu-yaki for four centuries. Shape a piece of your own with a potter, about 20 minutes on foot from Six Senses; it is finished, fired and shipped to you. The potter’s fee is invoiced separately. Back at Six Senses around 17:45 to dress for dinner.' },
+      { time:'18:30', type:'restaurant', badge:REQ, status:'requested', featured:true, counter:true,
+        title:'Gion Sasaki', sub:'Christmas Eve dinner · Kappo · Gion',
+        facts:['Kappo counter','3 covers','18:30 sharp'],
+        q:'Gion Sasaki', addr:'566-27 Komatsucho, Higashiyama-ku, Kyoto 605-0811',
+        notes:'Chef Hiroshi Sasaki’s counter is the most joyful seat in Kyoto: an open kitchen, a team that cooks and talks with the room, and seasonal Kyoto cooking served with real theatre. Every guest starts together at 18:30, so please be there ten minutes early. Christmas Eve seats here are extremely scarce: we have requested them, and if they cannot be confirmed, Tomoko-san will propose a counter of similar standing.',
+        alert:FRAGRANCE }
+    ] },
+
+  /* ── DAY 9 · Fri 25 Dec · Christmas Day ── */
+  { date:'2026-12-25', dayNum:9, weekday:'Friday, 25 December', cities:['Kyoto'], hotel:'sixsenses', people:['iko'], occasion:'Christmas Day', feature:true,
+    headline:'The last Tenjin market of the year',
+    notes:'Kitano Tenmangu’s last market of the year, two great craft houses, lunch at a 560-year-old soba house, your tea ceremony and Higashiyama at dusk, then Christmas dinner.',
+    stops:[
+      { time:'08:30', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Shimai-Tenjin market', sub:'Kitano Tenmangu · about 1.5 hours',
+        q:'Kitano Tenman-gu', addr:'Bakurocho, Kamigyo-ku, Kyoto 602-8386',
+        notes:'The market falls on the 25th of every month, and December’s, the shimai-Tenjin, is the last and liveliest of the year: antiques, ceramics, vintage kimono and New Year decorations. Go early, bring cash, and bargain gently.' },
+      { time:'10:30', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Kaikado & Kohchosai Kosuga', sub:'Two of Kyoto’s great craft houses',
+        q:'Kaikado', addr:'84-1 Umeminatocho, Shimogyo-ku, Kyoto 600-8127',
+        notes:'Kaikado has made hand-formed tea caddies of copper, brass and tin since 1875: the lid slides closed under its own weight and seals perfectly. Kohchosai Kosuga turns Kyoto bamboo into baskets, chopsticks and everyday objects of real beauty.',
+        opts:[['Kaikado','Tea caddies since 1875','Kaikado'],
+              ['Kaikado Café','Coffee in a 1927 tram-company building, a short walk away','Kaikado Cafe'],
+              ['Kohchosai Kosuga','Bamboo · Sanjo','Kohchosai Kosuga Kyoto']] },
+      { time:'12:15', type:'restaurant', badge:REQ, status:'requested', featured:true,
+        title:'Honke Owariya', sub:'Lunch · Soba · since 1465',
+        facts:['Soba','3 covers','12:15'],
+        q:'Honke Owariya Main Branch', addr:'322 Nioumontsukinukecho, Nakagyo-ku, Kyoto 604-0841',
+        notes:'Kyoto’s oldest restaurant began as a confectioner and has been run by one family for sixteen generations; today it is led by Ariko Inaoka, a photographer and the first daughter to head the house. Order the hourai soba: five stacked lacquer trays of buckwheat noodles with a tray of toppings (tempura shrimp, shiitake, omelette, sesame, daikon) to add as you go. Shinise, the old family houses, are among the oldest brands on earth.' },
+      { time:'14:00', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'A private tea ceremony', sub:'With a tea master · 2 hours',
+        facts:['Chanoyu','Private','Three guests'],
+        notes:'Two hours with a tea master in a dedicated tea house, for the three of you alone: the ritual, ceremonial matcha with seasonal sweets, and whisking your own bowl. The tea house follows with the confirmation.' },
+      { time:'16:30', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Higashiyama at dusk', sub:'Ninenzaka & Sannenzaka',
+        q:'Ninenzaka', addr:'Ninenzaka, Higashiyama-ku, Kyoto 605-0826',
+        notes:'The stone lanes below Kiyomizu-dera, close to Six Senses, as the lanterns come on and the day-trippers leave.',
+        opts:[['Ninenzaka','The lower lane','Ninenzaka'],['Sannenzaka','Up towards Kiyomizu-dera','Sannenzaka']] },
+      { time:'Evening', type:'restaurant', badge:'Being chosen', status:'pending', tbc:true,
+        title:'Christmas dinner · being chosen', sub:'A lively teppanyaki or grill, à la carte',
+        notes:'Tomoko-san is choosing a lively teppanyaki or grill for Christmas night, à la carte. Details to follow.' }
+    ] },
+
+  /* ── DAY 10 · Sat 26 Dec · Fushimi Inari, Mariko Mori, sushi ── */
+  { date:'2026-12-26', dayNum:10, weekday:'Saturday, 26 December', cities:['Kyoto','Tokyo'], hotel:'bulgari', people:['iko','joni'], occasion:'Art day', feature:true,
+    headline:'Fushimi Inari, Mariko Mori and sushi',
+    notes:'Your last full day: Fushimi Inari in the early morning, the train to Tokyo, Mariko Mori’s retrospective with Joni Waka, and sushi in Ginza. Your luggage is forwarded to Bulgari. Iko-san’s last day with you.',
+    stops:[
+      { time:'08:00', type:'activity', badge:'With Iko-san', status:'iko',
+        title:'Fushimi Inari Taisha', sub:'About an hour, before the crowds',
+        q:'Fushimi Inari Taisha', addr:'68 Fukakusa Yabunouchicho, Fushimi-ku, Kyoto 612-0882',
+        notes:'The vermilion torii tunnels in the quiet of the early morning. Each gate was donated by a business praying for prosperity, with the donor’s name painted on the back: a very Japanese kind of branding. Then on to Kyoto Station.' },
+      { time:'10:30', type:'transport', badge:REQ, status:'requested',
+        title:'Nozomi to Tokyo', sub:'Green Car · about 2 hours 15 minutes · with Iko-san',
+        q:'Kyoto Station', addr:'Higashishiokoji Kamadonocho, Shimogyo-ku, Kyoto 600-8216',
+        notes:'Fuji is on the left heading east: the A seats are at that window. Your Tokyo driver meets you at Tokyo Station.' },
+      { time:'13:00', type:'hotel', badge:'Self-booked', status:'self-booked',
+        title:'Bulgari Hotel Tokyo & lunch', sub:'Tokyo Midtown Yaesu · beside Tokyo Station',
+        q:'Bvlgari Hotel Tokyo', addr:HOTELS.bulgari.addr,
+        notes:'Your last night, on the top floors of Tokyo Midtown Yaesu, with the lobby on the 40th floor. Lunch at the hotel or nearby, as you like. Booked through FF Global Group.' },
+      { time:'14:00', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'Mariko Mori · All That Shines', sub:'Mori Art Museum, 53F · with Joni Waka',
+        facts:['Retrospective','With Joni Waka','Then a gallery or studio'],
+        q:'Mori Art Museum', addr:'Roppongi Hills Mori Tower 53F, 6-10-1 Roppongi, Minato-ku, Tokyo 106-6150',
+        notes:'The Mori Art Museum’s major retrospective, her first in Japan in more than twenty years: some forty works across three decades, from the early photographs in which she cast herself as a cyber-pop heroine to the luminous later installations, with Tokyo below from the 53rd floor. Then one gallery or studio of Joni’s choosing.' },
+      { time:'17:30', type:'activity', badge:'Optional', status:'pending',
+        title:'Ginza · vintage watches', sub:'If time allows',
+        notes:'Tokyo is the world’s great city for vintage watches, and Ginza’s specialist dealers have vintage Rolex and more in remarkable condition. Purchases are paid in store.' },
+      { time:'19:30', type:'restaurant', badge:REQ, status:'requested', featured:true, counter:true,
+        title:'Sushi Harutaka', sub:'Dinner · Sushi omakase · Ginza',
+        facts:['Sushi omakase','3 covers','19:30'],
+        q:'Ginza Harutaka', addr:'6F, 8-3-1 Ginza, Chuo-ku, Tokyo 104-0061',
+        notes:'Harutaka Takahashi trained at Sukiyabashi Jiro before opening his own counter, now with three Michelin stars. His style is uncompromising Edomae: shari seasoned with a sharp, assertive vinegar that some find bracing and others love, superb chutoro and otoro, and anago that melts. We have requested Harutaka; if it cannot confirm, we book a counter of the same standing.',
+        alert:FRAGRANCE }
+    ] },
+
+  /* ── DAY 11 · Sun 27 Dec · Departure ── */
+  { date:'2026-12-27', dayNum:11, weekday:'Sunday, 27 December', cities:['Tokyo'], hotel:null, people:[], occasion:'Departure',
+    headline:'A last morning, then home',
+    notes:'A last morning of shopping, or simply breakfast and the spa at Bulgari, before your evening flight.',
+    stops:[
+      { time:'Morning', type:'activity', badge:'Optional', status:'pending',
+        title:'Kuramae & Kappabashi', sub:'Craft shops and the kitchen-tool street',
+        q:'kakimori', addr:'1-6-2 Misuji, Taito-ku, Tokyo 111-0055',
+        notes:'Kuramae’s craft shops: SyuRo for everyday objects (opens at 12:00) and Kakimori for made-to-order notebooks and ink. Most of Kappabashi’s kitchen-tool shops close on Sundays, so only a few will be open.',
+        opts:[['Kakimori','Made-to-order notebooks and ink · from 11:00','kakimori'],
+              ['SyuRo','Everyday objects · from 12:00','SyuRo'],
+              ['Kappabashi','Mostly closed on Sundays','Kappabashi Kitchen Supply Town']] },
+      { time:'Or', type:'activity', badge:'Optional', status:'pending',
+        title:'A last hour in Ginza', sub:'A short walk from Bulgari',
+        q:'Ginza Itoya', addr:'2-7-15 Ginza, Chuo-ku, Tokyo 104-0061',
+        notes:'Twelve floors of stationery and paper at G.Itoya, the great department stores, and a tsuboyaki-imo sweet potato stop. Or simply breakfast and the spa at Bulgari.' },
+      { time:'16:30', type:'transport', badge:'Logistics', status:'logistics',
+        title:'To Haneda', sub:'Your driver · about 30 minutes',
+        q:'Haneda Airport Terminal 3', addr:'Haneda Airport Terminal 3, Ota-ku, Tokyo 144-0041',
+        notes:'Your driver takes you to the airport, where the VIP service assists you through departure. We will confirm the pick-up time the day before.' },
+      { time:'19:45', type:'flight', badge:'Logistics', status:'logistics',
+        title:'Depart Haneda · JL 4', sub:'Terminal 3 · to New York JFK, arriving 19:30 the same day · AA 8496',
+        notes:'Safe travels, and thank you for travelling with us.' }
+    ] }
+];
+
+/* ═══════════════════════════════════════════════════════
+   GOOGLE PLACE IDS — exact pins, keyed by q. Verified 11 Dec 2026 (Google Places).
+   A verbatim maps.app.goo.gl mapsLink still takes priority.
+═══════════════════════════════════════════════════════ */
+var PLACE_IDS = {
+  'Aman Tokyo':'ChIJfV9KdPiLGGARn4ma2GUEoJo',
+  'ESPACIO HAKONE GEIHINNKAN Rin-Po-Ki-Ryu':'ChIJN6ih-VOjGWARYOTqrnbwH50',
+  'Six Senses Kyoto':'ChIJxw86kOEJAWARjz2nCSevbI8',
+  'Bvlgari Hotel Tokyo':'ChIJaZec4c2LGGARhO_j0zirIOw',
+  'Haneda Airport Terminal 3':'ChIJ01PIBVRhGGARR1RZERfkuvo',
+  'Marunouchi Naka-dori Ave':'ChIJo7Mtxe-LGGARKusZ6He1gNs',
+  'Ad Museum Tokyo':'ChIJ2VtGysKLGGAR2oS8_Y_o-pk',
+  'Juttoku':'ChIJGYS7K_yMGGARLIPTen5rNfU',
+  'Nezu Museum':'ChIJxU48-2OLGGARHMtB5RAhytA',
+  'AMORE Vintage AOYAMA':'ChIJp_-ltKGMGGARmK5OwD06Mb4',
+  'AMORE Omotesando':'ChIJCzp6MKGMGGARPtLXGLx9x_o',
+  'Paradise Vintage Tokyo':'ChIJcXvfwrKNGGARfrgLGEXT95Q',
+  'SAVOY Azabujuban':'ChIJsV7GIZ6LGGARbnXuYG1VmG4',
+  'THE NOTE BAR Omotesando':'ChIJSY1HcpyNGGARYJxPwmyAux8',
+  'ann fragrance Omotesando atelier':'ChIJzydsRqmNGGARasAdGd28VsI',
+  'EW.Pharmacy Harajuku':'ChIJT4_oyLKMGGARU9heWgBUAko',
+  'HAKUHODO Minami Aoyama':'ChIJpznwd2CLGGARJtNF7HMLRTw',
+  'ARTS&SCIENCE Aoyama women flagship':'ChIJQwXWS2SLGGARooZuEBKkLCI',
+  'ARTS&SCIENCE &SHOP Aoyama':'ChIJCR_54WOLGGAR7ts4oU9L9Zc',
+  'Shima Nihonbashi':'ChIJNb3eqeKLGGARYo0br3E36Q4',
+  'Ninomaru Garden':'ChIJPfFaQhOMGGARjVQvYLlU3M0',
+  'LAMBERT':'ChIJmxV2JgCNGGARuujoiShaWtI',
+  'Jantiques Nakameguro':'ChIJq6puiUmLGGARElnBPJrtmmU',
+  'Tsutaya Books Daikanyama':'ChIJgfjQvk-LGGARqVwq1_ra-dY',
+  'Liberta Perfume Naka-Meguro':'ChIJXb9_nNSLGGARvCQeWzKirBI',
+  'Toyosu Fisheries Intermediate Wholesale Market':'ChIJlVzTQeCJGGARBJBnw8Oku6M',
+  'Hakone Shrine':'ChIJtcIqzYuYGWARmuDHR2ij5Ko',
+  'Lake Ashi':'ChIJoT-oK-mYGWARy-ItUPA6ekk',
+  'The Hakone Open-Air Museum':'ChIJMfOWowSiGWARX2wK6ac5jlg',
+  'Pola Museum of Art':'ChIJr3KVs2qfGWAR3xgPYVnRi44',
+  'Lalique Museum, Hakone':'ChIJr42FJaifGWARVOya-BFqANs',
+  'THE HIRAMATSU HOTELS & RESORTS SENGOKUHARA':'ChIJi0MFcKifGWARpyyzOzL_9NE',
+  'Odawara Station':'ChIJuWAWN1akGWARzf3qZtZIduw',
+  'Kyoto Station':'ChIJ7wKLka4IAWARCByidG5EGrY',
+  'Tokyo Station':'ChIJC3Cf2PuLGGAROO00ukl8JwA',
+  'teamLab Biovortex Kyoto':'ChIJUW4XawAJAWARO8Dp88_nego',
+  'KYOTO GOGYO':'ChIJ9zIW2JAIAWARozBJ2cctBmQ',
+  'Nijo Castle':'ChIJC5srCtQHAWARLy9qkFmHaxA',
+  'Gion Sasaki':'ChIJQ5k9icYIAWARLllXhdR6meY',
+  'Kitano Tenman-gu':'ChIJbeDwe-0HAWARGu4ubMH-Jls',
+  'Kaikado':'ChIJg39PbJUIAWARf8SlDl6Zec8',
+  'Kaikado Cafe':'ChIJfTiJ-rAIAWAR45KCES8LUH4',
+  'Kohchosai Kosuga Kyoto':'ChIJ3_L2GpMIAWARZ_2IG36pIdI',
+  'Honke Owariya Main Branch':'ChIJ5epEaYYIAWARvASBVbwnCOM',
+  'Ninenzaka':'ChIJlwyrGNAIAWARNb5hUHdZruY',
+  'Sannenzaka':'ChIJr_gZonkIAWARB1xyACZNUKM',
+  'Fushimi Inari Taisha':'ChIJIW0uPRUPAWAR6eI6dRzKGns',
+  'Mori Art Museum':'ChIJg5RCD3eLGGAR6dbIHRM98w8',
+  'Ginza Harutaka':'ChIJ04DI3-iLGGARdv1aRxgdFO0',
+  'SyuRo':'ChIJ2dzVprqOGGARjGMuMc-WiQs',
+  'kakimori':'ChIJYzGkb7eOGGARNSIHlHC_mbY',
+  'Kappabashi Kitchen Supply Town':'ChIJXYV-6JWOGGAR85vIZbM1RCE',
+  'Ginza Itoya':'ChIJKQAKAOSLGGARwGhpOXWgfYo',
+  'Tokyo Midtown Yaesu':'ChIJ7bdA-w2LGGAR_J0QgTXCquw'
+};
+
+/* ═══════════════════════════════════════════════════════
+   JAPANESE PLACE DIRECTORY — for the taxi card
+   Keyed by q. A stop or hotel shows 🚕 Taxi only when it has an entry here.
+═══════════════════════════════════════════════════════ */
+var JA_DIR = {
+  'Aman Tokyo':{ name:'アマン東京', en:'Aman Tokyo', addr:'〒100-0004 東京都千代田区大手町1-5-6 大手町タワー', tel:'+81352243333' },
+  'Bvlgari Hotel Tokyo':{ name:'ブルガリ ホテル 東京', en:'Bulgari Hotel Tokyo', addr:'〒104-0028 東京都中央区八重洲2-2-1 東京ミッドタウン八重洲', tel:'+81362623333' },
+  'Six Senses Kyoto':{ name:'シックスセンシズ 京都', en:'Six Senses Kyoto', addr:'〒605-0932 京都府京都市東山区妙法院前側町431', tel:'+81755310700' },
+  'ESPACIO HAKONE GEIHINNKAN Rin-Po-Ki-Ryu':{ name:'ESPACIO 箱根迎賓館 麟鳳亀龍', en:'Espacio Hakone', addr:'〒250-0404 神奈川県足柄下郡箱根町宮ノ下72', tel:'+81460879200' },
+  'Haneda Airport Terminal 3':{ name:'羽田空港 第3ターミナル', en:'Haneda Airport Terminal 3', addr:'〒144-0041 東京都大田区羽田空港2丁目', tel:'' },
+  'Ad Museum Tokyo':{ name:'アドミュージアム東京', en:'The Ad Museum Tokyo', addr:'〒105-7090 東京都港区東新橋1-8-2 カレッタ汐留', tel:'+81362182500' },
+  'Juttoku':{ name:'Juttoku（お香）', en:'Juttoku', addr:'〒162-0851 東京都新宿区弁天町23', tel:'+81362055211' },
+  'Nezu Museum':{ name:'根津美術館', en:'Nezu Museum', addr:'〒107-0062 東京都港区南青山6-5-1', tel:'+81334002536' },
+  'SAVOY Azabujuban':{ name:'SAVOY 麻布十番', en:'SAVOY Azabu-Juban', addr:'〒106-0045 東京都港区麻布十番2-20-12 オリエント麻布 1F', tel:'+81366658102' },
+  'Shima Nihonbashi':{ name:'しま（日本橋）', en:'Shima', addr:'〒103-0027 東京都中央区日本橋3-5-12 平和不動産日本橋ビル B1', tel:'+81332717889' },
+  'Ninomaru Garden':{ name:'皇居東御苑 二の丸庭園', en:'Ninomaru Garden', addr:'〒100-0001 東京都千代田区千代田1-1', tel:'' },
+  'LAMBERT':{ name:'LAMBERT（ランベール）', en:'LAMBERT', addr:'〒169-0073 東京都新宿区百人町3-22-15', tel:'' },
+  'Toyosu Fisheries Intermediate Wholesale Market':{ name:'豊洲市場 水産仲卸売場棟', en:'Toyosu Market', addr:'〒135-0061 東京都江東区豊洲6-5-1', tel:'' },
+  'Pola Museum of Art':{ name:'ポーラ美術館', en:'Pola Museum of Art', addr:'〒250-0631 神奈川県足柄下郡箱根町仙石原小塚山1285', tel:'+81460842111' },
+  'Lalique Museum, Hakone':{ name:'箱根ラリック美術館', en:'Lalique Museum, Hakone', addr:'〒250-0631 神奈川県足柄下郡箱根町仙石原186-1', tel:'+81460842255' },
+  'THE HIRAMATSU HOTELS & RESORTS SENGOKUHARA':{ name:'THE HIRAMATSU ホテルズ&リゾーツ 仙石原', en:'THE HIRAMATSU Sengokuhara', addr:'〒250-0631 神奈川県足柄下郡箱根町仙石原1245-337', tel:'+81460838981' },
+  'Hakone Shrine':{ name:'箱根神社', en:'Hakone Shrine', addr:'〒250-0522 神奈川県足柄下郡箱根町元箱根80-1', tel:'' },
+  'Odawara Station':{ name:'小田原駅', en:'Odawara Station', addr:'〒250-0045 神奈川県小田原市城山1-1-1', tel:'' },
+  'Kyoto Station':{ name:'京都駅', en:'Kyoto Station', addr:'〒600-8216 京都府京都市下京区東塩小路釜殿町', tel:'' },
+  'KYOTO GOGYO':{ name:'京都五行', en:'Kyoto Gogyo', addr:'〒604-8121 京都府京都市中京区十文字町452', tel:'' },
+  'Nijo Castle':{ name:'元離宮二条城', en:'Nijo Castle', addr:'〒604-8301 京都府京都市中京区二条城町541', tel:'' },
+  'Gion Sasaki':{ name:'祇園 さゝ木', en:'Gion Sasaki', addr:'〒605-0811 京都府京都市東山区小松町566-27', tel:'+81755515000' },
+  'Kitano Tenman-gu':{ name:'北野天満宮', en:'Kitano Tenmangu', addr:'〒602-8386 京都府京都市上京区馬喰町', tel:'' },
+  'Kaikado':{ name:'開化堂', en:'Kaikado', addr:'〒600-8127 京都府京都市下京区梅湊町84-1', tel:'+81753515788' },
+  'Honke Owariya Main Branch':{ name:'本家尾張屋 本店', en:'Honke Owariya', addr:'〒604-0841 京都府京都市中京区仁王門突抜町322', tel:'+81752313446' },
+  'Ninenzaka':{ name:'二寧坂', en:'Ninenzaka', addr:'京都府京都市東山区清水2丁目', tel:'' },
+  'Fushimi Inari Taisha':{ name:'伏見稲荷大社', en:'Fushimi Inari Taisha', addr:'〒612-0882 京都府京都市伏見区深草藪之内町68', tel:'' },
+  'Mori Art Museum':{ name:'森美術館（六本木ヒルズ森タワー53階）', en:'Mori Art Museum', addr:'〒106-6150 東京都港区六本木6-10-1 六本木ヒルズ森タワー', tel:'' },
+  'Ginza Harutaka':{ name:'鮨 はる高', en:'Sushi Harutaka', addr:'〒104-0061 東京都中央区銀座8-3-1 6F', tel:'+81335731144' },
+  'kakimori':{ name:'カキモリ', en:'Kakimori', addr:'〒111-0055 東京都台東区三筋1-6-2', tel:'' },
+  'Ginza Itoya':{ name:'銀座 伊東屋 G.Itoya', en:'Ginza Itoya', addr:'〒104-0061 東京都中央区銀座2-7-15', tel:'' }
+};
+window.showTaxi=function(key){
+  var j=JA_DIR[key]; if(!j)return;
+  document.getElementById('taxi-body').innerHTML=''
+    +'<div class="taxi-card">'
+    +  '<div class="taxi-to">行き先 · DESTINATION</div>'
+    +  '<div class="taxi-name">'+esc(j.name)+'</div>'
+    +  '<div class="taxi-name-en">'+esc(j.en)+'</div>'
+    +  '<div class="taxi-addr">'+esc(j.addr)+'</div>'
+    +  '<div class="taxi-ask">ここまでお願いします。</div>'
+    +  '<div class="taxi-ask-en">Please take me here.</div>'
+    +'</div>'
+    +'<div class="taxi-actions">'
+    +  '<a href="'+gm(key)+'" target="_blank" rel="noopener" class="taxi-act pri">📍 Open in Maps</a>'
+    +  (j.tel?'<a href="tel:'+j.tel+'" class="taxi-act">📞 Call</a>':'')
+    +'</div>';
+  document.getElementById('taxi-modal').classList.add('active');
+  document.body.style.overflow='hidden';
+};
+window.closeTaxi=function(){
+  document.getElementById('taxi-modal').classList.remove('active');
+  document.body.style.overflow='';
+};
+
+/* ══════════════ DIETARY (canvas Diet tab · questionnaires not yet received, 11 Dec 2026) ══════════════ */
+var DIET = {
+  summary:'We are still waiting for your dietary questionnaires: one per guest, at diet.happycamper.food. As soon as we have them, each kitchen receives a written brief, and for set menus we ask for the planned menu in advance.',
+  all:'',
+  people:[
+    ['Donny','Questionnaire pending'],
+    ['London','Questionnaire pending'],
+    ['Daisy','Questionnaire pending']
+  ],
+  note:'Allergies and restrictions are much harder to accommodate once you are at the counter, so the sooner the better.',
+  ja:null
+};
+
+/* ══════════════ WISH LIST (proposal v14 · Your wish list) ══════════════ */
+var WISHLIST = {
+  fromList:[
+    ['AMORE Vintage · Paradise Vintage','Vintage Hermès & Chanel · Day 3'],
+    ['Nezu Museum','Day 3'],
+    ['Edenworks · Hakuhodo · ARTS&SCIENCE','Day 3'],
+    ['The Note Bar · Ann Fragrance','Day 3'],
+    ['SAVOY','Pizza lunch · Day 3'],
+    ['Juttoku','Incense · Day 2'],
+    ['Lambert','Matcha · Day 4'],
+    ['JANTIQUES · Daikanyama T-Site · Liberta Perfume','Day 4'],
+    ['Ninomaru Garden, Tokyo & Kyoto','Days 4 & 8'],
+    ['A fish market','Toyosu at dawn · Day 5'],
+    ['Espacio spa','Day 5'],
+    ['Ikebana with a floral artist','Day 7'],
+    ['teamLab','Biovortex Kyoto · Day 7'],
+    ['Samurai','Day 8'],
+    ['Ceramics, hands-on','Day 8'],
+    ['Kaikado · Kohchosai Kosuga','Day 9'],
+    ['Higashiyama · Ninenzaka & Sannenzaka','Day 9'],
+    ['Fushimi Inari','Day 10'],
+    ['Mariko Mori','Day 10'],
+    ['SyuRo · Kakimori · Kappabashi','Day 11'],
+    ['Ginza · Itoya · tsuboyaki-imo','Day 11'],
+    ['Private driver & guide','Every day']
+  ],
+  planning:[
+    { name:'Dinner, Friday 18 December', note:'A lively contemporary restaurant, à la carte' },
+    { name:'Dinner, Sunday 20 December', note:'A relaxed local favourite, open on Sunday' },
+    { name:'Christmas dinner, 25 December', note:'A lively teppanyaki or grill, à la carte' }
+  ],
+  optional:[
+    ['A private visit to a Nishijin silk weaver','Kyoto, in place of Nijo Castle on Day 8'],
+    ['A private evening with a maiko','Kyoto, an evening of your choice'],
+    ['Hiroshi Sugimoto’s Enoura Observatory','On the way to Hakone, Day 5, with a specialist guide or Joni Waka'],
+    ['A classic Tokyo landscape garden','Rikugien, Koishikawa Korakuen or Hamarikyu, on request'],
+    ['Ota flower market at dawn','Subject to access'],
+    ['A stone-mill matcha session','With a historic Uji tea merchant'],
+    ['Helicopter transfer','Hakone–Kyoto or Kyoto–Tokyo, subject to a quote and the weather']
+  ]
+};
+function renderWishlist(){
+  var tabs=[];DAYS.forEach(function(d){d.stops.forEach(function(s){if(s.type==='restaurant'&&s.featured)tabs.push({date:d.date,s:s});});});
+  function row(name,meta,badgeCls,badge,q){
+    return '<div class="res-row"><div class="res-info"><div class="res-name">'+esc(name)+'</div><div class="res-meta">'+esc(meta)+'</div>'
+      +(badge?'<div class="res-badges"><span class="stop-badge '+badgeCls+'">'+esc(badge)+'</span></div>':'')+'</div>'
+      +(q?'<a class="res-map" href="'+gm(q)+'" target="_blank" rel="noopener" aria-label="Map for '+esc(name)+'">📍</a>':'')+'</div>';
+  }
+  var h='<div class="trip-banner"><div class="trip-banner-kana">What you asked for</div><h2>Your Wish List</h2><div class="banner-dates">Every place you shared with us, and where it sits in your programme</div></div>'
+    +'<div class="section-label"><span class="sec-num">1</span>From your list</div><div class="res-card">';
+  WISHLIST.fromList.forEach(function(w){h+=row(w[0],w[1],'','',null);});
+  h+='</div><div class="section-label"><span class="sec-num">2</span>Your tables</div><div class="res-card">';
+  tabs.forEach(function(t){var s=t.s;h+=row(s.title,fmtDate(t.date,{weekday:'short',day:'numeric',month:'short'})+' · '+s.time+' · '+(s.sub||'').split(' · ').slice(1).join(' · '),s.status,s.badge,s.q);});
+  h+='</div><div class="section-label"><span class="sec-num">3</span>Being chosen</div><div class="res-card">';
+  WISHLIST.planning.forEach(function(w){h+=row(w.name,w.note,'pending','Being chosen',null);});
+  h+='</div><div class="section-label"><span class="sec-num">4</span>Optional additions</div><div class="res-card">';
+  WISHLIST.optional.forEach(function(w){h+=row(w[0],w[1],'','',null);});
+  h+='</div><div class="st-foot">Anything else on your list? Message us on WhatsApp.</div>';
+  document.getElementById('tab-wishlist').innerHTML=h;
+}
+
+/* Discover */
+var DISCOVER = {
+  Tokyo:[
+    { cat:'Near the Aman', items:[
+      ['Imperial Palace East Gardens','Imperial Palace East Gardens','Five minutes on foot · closed Mondays and Fridays'],
+      ['Marunouchi Naka-dori','Marunouchi Naka-dori Ave','Boutiques and winter illuminations'],
+      ['Tokyo Station Marunouchi building','Tokyo Station','The restored 1914 red-brick façade'],
+      ['Mitsubishi Ichigokan Museum','Mitsubishi Ichigokan Museum Tokyo','Art in a rebuilt 1894 brick office']
+    ]},
+    { cat:'December in Tokyo', items:[
+      ['Roppongi Hills Keyakizaka illumination','Keyakizaka Roppongi Hills','Blue and white lights framing Tokyo Tower'],
+      ['Omotesando zelkova lights','Omotesando Hills','The avenue lit for the holidays'],
+      ['Ameyoko market','Ameyoko Ueno Tokyo','Year-end food shopping at full volume'],
+      ['Isetan Shinjuku food hall','Isetan Shinjuku','Spectacular in the run-up to New Year']
+    ]},
+    { cat:'Art & design', items:[
+      ['21_21 Design Sight','21_21 Design Sight Tokyo','Tadao Ando and Issey Miyake’s design museum'],
+      ['Tokyo Photographic Art Museum','Tokyo Photographic Art Museum Ebisu',null],
+      ['Gallery Koyanagi','Gallery Koyanagi Ginza','Sugimoto, Mariko Mori and more'],
+      ['SCAI The Bathhouse','SCAI The Bathhouse Yanaka','Contemporary art in a 200-year-old bathhouse']
+    ]},
+    { cat:'Shopping', items:[
+      ['Dover Street Market Ginza','Dover Street Market Ginza',null],
+      ['Ginza Mitsukoshi food hall','Ginza Mitsukoshi','Wagashi, tea and beautiful gift boxes'],
+      ['Nakano Broadway','Nakano Broadway','Vintage watches, cameras and collectibles'],
+      ['Kappabashi: knives & kitchenware','Kappabashi Kitchen Supply Town','Most shops close at weekends']
+    ]}
+  ],
+  Hakone:[
+    { cat:'Hakone', items:[
+      ['Hakone Open-Air Museum','The Hakone Open-Air Museum','Sculpture in the hills and a Picasso pavilion'],
+      ['Okada Museum of Art','Okada Museum of Art Hakone','Japanese and East Asian art, with a footbath café'],
+      ['Owakudani','Owakudani','Volcanic steam vents and black eggs'],
+      ['Fujiya Hotel','Fujiya Hotel Hakone','Tea in Japan’s grand old resort hotel, since 1878']
+    ]}
+  ],
+  Kyoto:[
+    { cat:'Near Six Senses', items:[
+      ['Sanjusangen-do','Sanjusangendo Kyoto','1,001 golden Kannon statues in one hall'],
+      ['Kyoto National Museum','Kyoto National Museum',null],
+      ['Kiyomizu-dera','Kiyomizu-dera','The wooden stage over the hillside'],
+      ['Kennin-ji','Kenninji Temple Kyoto','Kyoto’s oldest Zen temple · twin dragons on the ceiling'],
+      ['Yasaka Shrine','Yasaka Shrine Kyoto','At the top of Shijo-dori, lit at night']
+    ]},
+    { cat:'Sights', items:[
+      ['Nishiki Market','Nishiki Market Kyoto','Busy in the year-end rush; go mid-morning'],
+      ['Ginkaku-ji & the Philosopher’s Path','Ginkakuji Kyoto',null],
+      ['Tofuku-ji','Tofukuji Temple Kyoto','Zen gardens, quiet in winter'],
+      ['Arashiyama Bamboo Grove','Arashiyama Bamboo Forest','Go very early']
+    ]},
+    { cat:'Craft & tea', items:[
+      ['Ippodo Tea, Teramachi','Ippodo Tea Kyoto Main Store',null],
+      ['Aritsugu: knives since 1560','Aritsugu Nishiki Kyoto',null],
+      ['Kaikado Café','Kaikado Cafe','Coffee in a 1927 tram-company building']
+    ]}
+  ]
+};
+
+/* ══════════════ HELPERS ══════════════ */
+function esc(s){if(s===null||s===undefined)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function gm(q,link){if(link)return link;var id=q&&PLACE_IDS[q];return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||'Japan')+(id?'&query_place_id='+id:'');}
+function nav(dest,q){var id=(q&&PLACE_IDS[q])||(dest&&PLACE_IDS[dest]);return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest||q||'Japan')+(id?'&destination_place_id='+id:'');}
+function fmtDate(iso,opt){var p=iso.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return d.toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},opt));}
+
+var toastTm;
+function showToast(msg){var el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastTm);toastTm=setTimeout(function(){el.classList.remove('show');},2200);}
+function copyText(txt){
+  if(!txt)return;
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){showToast('Address copied');},function(){fallbackCopy(txt);});}
+  else fallbackCopy(txt);
+}
+function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);showToast('Address copied');}
+window.copyAddr=function(di,si){var s=DAYS[di]&&DAYS[di].stops[si];if(s)copyText(s.addr||s.q);};
+
+/* ══════════════ CLOCK ══════════════ */
+function jst(){return new Date(Date.now()+9*3600000);}
+function isoToday(){return jst().toISOString().slice(0,10);}
+function daysBetween(a,b){return Math.round((Date.parse(b)-Date.parse(a))/86400000);}
+function tickClock(){
+  var d=jst();
+  var c=document.getElementById('jst-clock');
+  if(c)c.textContent=String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+' JST';
+  var today=d.toISOString().slice(0,10);
+  var lbl=document.getElementById('trip-day-label');if(!lbl)return;
+  if(today<CONFIG.startDate){var n=daysBetween(today,CONFIG.startDate);lbl.textContent=n+(n===1?' day':' days')+' to Japan';}
+  else if(today>CONFIG.endDate){lbl.textContent='Journey complete · Sayonara';}
+  else{
+    var day=null;DAYS.forEach(function(x){if(x.date===today)day=x;});
+    lbl.textContent='Day '+(daysBetween(CONFIG.startDate,today)+1)+' of '+DAYS.length+(day?' · '+day.cities[day.cities.length-1]:'');
+  }
+}
+
+/* ══════════════ HEADER ══════════════ */
+function renderHeader(){
+  var h='';
+  Object.keys(CONFIG.people).forEach(function(k){var p=CONFIG.people[k];if(p.nochip||!p.chip)return;h+='<span class="hdr-chip">'+esc(p.chip)+'</span>';});
+  document.getElementById('hdr-chips').innerHTML=h;
+  fixHeaderOffset();
+}
+
+/* ══════════════ WEATHER ══════════════ */
+function wmo(c){
+  if(c===0)return{i:'☀️',d:'Clear sky'};
+  if(c<=2)return{i:'⛅',d:'Partly cloudy'};
+  if(c===3)return{i:'☁️',d:'Overcast'};
+  if(c>=45&&c<=48)return{i:'🌫️',d:'Foggy'};
+  if(c>=51&&c<=67)return{i:'🌧️',d:'Rain'};
+  if(c>=71&&c<=77)return{i:'🌨️',d:'Snow'};
+  if(c>=80&&c<=82)return{i:'🌦️',d:'Showers'};
+  if(c>=85&&c<=86)return{i:'🌨️',d:'Snow showers'};
+  if(c>=95)return{i:'⛈️',d:'Thunderstorm'};
+  return{i:'🌤️',d:'Mixed'};
+}
+function cityLabel(c){return c;}
+function wxFallback(city){
+  var w=CONFIG.weather[city];var t=w&&w.norm?w.norm:'cold winter days';
+  return '<span class="wx-icon">🧣</span><div class="wx-info"><div class="wx-temp" style="font-size:13px">'+esc(city)+' · '+esc(t)+'</div><div class="wx-desc">Live forecast appears about two weeks out</div></div>';
+}
+var WX_CACHE={};
+function paintWeather(){
+  Object.keys(WX_CACHE).forEach(function(city){
+    var data=WX_CACHE[city];
+    data.daily.time.forEach(function(date,i){
+      document.querySelectorAll('[data-wx="'+date+'|'+city+'"]').forEach(function(el){
+        var e=wmo(data.daily.weathercode[i]);
+        var hi=Math.round(data.daily.temperature_2m_max[i]),lo=Math.round(data.daily.temperature_2m_min[i]);
+        var rain=data.daily.precipitation_probability_max[i]||0;
+        el.innerHTML='<span class="wx-icon">'+e.i+'</span><div class="wx-info"><div class="wx-temp">'+hi+'° / '+lo+'°C · '+e.d+'</div><div class="wx-desc">'+esc(city)+' · live forecast</div></div><div class="wx-rain">💧 '+rain+'%</div>';
+      });
+    });
+  });
+}
+function loadWeather(){
+  if(!window.fetch)return;
+  Object.keys(CONFIG.weather).forEach(function(city){
+    if(WX_CACHE[city])return;
+    var w=CONFIG.weather[city];
+    var url='https://api.open-meteo.com/v1/forecast?latitude='+w.lat+'&longitude='+w.lng+'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode&timezone=Asia%2FTokyo&forecast_days=16';
+    fetch(url).then(function(r){return r.json();}).then(function(data){
+      if(!data||!data.daily||!data.daily.time)return;
+      WX_CACHE[city]=data;paintWeather();
+    }).catch(function(){});
+  });
+}
+
+/* ══════════════ RENDER: STOP ══════════════ */
+var ICONS={flight:'✈️',transport:'🚄',restaurant:'🍽️',activity:'🧭',hotel:'🏨'};
+function renderStop(stop,di,si){
+  var hidden=stop.status==='suggestion';
+  var pending=stop.status==='pending'||hidden;
+  var hasLoc=!hidden&&!!(stop.q||stop.mapsLink);
+  var icon=stop.featured?'':'<span class="stop-icon">'+(ICONS[stop.type]||'📍')+'</span>';
+  var dot=pending?'t-pending':'t-'+(stop.type||'restaurant');
+  var cls=pending?' is-pending':(stop.featured?' is-feature':'');
+  var title=hidden?'Happy Camper selection':stop.title;
+  var h='<div class="stop-item"><div class="stop-time">'+esc((stop.time||'').replace('~','')).replace('–','–<br>')+'</div>'
+    +'<div class="stop-dot '+dot+'"></div>'
+    +'<div class="stop-card'+cls+'">'
+    +'<div class="stop-top"><div class="stop-title-wrap">'
+    +'<div class="stop-title">'+icon+esc(title)+'</div>'
+    +(stop.sub?'<div class="stop-subtitle">'+esc(stop.sub)+'</div>':'')
+    +'</div>'+(stop.badge?'<span class="stop-badge '+esc(stop.status)+'">'+esc(stop.badge)+'</span>':'')+'</div>';
+  if(stop.facts&&stop.facts.length){
+    h+='<div class="stop-facts">';
+    stop.facts.forEach(function(f,i){h+='<span class="fact'+(i===0?' rose':'')+'">'+esc(f)+'</span>';});
+    h+='</div>';
+  }
+  if(stop.notes)h+='<div class="stop-notes">'+esc(stop.notes)+'</div>';
+  if(stop.opts&&stop.opts.length&&!hidden){
+    h+='<div class="opt-list">';
+    stop.opts.forEach(function(o){h+='<div class="opt-item"><div class="opt-info"><div class="opt-name">'+esc(o[0])+'</div>'+(o[1]?'<div class="opt-note">'+esc(o[1])+'</div>':'')+'</div>'+(o[2]?'<a class="opt-map" href="'+gm(o[2])+'" target="_blank" rel="noopener" aria-label="Open '+esc(o[0])+' in Google Maps">📍 Map</a>':'')+'</div>';});
+    h+='</div>';
+  }
+  if(stop.alert)h+='<div class="stop-alert">⚠ '+esc(stop.alert)+'</div>';
+  if(hasLoc){
+    var qEsc=esc(stop.q||'').replace(/'/g,'\\\'');
+    h+='<div class="map-actions">'
+      +'<a href="'+gm(stop.q,stop.mapsLink)+'" target="_blank" rel="noopener" class="map-btn mp" aria-label="Open '+esc(stop.title)+' in Google Maps">📍 Maps</a>'
+      +'<a href="'+nav(stop.addr||stop.q,stop.q)+'" target="_blank" rel="noopener" class="map-btn" aria-label="Directions to '+esc(stop.title)+'">🧭 Directions</a>'
+      +(JA_DIR[stop.q]?'<button type="button" class="map-btn taxi" onclick="showTaxi(\''+qEsc+'\')" aria-label="Show the taxi driver">🚕 Taxi</button>':'')
+      +(stop.addr?'<button type="button" class="map-btn" onclick="copyAddr('+di+','+si+')" aria-label="Copy address">⧉ Copy</button>':'')
+      +'</div>';
+  }
+  if(stop.counter&&!hidden)h+='<button type="button" class="checklist-link" onclick="goChecklist()">✓ Before you leave for '+(stop.time&&stop.time<'15'?'lunch':'dinner')+': the checklist</button>';
+  return h+'</div></div>';
+}
+window.goChecklist=function(){
+  switchTab('dining');
+  setTimeout(function(){var t=document.getElementById('dine-checklist');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},60);
+};
+
+function hotelBar(day){
+  if(!day.hotel){
+    return '<div class="hotel-bar none"><div style="font-size:15px">✈️</div><div style="flex:1"><div class="hb-name" style="color:#546E7A">Departure day</div><div class="hb-detail" style="color:#78909C">Flight home · details to be confirmed</div></div></div>';
+  }
+  var ho=HOTELS[day.hotel];if(!ho)return'';
+  var qEsc=esc(ho.q).replace(/'/g,'\\\'');
+  return '<div class="hotel-bar"><div style="font-size:15px">🏨</div><div style="flex:1;min-width:0"><div class="hb-name">'+esc(ho.name)+'</div><div class="hb-detail">'+esc(ho.area)+'</div></div>'
+    +'<div class="hb-links">'+(JA_DIR[ho.q]?'<button type="button" class="hb-link" onclick="showTaxi(\''+qEsc+'\')" aria-label="Show the taxi driver">🚕</button>':'')
+    +'<a class="hb-link" href="'+gm(ho.q,ho.mapsLink)+'" target="_blank" rel="noopener">📍 Map</a></div></div>';
+}
+function personBar(key,open){
+  var p=CONFIG.people[key];if(!p)return'';
+  var btn=p.tel?'<a class="pb-btn" href="tel:'+esc(p.tel)+'">📞 Call</a>'+(p.wa?'<a class="pb-btn" style="margin-left:6px;background-color:#25A35A!important" href="https://wa.me/'+esc(p.wa)+'" target="_blank" rel="noopener">💬</a>':'')
+    :'<a class="pb-btn" href="https://wa.me/'+CONFIG.contacts.gerhard.wa+'" target="_blank" rel="noopener">💬 Via Gerhard</a>';
+  return '<div class="people-bar"><div style="font-size:16px">'+(p.icon||'🧭')+'</div><div style="flex:1;min-width:0"><div class="pb-name">'+esc(p.display)+'</div><div class="pb-role">'+esc(p.role)+'</div></div>'+btn+'</div>'
+    +(p.bio&&p.bio.length?'<details class="pb-more"'+(open?' open':'')+'><summary>▸ About '+esc(p.display)+'</summary>'+p.bio.map(function(t){return '<div class="pb-bio">'+esc(t)+'</div>';}).join('')+(p.tags&&p.tags.length?'<div class="pb-tags">'+p.tags.map(function(t){return '<span class="pb-tag">'+esc(t)+'</span>';}).join('')+'</div>':'')+'</details>':'');
+}
+
+/* ══════════════ YOUR HOSTS ══════════════ */
+function guideCard(){
+  var h='';
+  (CONFIG.hosts||[]).forEach(function(k,i){
+    var p=CONFIG.people[k];if(!p)return;
+    var ds=DAYS.filter(function(d){return (d.people||[]).indexOf(k)>=0;});
+    var when=ds.map(function(d){return fmtDate(d.date,{weekday:'short'})+' '+fmtDate(d.date,{day:'numeric'});}).join(' · ');
+    h+='<div class="util-card" style="padding:16px 16px 6px"><div class="util-card-title" style="margin-bottom:4px">'+esc(p.fullName)+'</div>'
+      +'<p class="util-p" style="margin-bottom:10px">'+esc(p.intro)+'</p>'
+      +'<p class="util-p" style="margin-bottom:12px"><strong>With you on</strong> '+esc(when)+' December</p>'
+      +personBar(k,i===0)+'</div>';
+  });
+  return h;
+}
+
+/* ══════════════ RENDER: ITINERARY ══════════════ */
+function overview(){
+  var today=isoToday();
+  var h='<div class="ov-card"><div class="ov-strip">';
+  DAYS.forEach(function(d){
+    var lc=d.cities[d.cities.length-1];var m=lc==='Kyoto'?'split':(lc==='Hakone'?'apart':'together');
+    h+='<button type="button" class="ov-day" onclick="jumpDay('+d.dayNum+')" aria-label="Day '+d.dayNum+'"><div class="ov-dot '+m+(d.date===today?' today':'')+'">'+d.dayNum+'</div><div class="ov-lbl">'+fmtDate(d.date,{day:'numeric'})+'</div></button>';
+  });
+  h+='</div><div class="ov-legend">'
+    +'<span><i style="background-color:#3E7D57"></i>Tokyo</span>'
+    +'<span><i style="background-color:#8A94A8"></i>Hakone</span>'
+    +'<span><i style="background-color:#D09A2C"></i>Kyoto</span>'
+    +'</div></div>';
+  return h;
+}
+window.jumpDay=function(n){var c=document.getElementById('day-'+n);if(!c)return;if(!c.classList.contains('open'))toggleDay(n);c.scrollIntoView({behavior:'smooth',block:'start'});};
+
+function routeSummary(){
+  var rows=[],cur=null;
+  DAYS.forEach(function(d){
+    if(!d.hotel)return;
+    if(cur&&cur.hotel===d.hotel){cur.end=d.date;return;}
+    cur={hotel:d.hotel,start:d.date,end:d.date};rows.push(cur);
+  });
+  var h='<div class="route-card">';
+  rows.forEach(function(r){
+    var ho=HOTELS[r.hotel];if(!ho)return;
+    var n=daysBetween(r.start,r.end)+1;
+    h+='<div class="route-row"><div class="route-dates">'+fmtDate(r.start,{day:'numeric',month:'short'})+' · '+n+(n===1?' night':' nights')+'</div><div style="flex:1;min-width:0"><div class="route-city">'+esc(ho.city)+'</div><div class="route-hotel">'+esc(ho.name)+'</div></div></div>';
+  });
+  return h+'</div>';
+}
+function renderItinerary(){
+  var today=isoToday();
+  var nights=DAYS.filter(function(d){return !!d.hotel;}).length;
+  var chips=['👥 '+CONFIG.guests.join(' · '),'🧭 With Iko-san every day','🎨 Two art days with Joni Waka','🎄 Christmas in Kyoto'];
+  var h='<div class="trip-banner">'
+    +'<div class="trip-banner-kana">A Private Journey · Happy Camper</div>'
+    +'<h2>'+esc(CONFIG.tripTitle)+'</h2>'
+    +'<div class="banner-dates">17 – 27 December 2026 · Three Guests · '+nights+' Nights</div>'
+    +'<div class="banner-chips">'+chips.map(function(c,i){return '<span class="banner-chip'+(i===chips.length-1?' rose':'')+'">'+esc(c)+'</span>';}).join('')+'</div></div>'
+    +'<div class="section-label"><span class="sec-num">1</span>At a glance</div>'+overview()
+    +'<div class="section-label"><span class="sec-num">2</span>Your hosts</div>'+guideCard()
+    +'<div class="section-label"><span class="sec-num">3</span>Your hotels</div>'+routeSummary()
+    +'<div class="booking-legend">'
+    +'<span class="bl-item"><span class="bl-dot confirmed"></span>Confirmed</span>'
+    +'<span class="bl-item"><span class="bl-dot requested"></span>Requested · being secured</span>'
+    +'<span class="bl-item"><span class="bl-dot iko"></span>With Iko-san</span>'
+    +'<span class="bl-item"><span class="bl-dot self-booked"></span>Hotels · via FF Global Group</span>'
+    +'<span class="bl-item"><span class="bl-dot pending"></span>Open / optional / being chosen</span>'
+    +'</div><div class="section-label"><span class="sec-num">4</span>Daily Itinerary</div>';
+
+  var anyToday=DAYS.some(function(d){return d.date===today;});
+  DAYS.forEach(function(day,idx){
+    var isToday=day.date===today, isPast=day.date<today;
+    var isOpen=isToday||(!anyToday&&today<CONFIG.startDate&&day.dayNum===1);
+    var tables=day.stops.filter(function(s){return s.type==='restaurant'&&s.featured;}).length;
+    h+='<article class="day-card'+(isToday?' is-today':'')+(isPast?' is-past':'')+(isOpen?' open':'')+(day.feature?' has-feature':'')+'" id="day-'+day.dayNum+'">'
+      +'<div class="day-header" role="button" tabindex="0" aria-expanded="'+(isOpen?'true':'false')+'" onclick="toggleDay('+day.dayNum+')">'
+      +'<div class="day-num">D'+day.dayNum+'</div><div class="day-header-info">'
+      +'<div class="day-name">'+esc(day.weekday)+'</div>'
+      +'<div class="day-sub">'+day.cities.map(function(c){return '<span class="day-city-badge '+(CONFIG.region[c]||'')+'">'+esc(c)+'</span>';}).join('')
+      +(isToday?'<span class="today-pill">TODAY</span>':'')
+      +(day.people||[]).map(function(k){var p=CONFIG.people[k];return p?'<span class="person-pill">'+(p.icon||'🧭')+' '+esc(p.display)+'</span>':'';}).join('')
+      +(day.occasion?'<span class="occasion-pill">'+esc(day.occasion)+'</span>':'')
+      +(tables>0?'<span>'+tables+' table'+(tables>1?'s':'')+'</span>':'')
+      +'</div></div><span class="day-chevron">▾</span></div>'
+      +'<div class="day-body"><div class="day-body-inner">';
+    if(day.headline)h+='<div class="day-headline">'+esc(day.headline)+'</div>';
+    h+=hotelBar(day);
+    (day.people||[]).forEach(function(k){h+=personBar(k);});
+    if(day.notes)h+='<div class="day-note-bar">'+esc(day.notes)+'</div>';
+    h+='<div class="weather-row">'+day.cities.map(function(c){return '<div class="weather-widget" data-wx="'+day.date+'|'+esc(c)+'">'+wxFallback(c)+'</div>';}).join('')+'</div><div class="timeline">';
+    day.stops.forEach(function(s,si){h+=renderStop(s,idx,si);});
+    h+='</div></div></div></article>';
+  });
+  h+='<div class="st-foot" style="margin-top:14px">Everything marked Requested is being secured now; we confirm each booking to you in writing. Timings are approximate and subject to weather, seasonal access and your preferences.</div>';
+  document.getElementById('tab-itinerary').innerHTML=h;
+  paintWeather();
+}
+window.toggleDay=function(n){var c=document.getElementById('day-'+n);if(!c)return;c.classList.toggle('open');var hd=c.querySelector('.day-header');if(hd)hd.setAttribute('aria-expanded',c.classList.contains('open')?'true':'false');};
+
+/* ══════════════ RENDER: TABLES (derived from DAYS) ══════════════ */
+function renderTables(){
+  var list=[];
+  DAYS.forEach(function(d){d.stops.forEach(function(s){if((s.featured||s.tbc)&&s.type==='restaurant')list.push({date:d.date,s:s});});});
+  var h='<div class="trip-banner"><div class="trip-banner-kana">Reservations</div><h2>Your Tables</h2><div class="banner-dates">'+list.length+' tables · Tokyo · Hakone · Kyoto</div></div>'
+    +'<div class="section-label"><span class="sec-num">1</span>Restaurants</div><div class="res-card">';
+  list.forEach(function(t){
+    var s=t.s;
+    var cov=(s.facts||[]).filter(function(f){return /covers/.test(f);})[0]||'';
+    h+='<div class="res-row"><div class="res-date"><div class="res-date-d">'+fmtDate(t.date,{day:'numeric'})+'</div><div class="res-date-m">'+fmtDate(t.date,{weekday:'short'})+' · '+fmtDate(t.date,{month:'short'})+'</div></div>'
+      +'<div class="res-info"><div class="res-name">'+esc(s.title)+'</div><div class="res-meta">'+esc(/^\d/.test(s.time)?s.time:'Time to be confirmed')+(cov?' · '+esc(cov):'')+(function(){var r=s.tbc&&!s.featured?(s.sub||''):(s.sub||'').split(' · ').slice(1).join(' · ');return r?' · '+esc(r):'';})()+'</div>'
+      +'<div class="res-badges"><span class="stop-badge '+esc(s.status)+'">'+esc(s.badge)+'</span></div></div>'
+      +((s.q||s.mapsLink)?'<a class="res-map" href="'+gm(s.q,s.mapsLink)+'" target="_blank" rel="noopener" aria-label="Map for '+esc(s.title)+'">📍</a>':'')+'</div>';
+  });
+  h+='</div><div class="section-label"><span class="sec-num">2</span>Before every meal</div><div class="util-card">'
+    +'<div class="rule-item critical"><span class="rule-icon">🌸</span><div class="rule-text"><strong>Fragrance</strong>No perfume or cologne, unscented hair products, and freshly laundered clothing washed with unscented products. At a counter any scent competes with the food.</div></div>'
+    +'<div class="rule-item"><span class="rule-icon">⏰</span><div class="rule-text"><strong>Arrival</strong>Follow the arrival time in your itinerary. If you are delayed, message us on +81 90 6158 9006 and we will tell the restaurant.</div></div>'
+    +'<div class="rule-item"><span class="rule-icon">🔒</span><div class="rule-text"><strong>Confirmed reservations</strong>If you can no longer attend, please let us know immediately. See the Dining Etiquette tab for our full policy.</div></div>'
+    +'</div>';
+  document.getElementById('tab-tables').innerHTML=h;
+}
+
+/* Show-the-chef: dietary card in Japanese, from DIET.ja */
+window.showChef=function(){
+  var j=DIET&&DIET.ja; if(!j)return;
+  var li=function(a){return '<ul class="dc-list dc-jp">'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';};
+  var h='<div class="dc-card"><div class="dc-jp dc-h">お客様の食事制限について</div>'
+    +'<div class="dc-sub">Our dietary requirements · '+esc(CONFIG.guests.join(', '))+'</div>'
+    +'<div class="dc-person"><div class="dc-jp dc-name">'+j.names.map(function(n){return esc(n[0])+'様';}).join('・')+'<small>'+j.names.map(function(n){return esc(n[1]);}).join(' · ')+'</small></div></div>'
+    +'<div class="dc-jp dc-sec">全員、以下は召し上がれません</div>'+li(j.cannot)
+    +'<div class="dc-jp dc-sec">全員、以下は苦手です（できれば別の食材でお願いいたします）</div>'+li(j.dislike)
+    +'<div class="dc-foot">'+j.notes.map(function(n){return '<div class="dc-jp dc-note">'+esc(n)+'</div>';}).join('')
+    +'<div class="dc-jp dc-thanks">どうぞよろしくお願いいたします。</div></div></div>';
+  document.getElementById('chef-body').innerHTML=h;
+  document.getElementById('chef-modal').classList.add('active');
+  document.body.style.overflow='hidden';
+};
+window.closeChef=function(){
+  document.getElementById('chef-modal').classList.remove('active');
+  document.body.style.overflow='';
+};
+
+/* Dining etiquette v2 data: restaurant genres + phrasebook */
+var GENRES=[
+  ['🍣','Sushi-ya','Counter, omakase',[
+    ['👨‍🍳','Follow the chef','At an omakase counter the chef sets the pace. Eat each piece as soon as it is placed in front of you.'],
+    ['🔁','Conveyor sushi','At <em>kaiten-zushi</em>, take what you like but never return a plate to the belt once you have touched it.']]],
+  ['🍂','Kaiseki','Seasonal multi-course',[
+    ['🍁','The season on the plate','Each course expresses the moment in the year, moving from delicate to more intense flavours. Take a moment to look before you eat; the vessels are chosen as carefully as the food.'],
+    ['🥣','Lidded bowls','Soups arrive covered. See <em>At the table</em> above for how to open and close them gracefully.']]],
+  ['🔥','Yakiniku','Grill-at-the-table beef',[
+    ['🧂','Salt before sauce','Let the grill heat fully, then start with salted cuts such as <em>tan</em> (tongue) before moving to cuts in <em>tare</em>, so the sauce does not burn onto the grill.'],
+    ['🥬','Wrap it','Wrapping meat in <em>sanchu</em> lettuce with a little kimchi or namul is the classic way to eat it.'],
+    ['🔄','Fresh grill','When the mesh blackens, ask for a new one; staff will also adjust the heat.']]],
+  ['🏮','Izakaya','Lively pub, shared plates',[
+    ['🍢','Share everything','Order several small plates for the table and keep ordering through the evening. Edamame and karaage with a first beer or highball is the classic start.'],
+    ['🥢','Otoshi','A small dish you did not order may arrive with the first drinks. It is the cover charge, usually a few hundred yen each, not a mistake.'],
+    ['🍺','Nomihōdai','All-you-can-drink plans run for a set time, typically 90 minutes to two hours, with a last order called before the end.'],
+    ['🙋','Calling staff','Staff rarely check in after the first order. A clear <em>sumimasen</em> or the call button on the table brings them over.']]],
+  ['🍜','Ramen, soba &amp; udon','Quick, everyday noodles',[
+    ['🎫','The ticket machine','Many shops have a machine by the door: choose, pay, and hand the ticket to the staff. They may ask hot or cold, or how firm you like your noodles.'],
+    ['⏱️','Eat and go','Shops are small and turn quickly. Keep conversation light and leave once you have finished.'],
+    ['😋','Slurp freely','Slurping is the correct way to enjoy noodles here.']]]
+];
+var PHRASES=[
+  ['Arriving',[
+    ['Yoyaku shite imasu','We have a reservation.','予約しています'],
+    ['Futari desu','Two people, please.','二人です'],
+    ['Kauntā-seki o onegai shimasu','A counter seat, please.','カウンター席をお願いします']]],
+  ['During the meal',[
+    ['Sumimasen','Excuse me (to call staff).','すみません'],
+    ['Itadakimasu','Said before the first bite.','いただきます'],
+    ['O-mizu o onegai shimasu','Water, please.','お水をお願いします'],
+    ['Osusume wa nan desu ka?','What do you recommend?','おすすめは何ですか？'],
+    ['Kore o onegai shimasu','This one, please.','これをお願いします'],
+    ['Shashin o totte mo ii desu ka?','May I take a photograph?','写真を撮ってもいいですか？'],
+    ['Oishii desu','It is delicious.','おいしいです']]],
+  ['Paying &amp; leaving',[
+    ['O-kaikei o onegai shimasu','The bill, please.','お会計をお願いします'],
+    ['Kādo wa tsukaemasu ka?','Can I pay by card?','カードは使えますか？'],
+    ['Gochisōsama deshita','Thank you for the meal.','ごちそうさまでした']]]
+];
+window.showPhrase=function(gi,pi){
+  var ph=(PHRASES[gi]||[])[1]; ph=ph&&ph[pi]; if(!ph)return;
+  document.getElementById('phrase-body').innerHTML='<div class="taxi-card"><div class="dn-show-jp">'+ph[2]+'</div><div class="dn-show-ro">'+ph[0]+'</div><div class="dn-show-en">'+ph[1]+'</div></div>';
+  document.getElementById('phrase-modal').classList.add('active');
+  document.body.style.overflow='hidden';
+};
+window.closePhrase=function(){
+  document.getElementById('phrase-modal').classList.remove('active');
+  document.body.style.overflow='';
+};
+
+/* ══════════════ RENDER: DINING ETIQUETTE (HCI guidelines 2026-11 v2 + Dec 2026 upgrade) ══════════════ */
+function renderDining(){
+  function ri(icon,title,body,crit){return '<div class="rule-item'+(crit?' critical':'')+'"><span class="rule-icon">'+icon+'</span><div class="rule-text"><strong>'+title+'</strong>'+body+'</div></div>';}
+  document.getElementById('tab-dining').innerHTML=''
+    +'<div class="trip-banner"><div class="trip-banner-kana">A Guide to Sushi &amp; Omakase Experiences</div><h2>Dining in Japan</h2><div class="banner-dates">Happy Camper restaurant guidelines</div></div>'
+    +'<div class="section-label"><span class="sec-num">1</span>Welcome</div>'
+    +'<div class="util-card"><p class="util-p">The finest restaurants in Japan are often the smallest: a counter of six to ten seats, a single chef, and ingredients chosen that morning for the guests expected that evening. This short guide will help you enjoy them with ease.</p>'
+    +'<p class="util-p">Each reservation we make comes with its own notes. Where a restaurant’s instructions differ from this guide, the restaurant’s instructions take precedence. If you are ever unsure, simply ask us.</p></div>'
+    +'<div class="section-label"><span class="sec-num">2</span>Our commitment to confirmed reservations</div>'
+    +'<div class="util-card"><p class="util-p">At Happy Camper, we honour every firm restaurant reservation. If you can no longer attend, please let us know immediately. We will arrange for other diners to take your places, so the chef still welcomes a full counter.</p>'
+    +ri('💴','100% of the food cost remains payable.','It is paid either directly to the restaurant or to cover the meals of those dining in your place. Finding replacement diners therefore does not remove this cost.')
+    +ri('📋','Outside your trip budget.','These costs are additional to your agreed budget and are passed on at cost, without any mark-up. Any amount already paid is shown separately, so the same expense is never charged twice.')
+    +ri('🍣','Why we do this.','At an intimate six-seat counter, even one empty seat makes a difference. Filling it respects the chef’s preparation and hospitality, and preserves the atmosphere for everyone dining there.')
+    +'</div>'
+    +'<div class="section-label"><span class="sec-num">3</span>Dietary requirements</div>'
+    +'<div class="util-card"><p class="util-p">Please share allergies, intolerances and dietary restrictions for everyone in your party before we book. We confirm with each restaurant that they can be accommodated. Changes on arrival may not be possible, as ingredients are prepared in advance.</p>'
+    +'<p class="util-p">Please complete our short dietary questionnaire, one per guest: <a href="'+CONFIG.diet.url+'" target="_blank" rel="noopener" style="color:#A84862;font-weight:600">diet.happycamper.food</a></p>'+(DIET&&DIET.ja?'<button type="button" class="dc-btn" onclick="showChef()">🍽️ Show the chef</button>':'')+'</div>'
+    +'<div class="section-label"><span class="sec-num">4</span>Arrival &amp; punctuality</div>'
+    +'<div class="util-card"><p class="util-p">Many counters begin at a fixed time, with every guest served together.</p>'
+    +ri('🕰️','Follow the arrival time in your itinerary.','It already allows for finding the entrance, which is often discreet.')
+    +ri('⏳','Late arrival','Late arrival may mean missed courses, as each piece is served at its moment, and some restaurants may refuse admission.')
+    +ri('📞','If you are delayed','Contact us immediately on <a href="tel:+819061589006" style="color:#A84862;font-weight:600">+81 90 6158 9006</a> and we will let the restaurant know.')
+    +'</div>'
+    +'<div class="section-label"><span class="sec-num">5</span>Dress</div>'
+    +'<div class="util-card"><p class="util-p">Smart casual suits most restaurants. Some have their own dress code, which we will note with your reservation.</p></div>'
+    +'<div class="section-label"><span class="sec-num">6</span>Fragrance</div>'
+    +'<div class="util-card"><p class="util-p">Fragrance is the one point on which we ask for real care. At a counter, any scent competes with the delicate aromas of the food, for you and for every other guest.</p>'
+    +ri('🚫','No perfume or cologne, however light.','',true)
+    +ri('🧴','Unscented hair products and lotions.','')
+    +ri('👕','Fragrance on clothing.','Scent from laundry products or earlier wear can linger even when none is applied that day. Choose freshly laundered clothing, washed with unscented products.')
+    +ri('🍬','Chewing gum','Please dispose of chewing gum before arriving.')
+    +'<div class="callout">A note from our team: one guest had applied no perfume that day, yet her clothing still carried the scent from earlier wear, and at a quiet counter it was noticed. Freshly laundered clothing avoids this entirely.</div></div>'
+    +'<div class="section-label"><span class="sec-num">7</span>From the door to your seat</div>'
+    +'<div class="util-card">'
+    +ri('🙇','A greeting at the door','Staff will welcome you with <em>irasshaimase</em>. No reply is expected; a smile or a small nod is perfect. For our reservations, simply give the name on the booking.')
+    +ri('🪑','Wait to be seated','Wait at the entrance to be shown to your places rather than choosing seats yourself. At a counter, the chef has often planned who sits where.')
+    +ri('👞','Tatami rooms','Private rooms with tatami (<em>zashiki</em>) mean shoes off at the step. Shoes that slip on and off easily, and presentable socks, make this effortless. Never step on the tatami in outdoor shoes or slippers.')
+    +ri('🧻','Oshibori','The warm towel offered as you sit is for your hands only. Avoid wiping your face or neck with it; fold it and set it aside.')
+    +ri('🤧','Personal care','Blow your nose or clear your throat away from the table, in the restroom. At a quiet counter it is noticed.')
+    +'</div>'
+    +'<div class="section-label"><span class="sec-num">8</span>At the counter</div>'
+    +'<div class="util-card">'
+    +ri('🍣','Enjoy each piece as it is served.','Sushi is made for the moment it reaches you. If the chef has already seasoned a piece, enjoy it as it is, with no soy sauce needed.')
+    +ri('📷','Photography.','Ask the chef before taking pictures and keep them brief. No flash, and no photographs of the chef or other diners without their consent.')
+    +ri('📱','Phones and conversation.','Keep phones silent, step outside for calls, and match your voice to the room.')
+    +ri('⌚','Belongings.','Counters are often a single piece of fine hinoki cypress. Remove watches, rings and bracelets before sitting, and keep phones, cameras and keys off the counter, safely in a bag or pocket.')
+    +'</div>'
+    +'<div class="section-label"><span class="sec-num">9</span>Sushi, piece by piece</div>'
+    +'<div class="util-card"><p class="util-p">Every piece of <em>nigiri</em> is a balance of <em>shari</em> (the seasoned rice) and <em>neta</em> (what sits on it). The chef builds the meal as a progression, and it rewards following his lead.</p>'
+    +ri('🐟','The order of the meal','An omakase usually opens with lighter white fish such as <em>tai</em> and <em>hirame</em>, moves through the silver-skinned <em>hikari-mono</em>, and builds towards richer pieces like <em>toro</em> and <em>uni</em>. Courses may be served before or between the sushi.')
+    +ri('🥢','One bite','Each piece is shaped to be eaten whole. Fingers or chopsticks are both correct at a sushi counter.')
+    +ri('🫗','If soy sauce is offered','Touch only the <em>neta</em> to the soy sauce, never the rice, which crumbles and drowns the fish. Use very little.')
+    +ri('🫚','Gari','The pickled ginger cleanses the palate between pieces. Take a sliver between different fish rather than eating it with the sushi.')
+    +'</div>'
++'<div class="section-label"><span class="sec-num">10</span>At the table</div>'
+    +'<div class="util-card">'
+    +ri('🙏','Itadakimasu','Said quietly before the first bite, it thanks everyone and everything that brought the meal to you, from the producers to the chef. The chef will notice and appreciate it.')
+    +ri('🍚','Lift small bowls','Bring rice and soup bowls up towards you rather than leaning over the table. Soup is sipped straight from the bowl; there is no spoon.')
+    +ri('🥣','Lidded bowls','Steady the bowl with your left hand, lift the lid with your right, turn it over so the condensation stays inside, and set it beside the bowl. Replace the lid when you have finished. If it sticks, gently squeeze the rim of the bowl.')
+    +ri('🍱','Shared plates','When taking from an arranged platter, start from the front left so the presentation holds for the next person.')
+    +ri('🍶','Pouring','Fill your companions’ glasses rather than your own, and let them fill yours. Sake and beer are often served for sharing for exactly this reason.')
+    +ri('🍜','Slurping','With noodles (ramen, soba, udon) slurping is not rude; it cools the noodles and is taken as a sign of enjoyment.')
+    +'</div>'
+    +'<div class="util-card"><div class="util-card-title">Chopsticks</div><p class="util-p">Rest your chopsticks on the <em>hashioki</em> when you pause, tips to the left. Several habits are avoided because they echo funeral rites:</p>'
+    +'<div class="dn-chop">'+[
+      ['Tatebashi','Standing chopsticks upright in rice.'],
+      ['Hiroibashi','Passing food from one pair of chopsticks to another.'],
+      ['Sashibashi','Spearing food with the tips.'],
+      ['Yosebashi','Pulling a dish towards you with chopsticks.'],
+      ['Mayoibashi','Hovering over dishes, undecided.'],
+      ['Watashibashi','Laying chopsticks across the top of a bowl.']
+    ].map(function(c){return '<div class="dn-chop-item"><div class="dn-chop-name">'+c[0]+'</div><div class="dn-chop-txt">'+c[1]+'</div></div>';}).join('')+'</div></div>'
++'<div class="section-label"><span class="sec-num">11</span>Know the room</div>'
+    +'<p class="dn-intro">Each style of restaurant has its own rhythm. Tap one to open it.</p>'
+    +'<div class="util-card" style="padding:10px">'+GENRES.map(function(g){
+      return '<details class="dn-genre"><summary><span class="dn-genre-ico">'+g[0]+'</span><span class="dn-genre-t">'+g[1]+'<small>'+g[2]+'</small></span><span class="dn-genre-chev">›</span></summary><div class="dn-genre-body">'
+        +g[3].map(function(r){return ri(r[0],r[1],r[2]);}).join('')+'</div></details>';
+    }).join('')+'</div>'
+    +'<div class="section-label"><span class="sec-num">12</span>Settling the bill</div>'
+    +'<div class="util-card">'
+    +ri('🧾','Where to pay','At fine-dining and hotel restaurants the bill is usually settled at your seat. In most casual places the bill is left with you and paid at the register by the door as you leave. If in doubt, ask for <em>o-kaikei</em>.')
+    +ri('💳','Cards','Cards are accepted almost everywhere you will dine, but smaller bars, noodle shops and izakaya may be cash only. Carry some yen.')
+    +ri('🙅','No tip on the table','A tip left behind is treated as forgotten change, and staff may follow you down the street to return it. Service is already in the price.')
+    +'</div>'
+    +'<div class="section-label"><span class="sec-num">13</span>Gratitude &amp; tipping</div>'
+    +'<div class="util-card"><p class="util-p">Tipping is not customary in Japan. The thanks that matters is spoken: a sincere <em>Gochisōsama deshita</em> (“thank you for the meal”) as you leave is warmly appreciated.</p></div>'
+    +'<div class="section-label"><span class="sec-num">14</span>Useful phrases</div>'
+    +'<p class="dn-intro">Tap any phrase to show it in large Japanese script to the staff.</p>'
+    +'<div class="util-card">'+PHRASES.map(function(g,gi){
+      return '<div class="dn-ph-group">'+g[0]+'</div>'+g[1].map(function(ph,pi){
+        return '<button type="button" class="dn-ph" onclick="showPhrase('+gi+','+pi+')"><span class="dn-ph-main"><span class="dn-ph-ro">'+ph[0]+'</span><span class="dn-ph-en">'+ph[1]+'</span></span><span class="dn-ph-jp">'+ph[2]+'</span><span class="dn-ph-show">Show</span></button>';
+      }).join('');
+    }).join('')+'</div>'
+    +'<div class="section-label" id="dine-checklist"><span class="sec-num">15</span>Before you leave for dinner</div>'
+    +'<div class="util-card"><ul class="check-list">'
+    +['Arrival time checked in your itinerary','Dress code noted','No perfume, cologne or scented products','Watches and jewellery ready to remove','Phone on silent, with our number saved: +81 90 6158 9006'].map(function(t){return '<li><span class="check-box"></span><span>'+esc(t)+'</span></li>';}).join('')
+    +'</ul></div>'
+    +'<div class="util-card" style="text-align:center"><p class="util-p" style="font-style:italic">Whenever you are unsure about a restaurant, a custom or a change of plans, we are always a message away.</p>'
+    +'<p class="util-p"><a href="https://wa.me/819061589006" target="_blank" rel="noopener" style="color:#A84862;font-weight:600">+81 90 6158 9006</a> · <a href="mailto:hello@happycamper.food" style="color:#A84862;font-weight:600">hello@happycamper.food</a><br>Tokyo · Kyoto · London</p>'
+    +'<div class="tagline">Unlocking Japan, one thoughtful moment at a time</div></div>';
+}
+
+/* ══════════════ RENDER: DISCOVER ══════════════ */
+var discCity='Tokyo';
+function renderDiscover(){
+  var keys=Object.keys(DISCOVER);
+  if(keys.indexOf(discCity)<0)discCity=keys[0];
+  var h='<div class="disc-banner"><h2>Discover '+esc(discCity)+'</h2><p>Sights · Food · Craft · tap any item to open in Maps</p></div>'
+    +'<div class="disc-switch">'+keys.map(function(k){return '<button type="button" data-city="'+esc(k)+'" class="'+(discCity===k?'on':'')+'">'+esc(k)+'</button>';}).join('')+'</div>';
+  if(discCity==='Tokyo'){
+    h+='<div class="disc-feature"><div class="disc-feature-label">Editor’s Reference</div>'
+      +'<div class="disc-feature-title">The Ultimate Shopping List</div><div class="disc-feature-by">John Scherrer</div>'
+      +'<p class="disc-feature-p">A hand-built Google Map of Japan’s most carefully chosen shops: vintage, design, denim, ceramics, kitchenware, craft. Open it with your location on and look for nearby pins.</p>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="disc-feature-cta" href="https://maps.app.goo.gl/y5dzkZR4L56yY3po8" target="_blank" rel="noopener">Open the Map →</a>'
+      +'<a class="disc-feature-ig" href="https://www.instagram.com/bigtime_makin_it_nice" target="_blank" rel="noopener">📷 @bigtime_makin_it_nice</a></div></div>'
+      +'<div class="disc-feature plum"><div class="disc-feature-label">Editor’s Reference</div>'
+      +'<div class="disc-feature-title">Tokyo Coffee Shops</div><div class="disc-feature-by">Alex Rivera</div>'
+      +'<p class="disc-feature-p">Speciality roasters, neighbourhood kissaten and hidden gems: the best way to find a great cup wherever the day takes you.</p>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="disc-feature-cta" href="https://maps.app.goo.gl/YxU9bZiQoawn7oqy9?g_st=i" target="_blank" rel="noopener">Open the Map →</a>'
+      +'<a class="disc-feature-ig" href="https://www.instagram.com/alexrivio" target="_blank" rel="noopener">📷 @alexrivio</a></div></div>';
+  }
+  (DISCOVER[discCity]||[]).forEach(function(sec){
+    h+='<div class="disc-card"><div class="disc-card-head"><div class="disc-card-head-title">'+esc(sec.cat)+'</div></div><div class="disc-card-body">';
+    sec.items.forEach(function(it){
+      h+='<a class="disc-item" href="'+gm(it[1])+'" target="_blank" rel="noopener"><div class="disc-item-info"><div class="disc-item-name">'+esc(it[0])+'</div>'
+        +(it[2]?'<div class="disc-item-sub">'+esc(it[2])+'</div>':'')+'</div><div class="disc-arrow">→</div></a>';
+    });
+    h+='</div></div>';
+  });
+  var el=document.getElementById('tab-discover');
+  el.innerHTML=h;
+  el.querySelectorAll('.disc-switch button').forEach(function(b){b.addEventListener('click',function(){discCity=b.getAttribute('data-city');renderDiscover();});});
+}
+
+/* ══════════════ RENDER: UTILITIES ══════════════ */
+var fxCur='USD';
+function dietCard(){
+  var d=DIET;
+  var h='<div class="util-card"><div class="util-card-title">Donny, London &amp; Daisy</div>';
+  h+='<p class="util-p">'+esc(d.summary)+'</p>'+(d.all?'<p class="util-p"><strong>'+esc(d.all)+'</strong></p>':'');
+  d.people.forEach(function(p){h+='<div class="diet-person"><div class="diet-name">'+esc(p[0])+'</div><div class="diet-txt">'+esc(p[1])+'</div></div>';});
+  if(d.note)h+='<p class="util-p" style="margin-top:10px">'+esc(d.note)+'</p>';
+  if(d.ja)h+='<button type="button" class="dc-btn" onclick="showChef()">🍽️ Show the chef (Japanese)</button>';
+  h+='<p class="util-p" style="margin-top:6px">Anything changed? Tell us, or update the form at <a href="'+CONFIG.diet.url+'" target="_blank" rel="noopener" style="color:#A84862;font-weight:600">diet.happycamper.food</a>.</p></div>';
+  return h;
+}
+function renderUtilities(){
+  var flags={USD:'🇺🇸 US Dollar',EUR:'🇪🇺 Euro',GBP:'🇬🇧 Pound'};
+  document.getElementById('tab-utilities').innerHTML=''
+    +'<div class="section-label"><span class="sec-num">1</span>Currency Converter</div>'
+    +'<div class="util-card"><div class="util-card-title">Yen converter</div>'
+    +'<div class="fx-cur" id="fx-cur">'+Object.keys(CONFIG.fx).map(function(k){return '<button type="button" data-cur="'+k+'" class="'+(k===fxCur?'on':'')+'">'+k+'</button>';}).join('')+'</div>'
+    +'<div class="fx-row">'
+    +'<div class="fx-group"><label class="fx-label" for="fx-jpy">🇯🇵 Japanese Yen</label><input class="fx-input" id="fx-jpy" type="number" inputmode="numeric" value="10000"></div>'
+    +'<button type="button" class="fx-swap-btn" id="fx-swap" aria-label="Reset">⇋</button>'
+    +'<div class="fx-group"><label class="fx-label" for="fx-oth" id="fx-oth-lbl">'+flags[fxCur]+'</label><input class="fx-input" id="fx-oth" type="number" inputmode="decimal"></div>'
+    +'</div><div class="fx-rate-note" id="fx-note"></div></div>'
+    +'<div class="section-label"><span class="sec-num">2</span>Dietary notes we share with kitchens</div>'
+    +dietCard()
+    +'<div class="section-label"><span class="sec-num">3</span>December in Japan</div>'
+    +'<div class="util-card"><ul class="info-list">'
+    +'<li><span class="info-emoji">🎍</span><div class="info-text"><strong>The year-end rush</strong>From mid-December Japan prepares for New Year: markets fill with New Year food, shops sell pine and bamboo decorations, and offices hold their bonenkai year-end parties, so restaurants and trains are busy in the evenings.</div></li>'
+    +'<li><span class="info-emoji">🎄</span><div class="info-text"><strong>Christmas in Japan</strong>Christmas is not a public holiday here, and Christmas Eve is a night for couples: restaurants and taxis in Gion are at their busiest. On Christmas Day, Kyoto goes about its business, which is why the last Tenjin market of the year is such a treat.</div></li>'
+    +'<li><span class="info-emoji">✨</span><div class="info-text"><strong>Illuminations</strong>Marunouchi, just below the Aman, Omotesando and Roppongi Hills are lit for the season; see Discover for more.</div></li>'
+    +'</ul></div>'
+    +'<div class="section-label"><span class="sec-num">4</span>Getting Around</div>'
+    +'<div class="util-card"><ul class="info-list">'
+    +'<li><span class="info-emoji">🚘</span><div class="info-text"><strong>Your driver, every day</strong>A private car and driver is with you every day: a dedicated vehicle in Tokyo and Hakone, a local one in Kyoto, and every airport and station transfer.</div></li>'
+    +'<li><span class="info-emoji">🧳</span><div class="info-text"><strong>Luggage travels separately</strong>We forward your large cases from hotel to hotel: Aman to Espacio, Espacio to Six Senses, Six Senses to Bulgari. Keep an overnight bag with you on moving days, as cases arrive the next day.</div></li>'
+    +'<li><span class="info-emoji">🚄</span><div class="info-text"><strong>Shinkansen</strong>Green Car tickets are arranged for you and Iko-san. Mount Fuji is on the right heading west from Odawara (D seats), and on the left heading east from Kyoto (A seats).</div></li>'
+    +'<li><span class="info-emoji">🚕</span><div class="info-text"><strong>Show the driver</strong>The <strong>Taxi</strong> button on stops and hotels opens a full-screen card in Japanese: the name, the address and a line asking to be taken there. Hand your phone to the driver.</div></li>'
+    +'<li><span class="info-emoji">🚖</span><div class="info-text"><strong>Taxis</strong>The rear door opens and closes by itself; stand clear. Cards are widely accepted; tipping is not. The GO app works well in Tokyo and Kyoto, and your hotel will always call a car for you.</div></li>'
+    +'<li><span class="info-emoji">📱</span><div class="info-text"><strong>Suica in Apple Wallet</strong>Wallet → + → Transit card → Suica. Works on trains, buses and at convenience stores nationwide.</div></li>'
+    +'</ul></div>'
+    +'<div class="section-label"><span class="sec-num">5</span>Quick Reference</div>'
+    +'<div class="util-card"><ul class="info-list">'
+    +'<li><span class="info-emoji">🧥</span><div class="info-text"><strong>December weather</strong>Tokyo and Kyoto are cold, dry and bright, around 1–12°C; Hakone is colder, often below freezing at night, and Toyosu at dawn is chilly. Warm coats, gloves and comfortable walking shoes.</div></li>'
+    +'<li><span class="info-emoji">💴</span><div class="info-text"><strong>Cash</strong>Cards are widely accepted, but carry some yen for the Tenjin market, small shops and shrines. 7-Eleven and Japan Post ATMs take foreign cards.</div></li>'
+    +'<li><span class="info-emoji">🍶</span><div class="info-text"><strong>Drinking age: 20</strong>The legal drinking age in Japan is 20, and restaurants follow it carefully.</div></li>'
+    +'<li><span class="info-emoji">♨️</span><div class="info-text"><strong>Onsen etiquette</strong>Wash thoroughly before entering, no swimwear, keep towels out of the water. Tattoos may be restricted in shared baths.</div></li>'
+    +'<li><span class="info-emoji">⏰</span><div class="info-text"><strong>Time zone: JST = UTC+9</strong>No daylight saving.</div></li>'
+    +'<li><span class="info-emoji">🔌</span><div class="info-text"><strong>Electricity: 100V · Type A</strong>Flat two-pin plugs, as in the US. US plugs fit; three-pin plugs need an adapter. Most phone and laptop chargers handle 100V.</div></li>'
+    +'<li><span class="info-emoji">📡</span><div class="info-text"><strong>eSIM</strong>Activate before landing: Airalo, Holafly or Ubigi.</div></li>'
+    +'</ul></div>';
+  var j=document.getElementById('fx-jpy'),o=document.getElementById('fx-oth');
+  function rate(){return CONFIG.fx[fxCur];}
+  function note(){document.getElementById('fx-note').textContent='1 '+fxCur+' ≈ ¥'+rate().toFixed(2)+' · indicative offline rate';}
+  function fJ(){var v=parseFloat(j.value);o.value=isNaN(v)?'':(v/rate()).toFixed(2);}
+  function fO(){var v=parseFloat(o.value);j.value=isNaN(v)?'':String(Math.round(v*rate()));}
+  j.addEventListener('input',fJ);o.addEventListener('input',fO);
+  document.getElementById('fx-swap').addEventListener('click',function(){j.value='10000';fJ();});
+  document.querySelectorAll('#fx-cur button').forEach(function(b){b.addEventListener('click',function(){
+    fxCur=b.getAttribute('data-cur');
+    document.querySelectorAll('#fx-cur button').forEach(function(x){x.classList.toggle('on',x===b);});
+    document.getElementById('fx-oth-lbl').textContent=flags[fxCur];note();fJ();
+  });});
+  note();fJ();
+}
+
+/* ══════════════ RENDER: EMERGENCY ══════════════ */
+function crow(icon,cls,label,sub,href,btnCls,btn,ext){
+  return '<div class="contact-row"><div class="contact-left"><div class="contact-icon '+cls+'">'+icon+'</div><div><div class="contact-label">'+label+'</div><div class="contact-sub">'+sub+'</div></div></div><a href="'+href+'" class="call-btn '+btnCls+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+btn+'</a></div>';
+}
+function renderEmergency(){
+  var G=CONFIG.contacts.gerhard,T=CONFIG.contacts.tomoko;
+  var P=[
+    ['Arigatou gozaimasu','ありがとうございます','Thank you very much'],
+    ['Sumimasen','すみません','Excuse me / Sorry'],
+    ['Gochisōsama deshita','ごちそうさまでした','Thank you for the meal'],
+    ['Kyukyusha wo yonde kudasai','救急車を呼んでください','Please call an ambulance'],
+    ['Keisatsu wo yonde kudasai','警察を呼んでください','Please call the police'],
+    ['Byoin wa doko desu ka?','病院はどこですか？','Where is the hospital?'],
+    ['~ wa taberaremasen','〜は食べられません','I cannot eat ~'],
+    ['~ made onegai shimasu','〜までお願いします','To ~, please (to a taxi driver)'],
+    ['Eigo ga hanasemasu ka?','英語が話せますか？','Do you speak English?']
+  ];
+  var ph='';P.forEach(function(p){ph+='<li><span class="info-emoji">💬</span><div class="info-text"><strong>'+esc(p[0])+' · '+esc(p[1])+'</strong>'+esc(p[2])+'</div></li>';});
+  var hk=[];DAYS.forEach(function(d){if(d.hotel&&hk.indexOf(d.hotel)<0)hk.push(d.hotel);});
+  var hotels='';hk.forEach(function(k){var ho=HOTELS[k];hotels+=crow('🏨','ci-o',esc(ho.name),esc(ho.area),'tel:'+ho.tel,'cn','📞 Call');});
+  var med=crow('🏥','ci-b','St. Luke’s International Hospital','Tokyo · English-speaking · Tsukiji','tel:+81335415151','cb','📞 Call')
+    +crow('🏥','ci-b','Japanese Red Cross Kyoto Daiichi Hospital','Kyoto · 24h emergency · Higashiyama','tel:+81755611121','cb','📞 Call')
+    +'<div class="contact-row"><div class="contact-left"><div class="contact-icon ci-b">⛰️</div><div><div class="contact-label">In Hakone</div><div class="contact-sub">Call 119 and let Iko-san or the hotel speak: they know the nearest hospital.</div></div></div></div>';
+  var fl=crow('✈️','ci-o','Arrival · JL 5 · Thursday 17 December','JFK 12:20 (16 Dec) → Haneda T3 about 16:45–17:15',gm('Haneda Airport Terminal 3'),'cn','📍 Map',true)
+    +crow('✈️','ci-o','Departure · JL 4 / AA 8496 · Sunday 27 December','Haneda T3 19:45 → JFK 19:30',gm('Haneda Airport Terminal 3'),'cn','📍 Map',true);
+  document.getElementById('tab-emergency').innerHTML=''
+    +'<div class="emergency-banner"><h2>Emergency &amp; Contacts</h2><p>Japan has excellent emergency services</p></div>'
+    +'<div class="section-label"><span class="sec-num">1</span>Emergency Numbers</div><div class="contact-card">'
+    +crow('🚨','ci-r','Police','All emergency police calls','tel:110','cr','📞 110')
+    +crow('🚑','ci-r','Ambulance &amp; Fire','Medical emergencies','tel:119','cr','📞 119')
+    +crow('ℹ️','ci-b','Japan Visitor Hotline','24h · English · JNTO','tel:+815038162787','cb','📞 Call')
+    +'</div>'
+    +'<div class="section-label"><span class="sec-num">2</span>Happy Camper: your team</div><div class="contact-card">'
+    +crow('🌿','ci-n','Tomoko-san · Happy Camper',esc(T.role),'tel:'+T.tel,'cn','📞 Call')
+    +crow('🌿','ci-n','Tomoko-san · WhatsApp','+81 90 6158 9006','https://wa.me/'+T.wa,'cw','💬 WhatsApp',true)
+    +crow('🌿','ci-n','Gerhard · Happy Camper','WhatsApp · +81 80 6989 2107','https://wa.me/'+G.wa,'cw','💬 WhatsApp',true)
+    +crow('🧭','ci-p','Iko-san · your chaperone','18–26 December · via Gerhard','https://wa.me/'+G.wa,'cw','💬 WhatsApp',true)
+    +crow('🚘','ci-p','Your driver','Every day · via Gerhard','https://wa.me/'+G.wa,'cw','💬 WhatsApp',true)
+    +'</div>'
+    +'<div class="section-label"><span class="sec-num">3</span>Hotels</div><div class="contact-card">'+hotels+'</div>'
+    +'<div class="section-label"><span class="sec-num">4</span>Medical</div><div class="contact-card">'+med+'</div>'
+    +'<div class="section-label"><span class="sec-num">5</span>Flights</div><div class="contact-card">'+fl+'</div>'
+    +'<div class="section-label"><span class="sec-num">6</span>Useful Japanese</div><div class="util-card"><ul class="info-list">'+ph+'</ul></div>';
+}
+
+/* ═══════════════════════════════════════════════════════
+   STATEMENT — encrypted, two tiers
+   AES-256-GCM · PBKDF2-SHA-256 · 250,000 iterations · 16-byte salt · 12-byte IV
+   Blob = base64(salt ‖ iv ‖ ciphertext+tag). Guest blob: charges, payments, balance. Staff blob: guest view + P&L.
+   Passwords are never stored in this file. Auto-locks after 120 s idle, on tab switch and when hidden.
+═══════════════════════════════════════════════════════ */
+var HCIStatement=(function(){
+  var BLOBS={
+    guest:'jPevtFBxD5ggy9+mVsQBtWH30gG1Q1UVIYWDvnvcXhVYdByYmP2UyBfKR3VMxgzSOZCTHnjLxyDl3uBVjvOnA2XsHqSgGNynsDRR77MKeOMdiMXOyo7bomRpIhyL1+1GWOPSMGECXAxPZFsUc32acOLuoen4oTKn6V69ALPMk+DpA3AsoD/tpILmCyyB1NFAbusRdHetY2IK0F8lwgKLUmj8sijojA5vF/YQxZxSOGwGBWVPZA24KTn0rka9Gl82cBHtowo1N7+XtYgfFMe0FnCinYcP5QpxmGMdiQqo3wf4g4c9pxcfLhgD8WIVl75lIFu7ezRdpFDUo64Xb9Ri+pm19PtMDcYZ1mYZ+a+K7AIFkcELzlp+exOlSUSOMc064s6Aju/FbTg81ELy7qeY9mMI6q8p3Eja+IS62UzbCDZat7bQGo+GDeaOaTyal73aty0dOJ8jZ0WIEeKp74q/4ATf2A7bb80zskO/B05ljwXp/IiFwVgohk+F+gL58E1NIHzcHoLAI6WUbllwfT4TxcQ27W9/3KtgTsB/9uNYvimt3K2s7gd6dRh20uyKrOV1CTywNNkNnYS7RJ8GRWKatvGGBECVaoNCEMgPCj5CY0vGzHZX1enlTBWyWWwSvk3xbw66VJb16B+gnBtEDOCbCakARacmQSj0ncP4i0rr2Lq4Cgh/APVX3d0HvwPGJwH520LC4kIykYc24BJO7xGaSnzEVdteWJwfse3vvPtkdpsmCu2pUNAlIZFwghKPuOAPP9qssYps9L9ODl/ADTOA9l8vnLgt8og/IkOhpIaNjKbAqwrOnoS6wg/CPeVE8HbJWw/+cOQqA6blh2d9s6ClkcrpLco6pMPsU8Mr2HrS360KoVIBA3A+uN7/zQAK3Gy68iKXdNE6lwZDJlzBtWPBJH5yVt7qS4/AXPy/zfV7hweIldyzx4b6apDqjTeascJ0o4tigIMfYYoWnDHwU4HfqQe2w+S5gbeY3KLRgO9i9tx4RWQvr1gw2ts1NwevcRqQxqyxKRXizJQNRtW1vwX1sEuQA0zW4XxmpVpPLeUOU1U9QYPIYh+ju7U9mZxa7xW0ahB+ocnlRg83DcI/AjWbomdDvdA9pHlMughHxF7LzvS1KPLVsQacgh5R3PeN2TEBB6gACUIIzd0rC8fgagoTw4IxqPhplC0X6FMx80Oi/0NW0BuLRbkpH3c8Ee3xpP+rWJnfBIHGLQRSDKfo+btpLKW1hPM9f8n+ETMRzvigGXw+EEEGtA+cGfFbuGuVS3zcIcM2y1yGJkcZVTajWIlTugDrAJ64RiIdpjoLqjibpqLxRIuF+H5NgtcXeOJQZCOc1rEZcpZiTgDOcTh45YeFHhRxr3xW3pUTyphab5fPJ++rQe+rVzFVNKu9AHM9Hsv0A4eGGasIqg9pkkay/UKVM8WtEfeIYhXwaPgoVLBwBkIDnnUKhmb7FsrTIe3XUCVyiJwN0YgmCNQ6PxKV8An8aQRAt5Mkaq9XF4L8UtcD0OMUez64bSIgLH3JjNP901xJv2W8e09Ud+CljWdcaIOM4VJ5/o9heUsnT9zX1z4WSPndvS6dWdiBtnsXvkWNF3C0RrC1Yjrq62DghfxRt2Dc4BFAYp1B5gMEGmrqvoF896Se3R2UHk28Um1wBc4MFNSkLlCwKg9P3pz3IHBhV/9Lddyvv5bkpny38desd3Pd3cScQbPFPqxDLobQys47eUS+qdmIw7afmm0GVzisfJnj9qUBfHAREq2LwBwO9w==',
+    staff:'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'
+  };
+  var ITER=250000, IDLE_MS=120000, idleTm=null, unlocked=false;
+  function el(){return document.getElementById('tab-statement');}
+  function b64(s){var bin=atob(s),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a;}
+  function usd(n){var neg=n<0;n=Math.abs(n);return(neg?'−':'')+'USD '+n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});}
+  function tryDecrypt(blob,pw){
+    var raw=b64(blob),salt=raw.slice(0,16),iv=raw.slice(16,28),ct=raw.slice(28);
+    return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey'])
+      .then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);})
+      .then(function(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct);})
+      .then(function(buf){return JSON.parse(new TextDecoder().decode(buf));});
+  }
+  function renderLock(msg){
+    unlocked=false;clearTimeout(idleTm);
+    var e=el();if(!e)return;
+    if(!(window.crypto&&crypto.subtle)){e.innerHTML='<div class="st-lock"><div class="st-lock-icon">🔒</div><h3>Statement</h3><p>Please open this page over https to view the statement.</p></div>';return;}
+    e.innerHTML='<div class="section-label"><span class="sec-num">1</span>Private</div><form class="st-lock" id="st-form" autocomplete="off">'
+      +'<div class="st-lock-icon">🔒</div><h3>Your Statement</h3><p>Enter the password provided by Happy Camper</p>'
+      +'<label for="st-pw" style="position:absolute;left:-9999px">Password</label>'
+      +'<input class="st-pw" id="st-pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Password">'
+      +'<button class="st-btn" id="st-go" type="submit">Unlock</button>'
+      +'<div class="st-err" id="st-err" role="alert">'+(msg||'')+'</div></form>'
+      +'<div class="st-foot">Encrypted on this page · locks automatically after 2 minutes</div>';
+    document.getElementById('st-form').addEventListener('submit',function(ev){ev.preventDefault();unlock();});
+  }
+  function unlock(){
+    var pwEl=document.getElementById('st-pw'),btn=document.getElementById('st-go'),err=document.getElementById('st-err');
+    var pw=(pwEl.value||'').replace(/[\s\u00AD\u2010-\u2015-]/g,'');if(!pw)return;
+    btn.disabled=true;btn.textContent='Unlocking…';err.textContent='';
+    tryDecrypt(BLOBS.staff,pw)
+      .catch(function(){return tryDecrypt(BLOBS.guest,pw);})
+      .then(function(data){pwEl.value='';renderData(data);})
+      .catch(function(){btn.disabled=false;btn.textContent='Unlock';err.textContent='Incorrect password';pwEl.value='';pwEl.focus();});
+  }
+  function row(name,sub,amt,cls){
+    return '<div class="st-row'+(cls?' '+cls:'')+'"><div class="st-row-l"><div class="st-row-name">'+esc(name)+'</div>'+(sub?'<div class="st-row-sub">'+esc(sub)+'</div>':'')+'</div><div class="st-row-amt">'+usd(amt)+'</div></div>';
+  }
+  function guestBlock(d){
+    var h='<div class="st-card"><div class="st-card-title">'+esc(d.family)+' · Charges</div>';
+    d.charges.forEach(function(c){h+=row(c.label,c.sub,c.amt);});
+    h+=row('Total','',d.total,'total')+'</div>';
+    h+='<div class="st-card"><div class="st-card-title">Payments</div>';
+    if(!d.payments.length)h+='<div class="st-note" style="border-top:none">No payments received yet.</div>';
+    d.payments.forEach(function(p){h+=row(p.label,p.sub,-p.amt);});
+    h+=row('Balance due','',d.balance,'balance')+'</div>';
+    if(d.balance>0){
+      h+='<div class="st-card"><div class="st-card-title">How to pay</div>';
+      if(d.payLink)h+='<a class="st-pay" href="'+esc(d.payLink)+'" target="_blank" rel="noopener">Pay '+usd(d.balance)+' securely</a>';
+      else h+='<div class="st-note" style="border-top:none">A secure payment link will be added here shortly.</div>';
+      h+='</div>';
+    }
+    if(d.covers&&d.covers.length){
+      h+='<div class="st-card"><div class="st-card-title">Arranged for you</div>';
+      d.covers.forEach(function(c){h+='<div class="st-note">'+esc(c)+'</div>';});
+      h+='</div>';
+    }
+    if(d.notes&&d.notes.length){h+='<div class="st-card">';d.notes.forEach(function(n,i){h+='<div class="st-note"'+(i===0?' style="border-top:none"':'')+'>'+esc(n)+'</div>';});h+='</div>';}
+    return h;
+  }
+  function renderData(d){
+    unlocked=true;
+    var staff=d.view==='staff';
+    var bal=staff?d.balance:d.guest.balance;
+    var h='<div class="st-hero"><div class="st-hero-top"><span class="st-view-pill'+(staff?' staff':'')+'">'+(staff?'Staff view':esc(d.guest.family))+'</span>'
+      +'<button type="button" class="st-lockbtn" id="st-lock">🔒 Lock</button></div>'
+      +'<div class="st-hero-label" style="margin-top:14px">Outstanding balance</div>'
+      +'<div class="st-hero-amt">'+usd(bal)+'</div>'
+      +'<div class="st-hero-sub">as of '+esc(d.asOf)+'</div></div>';
+    if(staff){
+      d.guests.forEach(function(g){h+=guestBlock(g);});
+      h+='<div class="section-label"><span class="sec-num">2</span>Staff · Profit &amp; loss</div><div class="st-card"><div class="st-card-title">P&amp;L</div>';
+      (d.staffNotes||[]).forEach(function(n){h+='<div class="st-staff-note">'+esc(n)+'</div>';});
+      h+='<table class="st-table"><thead><tr><th>Item</th><th>Revenue</th><th>Cost</th><th>Profit</th></tr></thead><tbody>';
+      d.lines.forEach(function(l){
+        h+='<tr><td>'+esc(l.label)+'</td><td>'+usd(l.rev)+'</td><td>'+(l.costJPY?usd(l.costUSD)+'<div class="st-row-sub">¥'+Number(l.costJPY).toLocaleString()+'</div>':'—')+'</td><td>'+usd(l.profit)+'</td></tr>';
+      });
+      var m=d.revenue?Math.round(d.profit/d.revenue*100):0;
+      h+='<tr class="tot"><td>Total</td><td>'+usd(d.revenue)+'</td><td>'+usd(d.cost)+'</td><td>'+usd(d.profit)+'</td></tr></tbody></table>'
+        +'<div class="st-note">Margin '+m+'% · Cash received '+usd(d.received)+' · Costing FX 1 USD = ¥'+esc(d.fx)+'</div></div>';
+    } else h+=guestBlock(d.guest);
+    h+='<div class="st-foot">Locks automatically after 2 minutes of inactivity</div>';
+    el().innerHTML=h;
+    document.getElementById('st-lock').addEventListener('click',function(){lock();});
+    bump();
+  }
+  function bump(){if(!unlocked)return;clearTimeout(idleTm);idleTm=setTimeout(function(){lock();},IDLE_MS);}
+  function lock(){renderLock();}
+  function init(){
+    renderLock();
+    ['touchstart','click','keydown','scroll'].forEach(function(t){document.addEventListener(t,bump,{passive:true,capture:true});});
+    document.addEventListener('visibilitychange',function(){if(document.hidden&&unlocked)lock();});
+  }
+  return {init:init,lock:lock};
+}());
+window.HCIStatement=HCIStatement;
+
+/* ══════════════ TABS + INIT ══════════════ */
+function safe(fn,name){try{fn();}catch(e){if(window.console)console.error(name+' error:',e);}}
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===name);});
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('active',p.id==='tab-'+name);});
+  document.getElementById('main-content').scrollTop=0;
+  if(name!=='statement')safe(function(){HCIStatement.lock();},'Statement');
+}
+document.querySelector('.tab-nav').addEventListener('click',function(e){
+  var btn=e.target.closest('.tab-btn');if(!btn)return;
+  switchTab(btn.getAttribute('data-tab'));
+});
+function fixHeaderOffset(){var h=document.getElementById('app-header'),m=document.getElementById('main-content');if(h&&m)m.style.paddingTop=h.offsetHeight+'px';}
+function renderAll(){
+  safe(renderHeader,'Header');
+  safe(renderItinerary,'Itinerary');safe(renderTables,'Tables');safe(renderWishlist,'Wish List');safe(renderDining,'Dining');safe(renderDiscover,'Discover');
+  safe(renderUtilities,'Utilities');safe(renderEmergency,'Emergency');
+  safe(tickClock,'Clock');
+  fixHeaderOffset();
+}
+function init(){
+  safe(function(){document.getElementById('hdr-ver').textContent=CONFIG.version;},'Version');
+  renderAll();
+  safe(HCIStatement.init,'Statement');
+  safe(loadWeather,'Weather');
+  setInterval(function(){safe(tickClock,'Clock');},1000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.addEventListener('resize',fixHeaderOffset);
+window.addEventListener('load',fixHeaderOffset);
+}());
+</script>
+</body>
+</html>
