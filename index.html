@@ -745,9 +745,12 @@ var DAYS = [
         opts:[['JANTIQUES','Vintage clothing and textiles · Nakameguro','Jantiques Nakameguro'],
               ['Daikanyama T-Site','The bookshops, art books and magazines','Tsutaya Books Daikanyama'],
               ['Liberta Perfume','Custom perfume lab · Nakameguro','Liberta Perfume Naka-Meguro']] },
-      { time:'Evening', type:'restaurant', badge:'Being chosen', status:'pending', tbc:true,
-        title:'Dinner · being chosen', sub:'A relaxed local favourite, à la carte, open on Sunday',
-        notes:'Many of Tokyo’s best restaurants close on Sundays. Tomoko-san is choosing a relaxed local favourite where you can order as you like. Details to follow.' }
+      { time:'19:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'Omotesando Ukai-tei', sub:'Dinner · teppanyaki · Omotesando',
+        facts:['Teppanyaki','7 covers','19:30'],
+        q:'Omotesando Ukai-tei', addr:'Omotesando GYRE 5F, 5-10-1 Jingumae, Shibuya-ku, Tokyo 150-0001',
+        notes:'A table for seven, booked by your friends (under the name Wainstein). Ukai-tei rebuilt a 150-year-old Kanazawa merchant house on the top floor of GYRE, filled it with Western art glass and antiques, and cooks top-grade wagyu and seafood on the teppan in front of you. Finish with the garlic rice from the griddle and the dessert trolley in the salon. We send the kitchen your dietary notes in Japanese.',
+        alert:GRILL }
     ] },
 
   /* ── DAY 5 · Mon 21 Dec · Toyosu, drive to Hakone ── */
@@ -912,9 +915,12 @@ var DAYS = [
         q:'Ninenzaka', addr:'Ninenzaka, Higashiyama-ku, Kyoto 605-0826',
         notes:'The stone lanes below Kiyomizu-dera, close to Six Senses, as the lanterns come on and the day-trippers leave.',
         opts:[['Ninenzaka','The lower lane','Ninenzaka'],['Sannenzaka','Up towards Kiyomizu-dera','Sannenzaka']] },
-      { time:'Evening', type:'restaurant', badge:'Being chosen', status:'pending', tbc:true,
-        title:'Christmas dinner · being chosen', sub:'A lively teppanyaki or grill, à la carte',
-        notes:'Tomoko-san is choosing a lively teppanyaki or grill for Christmas night, à la carte. Details to follow.' }
+      { time:'19:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'Torito', sub:'Christmas dinner · yakitori · Marutamachi',
+        facts:['Yakitori','7 covers','19:30'],
+        q:'Sumibi Kushiyaki Torito Marutamachi', addr:'Kamihara Bldg 1F, 9-5 Higashimarutamachi, Sakyo-ku, Kyoto 606-8395',
+        notes:'A table for seven, booked by your friends. A relaxed, lively neighbourhood favourite by Jingu-Marutamachi station: chicken grilled over charcoal, from the classics to rarer cuts, the house meatballs and Kyoto chicken, with seasonal vegetables and a good sake list. Ask for skewers with salt (shio) rather than the soy-based tare for London. About ten minutes by car from Six Senses.',
+        alert:GRILL }
     ] },
 
   /* ── DAY 10 · Sat 26 Dec · Fushimi Inari, Mariko Mori, sushi ── */
@@ -1052,6 +1058,8 @@ var JA_DIR = {
   'Nezu Museum':{ name:'根津美術館', en:'Nezu Museum', addr:'〒107-0062 東京都港区南青山6-5-1', tel:'+81334002536' },
   'SAVOY Azabujuban':{ name:'SAVOY 麻布十番', en:'SAVOY Azabu-Juban', addr:'〒106-0045 東京都港区麻布十番2-20-12 オリエント麻布 1F', tel:'+81366658102' },
   'Shima Nihonbashi':{ name:'しま（日本橋）', en:'Shima', addr:'〒103-0027 東京都中央区日本橋3-5-12 平和不動産日本橋ビル B1', tel:'+81332717889' },
+  'Omotesando Ukai-tei':{ name:'表参道うかい亭', en:'Omotesando Ukai-tei', addr:'〒150-0001 東京都渋谷区神宮前5-10-1 表参道ジャイル5F', tel:'+81354675252' },
+  'Sumibi Kushiyaki Torito Marutamachi':{ name:'炭火串焼 とりと（丸太町）', en:'Torito', addr:'〒606-8395 京都府京都市左京区丸太町通川端東入東丸太町9-5 神原ビル1F', tel:'+81757524144' },
   'Ninomaru Garden':{ name:'皇居東御苑 二の丸庭園', en:'Ninomaru Garden', addr:'〒100-0001 東京都千代田区千代田1-1', tel:'' },
   'LAMBERT':{ name:'LAMBERT（ランベール）', en:'LAMBERT', addr:'〒169-0073 東京都新宿区百人町3-22-15', tel:'' },
   'Toyosu Fisheries Intermediate Wholesale Market':{ name:'豊洲市場 水産仲卸売場棟', en:'Toyosu Market', addr:'〒135-0061 東京都江東区豊洲6-5-1', tel:'' },
