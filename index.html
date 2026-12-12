@@ -1088,17 +1088,27 @@ window.closeTaxi=function(){
   document.body.style.overflow='';
 };
 
-/* ══════════════ DIETARY (canvas Diet tab · questionnaires not yet received, 11 Dec 2026) ══════════════ */
+/* ══════════════ DIETARY (canvas Diet tab · questionnaires from Donny and London 11 Dec 2026; Daisy pending) ══════════════ */
 var DIET = {
-  summary:'We are still waiting for your dietary questionnaires: one per guest, at diet.happycamper.food. As soon as we have them, each kitchen receives a written brief, and for set menus we ask for the planned menu in advance.',
+  summary:'Thank you, Donny and London: we have your questionnaires. Daisy’s is still to come, at diet.happycamper.food. Each kitchen receives a written brief before we confirm, and for set menus we ask for the planned menu in advance.',
   all:'',
   people:[
-    ['Donny','Questionnaire pending'],
-    ['London','Questionnaire pending'],
+    ['Donny','No beetroot, no offal (organ meats), no sea urchin (uni). Everything else is fine.'],
+    ['London','Gluten-free, with gluten-free soy sauce · no pork · lobster is a mild intolerance · would rather not have duck, lamb, prawns, crab, scallops, clams, oysters, squid, octopus or sea eel (anago) · would rather avoid peanuts and tree nuts · small traces are fine; raw fish, white fish, beef, chicken and sesame are all fine.'],
     ['Daisy','Questionnaire pending']
   ],
   note:'Allergies and restrictions are much harder to accommodate once you are at the counter, so the sooner the better.',
-  ja:null
+  ja:{
+    names:[['ドニー','Donny'],['ロンドン','London'],['デイジー','Daisy']],
+    people:[
+      { name:['ドニー','Donny'], cannot:['ビーツ','内臓（レバー・ホルモン等）','ウニ'], dislike:[], notes:['その他は何でも召し上がれます。'] },
+      { name:['ロンドン','London'],
+        cannot:['小麦・グルテン（グルテン不耐症）：醤油はグルテンフリーのものでお願いいたします','豚肉（ラード・豚骨だしを含む）','ロブスター（軽度の不耐症）'],
+        dislike:['鴨肉','ラム肉','エビ','カニ','ホタテ','貝類（アサリ・牡蠣など）','イカ','タコ','穴子','ピーナッツ・ナッツ類'],
+        notes:['微量の混入は問題ありません。','生魚・白身魚・牛肉・鶏肉・ごまは大丈夫です。'] },
+      { name:['デイジー','Daisy'], cannot:[], dislike:[], notes:['現在確認中です。'] }
+    ]
+  }
 };
 
 /* ══════════════ WISH LIST (proposal v14 · Your wish list) ══════════════ */
@@ -1494,13 +1504,25 @@ function renderTables(){
 window.showChef=function(){
   var j=DIET&&DIET.ja; if(!j)return;
   var li=function(a){return '<ul class="dc-list dc-jp">'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';};
-  var h='<div class="dc-card"><div class="dc-jp dc-h">お客様の食事制限について</div>'
+  var h=j.people?'':'<div class="dc-card"><div class="dc-jp dc-h">お客様の食事制限について</div>'
     +'<div class="dc-sub">Our dietary requirements · '+esc(CONFIG.guests.join(', '))+'</div>'
     +'<div class="dc-person"><div class="dc-jp dc-name">'+j.names.map(function(n){return esc(n[0])+'様';}).join('・')+'<small>'+j.names.map(function(n){return esc(n[1]);}).join(' · ')+'</small></div></div>'
     +'<div class="dc-jp dc-sec">全員、以下は召し上がれません</div>'+li(j.cannot)
     +'<div class="dc-jp dc-sec">全員、以下は苦手です（できれば別の食材でお願いいたします）</div>'+li(j.dislike)
     +'<div class="dc-foot">'+j.notes.map(function(n){return '<div class="dc-jp dc-note">'+esc(n)+'</div>';}).join('')
     +'<div class="dc-jp dc-thanks">どうぞよろしくお願いいたします。</div></div></div>';
+  if(j.people){
+    h='<div class="dc-card"><div class="dc-jp dc-h">お客様の食事制限について</div>'
+      +'<div class="dc-sub">Our dietary requirements · '+esc(CONFIG.guests.join(', '))+'</div>';
+    j.people.forEach(function(p){
+      h+='<div class="dc-person"><div class="dc-jp dc-name">'+esc(p.name[0])+'様<small>'+esc(p.name[1])+'</small></div>';
+      if(p.cannot.length)h+='<div class="dc-jp dc-plus">以下は召し上がれません</div>'+li(p.cannot);
+      if(p.dislike.length)h+='<div class="dc-jp dc-plus">以下は苦手です（できれば別の食材でお願いいたします）</div>'+li(p.dislike);
+      p.notes.forEach(function(n){h+='<div class="dc-jp dc-note">'+esc(n)+'</div>';});
+      h+='</div>';
+    });
+    h+='<div class="dc-foot"><div class="dc-jp dc-thanks">どうぞよろしくお願いいたします。</div></div></div>';
+  }
   document.getElementById('chef-body').innerHTML=h;
   document.getElementById('chef-modal').classList.add('active');
   document.body.style.overflow='hidden';
