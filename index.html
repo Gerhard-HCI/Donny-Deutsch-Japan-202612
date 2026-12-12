@@ -583,7 +583,7 @@ var CONFIG = {
         'His value lies in the people he can introduce: artists, architects, designers and master craftsmen, and studios and private collections rarely open to visitors. For a collector of Warhol, Basquiat and Haring, he has chosen the studio visit around your collection.'
       ],
       tags:['Curator','Tokyo Art & Culture Foundation','Studios & private collections'] },
-    tomoko: { display:'Tomoko-san', fullName:'Tomoko Morikawa', chip:'', nochip:true, role:'Happy Camper founder · Toyosu at dawn', icon:'🐟', tel:'+819061589006', wa:'819061589006', bio:null, tags:null },
+    tomoko: { display:'Tomoko-san', fullName:'Tomoko Morikawa', chip:'', nochip:true, role:'Happy Camper founder · Toyosu fish market', icon:'🐟', tel:'+819061589006', wa:'819061589006', bio:null, tags:null },
     driver: { display:'Your driver', fullName:'Private driver', chip:'🚘 Private car & driver · every day', role:'Tokyo, Hakone & Kyoto', icon:'🚘', tel:null, bio:null, tags:null }
   },
   hosts: ['iko','joni'],
@@ -673,27 +673,27 @@ var DAYS = [
         notes:'Tomoko-san is choosing a lively, contemporary room for your first full evening, à la carte so everyone orders what they feel like. Details to follow on WhatsApp and here.' }
     ] },
 
-  /* ── DAY 3 · Sat 19 Dec · Nezu, vintage, SAVOY, perfume, Shima ── */
+  /* ── DAY 3 · Sat 19 Dec · Nezu, SAVOY, vintage, perfume, Shima ── */
   { date:'2026-12-19', dayNum:3, weekday:'Saturday, 19 December', cities:['Tokyo'], hotel:'aman', people:['iko'], occasion:null, feature:true,
     headline:'Vintage, a bespoke scent and steak at Shima',
-    notes:'The Nezu Museum and its garden, the vintage houses of Omotesando, pizza at SAVOY, a perfumer or a designer, Edenworks and the Aoyama shops you asked for, and dinner at Shima.',
+    notes:'The Nezu Museum and its garden, pizza at SAVOY, the vintage houses of Omotesando, a perfumer or a designer, Edenworks and the Aoyama shops you asked for, and dinner at Shima.',
     stops:[
       { time:'10:00', type:'activity', badge:REQ, status:'requested',
         title:'Nezu Museum', sub:'Minami-Aoyama · opening-time tickets',
         q:'Nezu Museum', addr:'6-5-1 Minami-Aoyama, Minato-ku, Tokyo 107-0062',
-        notes:'Japanese and East Asian art in Kengo Kuma’s building, approached along a long bamboo-lined path, and one of Tokyo’s loveliest strolling gardens, with teahouses and stone lanterns among the maples. About 1 hour 15 minutes.' },
-      { time:'11:30', type:'activity', badge:REQ, status:'requested', featured:true,
+        notes:'Japanese and East Asian art in Kengo Kuma’s building, approached along a long bamboo-lined path, and one of Tokyo’s loveliest strolling gardens, with teahouses and stone lanterns among the maples. About an hour, then on to lunch.' },
+      { time:'11:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'SAVOY', sub:'Lunch · Neapolitan pizza · Azabu-Juban',
+        facts:['Pizza','3 covers','11:30'],
+        q:'SAVOY Azabujuban', addr:'Orient Azabu 1F, 2-20-12 Azabu-Juban, Minato-ku, Tokyo 105-0045',
+        notes:'Your must. SAVOY began as a tiny counter with one wood-fired oven and a menu of four pizzas, and still treats the dough with a Japanese obsession: thin, blistered, fragrant and soft at the centre, out of the oven in about a minute. Start with a margherita or a marinara to see the dough at its best, then the house signature, the tuna pizza, which sounds unlikely and is wonderful. Booked for 11:30 for the three of you, about fifteen minutes by car from the Nezu Museum.' },
+      { time:'13:00', type:'activity', badge:REQ, status:'requested', featured:true,
         title:'AMORE Vintage & Paradise Vintage', sub:'Omotesando · private appointments requested',
         q:'AMORE Vintage AOYAMA', addr:'2F, 5-1-6 Jingumae, Shibuya-ku, Tokyo 150-0001',
-        notes:'Tokyo’s best-known vintage houses for Chanel and Hermès, a few minutes apart. AMORE’s archive of vintage Chanel is the deepest anywhere, and Paradise Vintage curates pieces in remarkable condition. Iko-san will add independent boutiques around your list as time allows.',
+        notes:'Tokyo’s best-known vintage houses for Chanel and Hermès, a few minutes apart. AMORE’s archive of vintage Chanel is the deepest anywhere, and Paradise Vintage curates pieces in remarkable condition. Iko-san takes you there straight after lunch and will add independent boutiques around your list as time allows.',
         opts:[['AMORE Vintage Aoyama','Vintage Chanel, Hermès and more · from 10:00','AMORE Vintage AOYAMA'],
               ['AMORE Omotesando','The flagship, a few doors away','AMORE Omotesando'],
               ['Paradise Vintage','Opens at 12:00','Paradise Vintage Tokyo']] },
-      { time:'13:30', type:'restaurant', badge:REQ, status:'requested', featured:true,
-        title:'SAVOY', sub:'Lunch · Neapolitan pizza · Azabu-Juban',
-        facts:['Pizza','3 covers','13:30'],
-        q:'SAVOY Azabujuban', addr:'Orient Azabu 1F, 2-20-12 Azabu-Juban, Minato-ku, Tokyo 105-0045',
-        notes:'Your must. SAVOY began as a tiny counter with one wood-fired oven and a menu of four pizzas, and still treats the dough with a Japanese obsession: thin, blistered, fragrant and soft at the centre, out of the oven in about a minute. Start with a margherita or a marinara to see the dough at its best, then the house signature, the tuna pizza, which sounds unlikely and is wonderful. About fifteen minutes by car from Omotesando.' },
       { time:'15:00', type:'activity', badge:REQ, status:'requested', featured:true,
         title:'A perfumer or a designer · your choice', sub:'Omotesando · atelier appointment',
         q:'THE NOTE BAR Omotesando', addr:'1F-B, 3-4-7 Jingumae, Shibuya-ku, Tokyo 150-0001',
@@ -752,18 +752,18 @@ var DAYS = [
 
   /* ── DAY 5 · Mon 21 Dec · Toyosu, drive to Hakone ── */
   { date:'2026-12-21', dayNum:5, weekday:'Monday, 21 December', cities:['Tokyo','Hakone'], hotel:'espacio', people:['iko','tomoko'], occasion:null, feature:true,
-    headline:'Toyosu at dawn, then the road to Hakone',
-    notes:'The fish market at dawn with Tomoko-san, breakfast back at the Aman, then an unhurried drive into the mountains with Iko-san, the spa and a kaiseki dinner. Your large luggage is forwarded to Espacio.',
+    headline:'Toyosu in the morning, then the road to Hakone',
+    notes:'The fish market with Tomoko-san and a sushi breakfast, back to the Aman to pack, then an unhurried drive into the mountains with Iko-san, the spa and a kaiseki dinner. Your large luggage is forwarded to Espacio.',
     stops:[
-      { time:'04:30', type:'activity', badge:REQ, status:'requested', featured:true,
-        title:'Toyosu fish market at dawn, with Tomoko-san', sub:'Tuna auction · wholesale market · sushi breakfast',
-        facts:['Leave the Aman 04:30','With Tomoko-san','Sushi breakfast'],
+      { time:'07:30', type:'activity', badge:REQ, status:'requested', featured:true,
+        title:'Toyosu fish market, with Tomoko-san', sub:'Intermediate wholesale market · sushi breakfast',
+        facts:['Leave the Aman 07:30','With Tomoko-san','Sushi breakfast'],
         q:'Toyosu Fisheries Intermediate Wholesale Market', addr:'6-5-1 Toyosu, Koto-ku, Tokyo 135-0061',
-        notes:'Tomoko-san, Happy Camper’s founder, takes you in: the tuna auction, then the nakaoroshi, the intermediate wholesale market where Tokyo’s top chefs buy their fish each morning, and a sushi breakfast. Wear warm layers and flat, closed shoes that can get wet; floors are hosed down constantly. If the private visit is not possible on this date, it moves to Saturday 19 December at 05:00.' },
-      { time:'09:20', type:'hotel', badge:'At leisure', status:'pending',
-        title:'Back at the Aman', sub:'Breakfast until 10:00 · pack',
+        notes:'Tomoko-san, Happy Camper’s founder, takes you into the nakaoroshi, the intermediate wholesale market where Tokyo’s top chefs buy their fish each morning, then a sushi breakfast. Wear warm layers and flat, closed shoes that can get wet; floors are hosed down constantly.' },
+      { time:'10:15', type:'hotel', badge:'At leisure', status:'pending',
+        title:'Back at the Aman', sub:'Pack and check out',
         q:'Aman Tokyo', addr:HOTELS.aman.addr,
-        notes:'Rest, or breakfast before the 10:00 last order. Your large luggage is forwarded to Espacio; keep an overnight bag with you.' },
+        notes:'Time to pack before the drive. Your large luggage is forwarded to Espacio; keep an overnight bag with you.' },
       { time:'11:30', type:'transport', badge:'With Iko-san', status:'iko',
         title:'A slow drive to Hakone', sub:'With Iko-san and your driver',
         notes:'About two hours, unhurried, with views of Mount Fuji if the sky is clear.' },
@@ -1162,7 +1162,7 @@ var WISHLIST = {
     ['Lambert','Matcha · Day 4'],
     ['JANTIQUES · Daikanyama T-Site · Liberta Perfume','Day 4'],
     ['Ninomaru Garden, Tokyo & Kyoto','Days 4 & 8'],
-    ['A fish market','Toyosu at dawn · Day 5'],
+    ['A fish market','Toyosu with Tomoko-san · Day 5'],
     ['Espacio spa','Day 5'],
     ['Ikebana with a floral artist','Day 7'],
     ['teamLab','Biovortex Kyoto · Day 7'],
@@ -1796,7 +1796,7 @@ function renderUtilities(){
     +'</ul></div>'
     +'<div class="section-label"><span class="sec-num">4</span>Quick Reference</div>'
     +'<div class="util-card"><ul class="info-list">'
-    +'<li><span class="info-emoji">🧥</span><div class="info-text"><strong>December weather</strong>Tokyo and Kyoto are cold, dry and bright, around 1–12°C; Hakone is colder, often below freezing at night, and Toyosu at dawn is chilly. Warm coats, gloves and comfortable walking shoes.</div></li>'
+    +'<li><span class="info-emoji">🧥</span><div class="info-text"><strong>December weather</strong>Tokyo and Kyoto are cold, dry and bright, around 1–12°C; Hakone is colder, often below freezing at night, and Toyosu in the early morning is chilly. Warm coats, gloves and comfortable walking shoes.</div></li>'
     +'<li><span class="info-emoji">💴</span><div class="info-text"><strong>Cash</strong>Cards are widely accepted, but carry some yen for the Tenjin market, small shops and shrines. 7-Eleven and Japan Post ATMs take foreign cards.</div></li>'
     +'<li><span class="info-emoji">🍶</span><div class="info-text"><strong>Drinking age: 20</strong>The legal drinking age in Japan is 20, and restaurants follow it carefully.</div></li>'
     +'<li><span class="info-emoji">♨️</span><div class="info-text"><strong>Onsen etiquette</strong>Wash thoroughly before entering, no swimwear, keep towels out of the water. Tattoos may be restricted in shared baths.</div></li>'
