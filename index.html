@@ -328,6 +328,13 @@
 .dn-show-en{font-size:12px;color:#55607A;margin-top:4px;font-style:italic}
     .cta-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:11px 16px;border-radius:10px;font-size:13px;font-weight:600;background-color:#c8627c!important;color:#FFFFFF!important}
     .diet-person{padding:10px 0;border-bottom:1px solid #ECEEF4}
+    .dt-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #ECEEF4}
+    .dt-lbl{flex:0 0 78px;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#55607A;padding-top:5px}
+    .dt-chip{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:999px;font-size:12.5px;line-height:1.35}
+    .dt-chip.al{background-color:#FDE2E1!important;color:#8E1B14!important;border:1px solid rgba(142,27,20,.25)}
+    .dt-chip.nv{background-color:#F4CCCC!important;color:#7B1A1A!important;border:1px solid rgba(123,26,26,.2)}
+    .dt-chip.av{background-color:#F3F4F8!important;color:#2A3450!important;border:1px solid #E1E4EC}
+    .dt-none{font-size:13px;color:#2F6B48;font-weight:600;line-height:28px}
     .diet-person:last-child{border-bottom:none}
     .diet-name{font-size:13.5px;font-weight:600;color:#141B2D}
     .diet-txt{font-size:12.5px;color:#2A3450;margin-top:2px;line-height:1.5}
@@ -449,7 +456,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v2</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v3</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -469,6 +476,7 @@
   <nav class="tab-nav" aria-label="Sections">
     <button class="tab-btn active" data-tab="itinerary">Itinerary</button>
     <button class="tab-btn" data-tab="tables">Tables</button>
+    <button class="tab-btn" data-tab="diet">Diet</button>
     <button class="tab-btn" data-tab="wishlist">Wish List</button>
     <button class="tab-btn" data-tab="dining">Dining Etiquette</button>
     <button class="tab-btn" data-tab="discover">Discover</button>
@@ -481,6 +489,7 @@
 <main id="main-content" style="background-color:#FAF8F4">
   <section id="tab-itinerary" class="tab-panel active" aria-label="Itinerary" style="background-color:#FAF8F4"></section>
   <section id="tab-tables"    class="tab-panel" aria-label="Reservations" style="background-color:#FAF8F4"></section>
+  <section id="tab-diet"      class="tab-panel" aria-label="Dietary notes" style="background-color:#FAF8F4"></section>
   <section id="tab-wishlist"  class="tab-panel" aria-label="Wish list" style="background-color:#FAF8F4"></section>
   <section id="tab-dining"    class="tab-panel" aria-label="Dining etiquette" style="background-color:#FAF8F4"></section>
   <section id="tab-discover"  class="tab-panel" aria-label="Discover" style="background-color:#FAF8F4"></section>
@@ -545,7 +554,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v2',
+  version: 'v3',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
   startDate: '2026-12-17',
@@ -1088,28 +1097,58 @@ window.closeTaxi=function(){
   document.body.style.overflow='';
 };
 
-/* ══════════════ DIETARY (canvas Diet tab · questionnaires from Donny and London 11 Dec, Daisy 12 Dec 2026) ══════════════ */
+/* ══════════════ DIETARY (canvas Diet tab · questionnaires received 11–12 Dec 2026) ══════════════
+   Medication answers are kept off the client site on purpose. */
 var DIET = {
-  summary:'Thank you, Donny, London and Daisy: we have all three questionnaires. No allergies for any of you. Each kitchen receives a written brief before we confirm, and for set menus we ask for the planned menu in advance.',
-  all:'',
+  summary:'Thank you, Donny, London and Daisy: we have all three questionnaires. No allergies for any of you. Every kitchen receives a written brief in Japanese, and for set menus we ask for the planned menu in advance.',
   people:[
-    ['Donny','No beetroot, no offal (organ meats), no sea urchin (uni). Everything else is fine.'],
-    ['London','Gluten-free, with gluten-free soy sauce · no pork · lobster is a mild intolerance · would rather not have duck, lamb, prawns, crab, scallops, clams, oysters, squid, octopus or sea eel (anago) · would rather avoid peanuts and tree nuts · small traces are fine; raw fish, white fish, beef, chicken and sesame are all fine.'],
-    ['Daisy','No pork · would rather not have duck, lamb, lobster, scallops, sea eel (anago) or white fish · small traces are fine; raw fish, beef, chicken, prawns, crab, squid and regular soy sauce are all fine.']
+    { name:'Donny', allergy:'None', never:[], avoid:['Beets','Organ meats','Uni'],
+      ok:'Regular soy sauce, nuts and sesame are all fine.' },
+    { name:'London', allergy:'None', never:['Gluten · gluten-free soy sauce, please','Pork, including lard and pork broth','Lobster · mild intolerance'],
+      avoid:['Duck','Lamb','Shrimp & prawns','Crab','Scallops','Clams, oysters & other shellfish','Squid','Octopus','Anago','Peanuts & tree nuts'],
+      ok:'Raw fish, white fish, beef, chicken and sesame are fine. Small traces are fine.' },
+    { name:'Daisy', allergy:'None', never:['Pork, including lard and pork broth'], avoid:['Duck','Lamb','Lobster','Scallops','Anago','White fish'],
+      ok:'Raw fish, beef, chicken, shrimp, crab, squid, octopus and shellfish are fine, as are regular soy sauce, nuts and sesame. Small traces are fine.' }
   ],
-  note:'Allergies and restrictions are much harder to accommodate once you are at the counter, so the sooner the better.',
+  tips:[
+    ['🌾','Gluten-free for London','Regular soy sauce, ponzu, tempura batter, most ramen, udon and pizza contain wheat, and most soba is part wheat. We ask each kitchen for gluten-free soy sauce and 100% buckwheat soba where they have it.'],
+    ['🐖','No pork, properly','For London and Daisy we ask kitchens to leave out pork in every form: lard, pork broth and bacon or ham in sauces and stocks.'],
+    ['🍣','At the sushi counter','Each kitchen has your notes before you arrive, so the chef will simply swap pieces. If anything slips through, a quiet word to the chef is all it takes.']
+  ],
   ja:{
-    names:[['ドニー','Donny'],['ロンドン','London'],['デイジー','Daisy']],
     people:[
-      { name:['ドニー','Donny'], cannot:['ビーツ','内臓（レバー・ホルモン等）','ウニ'], dislike:[], notes:['その他は何でも召し上がれます。'] },
-      { name:['ロンドン','London'],
-        cannot:['小麦・グルテン（グルテン不耐症）：醤油はグルテンフリーのものでお願いいたします','豚肉（ラード・豚骨だしを含む）','ロブスター（軽度の不耐症）'],
-        dislike:['鴨肉','ラム肉','エビ','カニ','ホタテ','貝類（アサリ・牡蠣など）','イカ','タコ','穴子','ピーナッツ・ナッツ類'],
-        notes:['微量の混入は問題ありません。','生魚・白身魚・牛肉・鶏肉・ごまは大丈夫です。'] },
-      { name:['デイジー','Daisy'], cannot:['豚肉（ラード・豚骨だしを含む）'], dislike:['鴨肉','ラム肉','ロブスター','ホタテ','穴子','白身魚'], notes:['微量の混入は問題ありません。','生魚・牛肉・鶏肉・エビ・カニ・イカは大丈夫です。通常の醤油で問題ありません。'] }
+      { name:['ドニー','Donny'], cannot:[], dislike:['ビーツ','内臓類（レバー・ホルモン等）','ウニ'],
+        notes:['アレルギーはありません。普通の醤油・ナッツ・ごまは大丈夫です。'] },
+      { name:['ロンドン','London'], cannot:['小麦・グルテン（グルテン不耐症）','豚肉（宗教上の理由。ラード・豚骨スープ等も含む）','ロブスター（軽度の不耐症）'],
+        dislike:['鴨','羊肉','エビ','カニ','ホタテ','貝類（アサリ・牡蠣など）','イカ','タコ','穴子','ピーナッツ・ナッツ類'],
+        notes:['醤油はグルテンフリーのものをお願いいたします。','生魚・白身魚・牛肉・鶏肉・ごまは大丈夫です。微量の混入は問題ありません。'] },
+      { name:['デイジー','Daisy'], cannot:['豚肉（宗教上の理由。ラード・豚骨スープ等も含む）'], dislike:['鴨','羊肉','ロブスター','ホタテ','穴子','白身魚'],
+        notes:['生魚・牛肉・鶏肉・エビ・カニ・イカ・タコ・貝類、普通の醤油、ナッツ・ごまは大丈夫です。微量の混入は問題ありません。'] }
     ]
   }
 };
+
+/* ══════════════ RENDER: DIET TAB ══════════════ */
+function renderDiet(){
+  var d=DIET;
+  function chips(a,cls){return a.map(function(x){return '<span class="dt-chip '+cls+'">'+esc(x)+'</span>';}).join('');}
+  var h='<div class="trip-banner"><div class="trip-banner-kana">Shared with every kitchen</div><h2>Your Dietary Notes</h2><div class="banner-dates">Donny · London · Daisy</div></div>'
+    +'<div class="section-label"><span class="sec-num">1</span>Show the chef</div>'
+    +'<div class="util-card"><p class="util-p">'+esc(d.summary)+'</p>'
+    +'<button type="button" class="dc-btn" onclick="showChef()">🍽️ Show the chef (Japanese)</button></div>'
+    +'<div class="section-label"><span class="sec-num">2</span>Each of you</div>';
+  d.people.forEach(function(p){
+    h+='<div class="util-card"><div class="util-card-title">'+esc(p.name)+'</div>'
+      +'<div class="dt-row"><div class="dt-lbl">Allergies</div><div>'+(p.allergy==='None'?'<span class="dt-none">None</span>':chips([p.allergy],'al'))+'</div></div>'
+      +(p.never.length?'<div class="dt-row"><div class="dt-lbl">Never</div><div>'+chips(p.never,'nv')+'</div></div>':'')
+      +(p.avoid.length?'<div class="dt-row"><div class="dt-lbl">Prefers not</div><div>'+chips(p.avoid,'av')+'</div></div>':'')
+      +'<p class="util-p" style="margin-top:8px">'+esc(p.ok)+'</p></div>';
+  });
+  h+='<div class="section-label"><span class="sec-num">3</span>Good to know</div><div class="util-card">';
+  d.tips.forEach(function(t){h+='<div class="rule-item"><span class="rule-icon">'+t[0]+'</span><div class="rule-text"><strong>'+esc(t[1])+'</strong>'+esc(t[2])+'</div></div>';});
+  h+='</div><div class="st-foot">Anything changed? Tell us on WhatsApp, or update the form at <a href="'+CONFIG.diet.url+'" target="_blank" rel="noopener" style="color:#A84862;font-weight:600">diet.happycamper.food</a>.</div>';
+  document.getElementById('tab-diet').innerHTML=h;
+}
 
 /* ══════════════ WISH LIST (proposal v14 · Your wish list) ══════════════ */
 var WISHLIST = {
@@ -1740,15 +1779,13 @@ function renderUtilities(){
     +'<button type="button" class="fx-swap-btn" id="fx-swap" aria-label="Reset">⇋</button>'
     +'<div class="fx-group"><label class="fx-label" for="fx-oth" id="fx-oth-lbl">'+flags[fxCur]+'</label><input class="fx-input" id="fx-oth" type="number" inputmode="decimal"></div>'
     +'</div><div class="fx-rate-note" id="fx-note"></div></div>'
-    +'<div class="section-label"><span class="sec-num">2</span>Dietary notes we share with kitchens</div>'
-    +dietCard()
-    +'<div class="section-label"><span class="sec-num">3</span>December in Japan</div>'
+    +'<div class="section-label"><span class="sec-num">2</span>December in Japan</div>'
     +'<div class="util-card"><ul class="info-list">'
     +'<li><span class="info-emoji">🎍</span><div class="info-text"><strong>The year-end rush</strong>From mid-December Japan prepares for New Year: markets fill with New Year food, shops sell pine and bamboo decorations, and offices hold their bonenkai year-end parties, so restaurants and trains are busy in the evenings.</div></li>'
     +'<li><span class="info-emoji">🎄</span><div class="info-text"><strong>Christmas in Japan</strong>Christmas is not a public holiday here, and Christmas Eve is a night for couples: restaurants and taxis in Gion are at their busiest. On Christmas Day, Kyoto goes about its business, which is why the last Tenjin market of the year is such a treat.</div></li>'
     +'<li><span class="info-emoji">✨</span><div class="info-text"><strong>Illuminations</strong>Marunouchi, just below the Aman, Omotesando and Roppongi Hills are lit for the season; see Discover for more.</div></li>'
     +'</ul></div>'
-    +'<div class="section-label"><span class="sec-num">4</span>Getting Around</div>'
+    +'<div class="section-label"><span class="sec-num">3</span>Getting Around</div>'
     +'<div class="util-card"><ul class="info-list">'
     +'<li><span class="info-emoji">🚘</span><div class="info-text"><strong>Your driver, every day</strong>A private car and driver is with you every day: a dedicated vehicle in Tokyo and Hakone, a local one in Kyoto, and every airport and station transfer.</div></li>'
     +'<li><span class="info-emoji">🧳</span><div class="info-text"><strong>Luggage travels separately</strong>We forward your large cases from hotel to hotel: Aman to Espacio, Espacio to Six Senses, Six Senses to Bulgari. Keep an overnight bag with you on moving days, as cases arrive the next day.</div></li>'
@@ -1757,7 +1794,7 @@ function renderUtilities(){
     +'<li><span class="info-emoji">🚖</span><div class="info-text"><strong>Taxis</strong>The rear door opens and closes by itself; stand clear. Cards are widely accepted; tipping is not. The GO app works well in Tokyo and Kyoto, and your hotel will always call a car for you.</div></li>'
     +'<li><span class="info-emoji">📱</span><div class="info-text"><strong>Suica in Apple Wallet</strong>Wallet → + → Transit card → Suica. Works on trains, buses and at convenience stores nationwide.</div></li>'
     +'</ul></div>'
-    +'<div class="section-label"><span class="sec-num">5</span>Quick Reference</div>'
+    +'<div class="section-label"><span class="sec-num">4</span>Quick Reference</div>'
     +'<div class="util-card"><ul class="info-list">'
     +'<li><span class="info-emoji">🧥</span><div class="info-text"><strong>December weather</strong>Tokyo and Kyoto are cold, dry and bright, around 1–12°C; Hakone is colder, often below freezing at night, and Toyosu at dawn is chilly. Warm coats, gloves and comfortable walking shoes.</div></li>'
     +'<li><span class="info-emoji">💴</span><div class="info-text"><strong>Cash</strong>Cards are widely accepted, but carry some yen for the Tenjin market, small shops and shrines. 7-Eleven and Japan Post ATMs take foreign cards.</div></li>'
@@ -1949,7 +1986,7 @@ document.querySelector('.tab-nav').addEventListener('click',function(e){
 function fixHeaderOffset(){var h=document.getElementById('app-header'),m=document.getElementById('main-content');if(h&&m)m.style.paddingTop=h.offsetHeight+'px';}
 function renderAll(){
   safe(renderHeader,'Header');
-  safe(renderItinerary,'Itinerary');safe(renderTables,'Tables');safe(renderWishlist,'Wish List');safe(renderDining,'Dining');safe(renderDiscover,'Discover');
+  safe(renderItinerary,'Itinerary');safe(renderTables,'Tables');safe(renderDiet,'Diet');safe(renderWishlist,'Wish List');safe(renderDining,'Dining');safe(renderDiscover,'Discover');
   safe(renderUtilities,'Utilities');safe(renderEmergency,'Emergency');
   safe(tickClock,'Clock');
   fixHeaderOffset();
