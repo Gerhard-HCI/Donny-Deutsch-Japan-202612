@@ -112,7 +112,7 @@
     .bl-dot.requested{background-color:#9EEFF5;border:1px solid rgba(0,77,86,.35)}
     .bl-dot.walk-in{background-color:#FFF2CC;border:1px solid rgba(107,80,0,.35)}
     .bl-dot.self-booked{background-color:#F4CCCC;border:1px solid rgba(123,26,26,.35)}
-    .bl-dot.suggestion{background-color:#BBDEFB;border:1px solid rgba(13,60,110,.35)}
+    .bl-dot.suggestion,.bl-dot.suggested{background-color:#BBDEFB;border:1px solid rgba(13,60,110,.35)}
     .bl-dot.pending{background-color:#ECEFF1;border:1px solid rgba(84,110,122,.35)}
 
     /* ── DAY CARDS ── */
@@ -198,7 +198,7 @@
     .stop-badge.requested{background-color:#9EEFF5;color:#004D56;border:1px solid rgba(0,77,86,.2)}
     .stop-badge.walk-in{background-color:#FFF2CC;color:#6B5000;border:1px solid rgba(107,80,0,.2)}
     .stop-badge.self-booked{background-color:#F4CCCC;color:#7B1A1A;border:1px solid rgba(123,26,26,.2)}
-    .stop-badge.suggestion{background-color:#BBDEFB;color:#0D3C6E;border:1px solid rgba(13,60,110,.2)}
+    .stop-badge.suggestion,.stop-badge.suggested{background-color:#BBDEFB!important;color:#0D3C6E!important;border:1px solid rgba(13,60,110,.2)}
     .stop-badge.pending{background-color:#ECEFF1;color:#546E7A;border:1px solid rgba(84,110,122,.22)}
     .stop-badge.iko{background-color:#D9D2E9!important;color:#46307A!important;border:1px solid rgba(70,48,122,.2)}
     .bl-dot.iko{background-color:#D9D2E9;border:1px solid rgba(70,48,122,.35)}
@@ -456,7 +456,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v3</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v6</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -554,7 +554,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v3',
+  version: 'v6',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
   startDate: '2026-12-17',
@@ -636,11 +636,11 @@ var DAYS = [
         title:'Aman Tokyo', sub:'Otemachi · your home for the first four nights',
         q:'Aman Tokyo', addr:HOTELS.aman.addr,
         notes:'Aman Tokyo occupies the top floors of the Otemachi Tower, and arriving is a moment in itself: the lift opens onto a 30-metre atrium lined with washi paper, with a stone garden and the city falling away below. The rooms look over the Imperial Palace gardens, and on a clear morning to Mount Fuji. Booked through FF Global Group.' },
-      { time:'Evening', type:'activity', badge:'Optional', status:'pending',
+      { time:'Evening', type:'activity', badge:'Optional', status:'suggested',
         title:'Marunouchi winter lights', sub:'A short walk, just below the hotel',
         q:'Marunouchi Naka-dori Ave', addr:'Marunouchi Naka-dori, Chiyoda-ku, Tokyo',
         notes:'If you feel like stretching your legs after the flight: Naka-dori’s trees are lit in champagne gold for the season, with the red-brick Tokyo Station at the end of the street.' },
-      { time:'Evening', type:'restaurant', badge:'At the hotel', status:'pending',
+      { time:'Evening', type:'restaurant', badge:'Suggestion', status:'suggested',
         title:'Dinner at the Aman', sub:'One of the Aman’s restaurants, or room service',
         notes:'Decided on the day, depending on how you feel after the journey. We hold no outside table tonight.' }
     ] },
@@ -653,24 +653,25 @@ var DAYS = [
       { time:'Morning', type:'hotel', badge:'At leisure', status:'pending',
         title:'A slow start at the Aman', sub:'Breakfast, the spa, the view',
         notes:'Nothing planned before noon.' },
-      { time:'12:00', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'12:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'A master printmaker’s workshop', sub:'Private session · about 1.5 hours',
         facts:['Woodblock printing','Private','Print your own sheet'],
         notes:'The Edo woodblock print was Japan’s first mass medium: kabuki stars, courtesans and sake brewers used it to sell, and its flat colour and bold line went on to shape Western graphic design and pop art. A printer shows you how the great ukiyo-e posters were carved, inked and pressed, then you print a sheet of your own to take home. The printmaker’s fee is invoiced separately; the venue follows with the confirmation.' },
-      { time:'13:30', type:'restaurant', badge:'On the day', status:'pending',
+      { time:'13:30', type:'restaurant', badge:'Walk-in', status:'walk-in',
         title:'Lunch in Ginza', sub:'Chosen on the day with Iko-san',
         notes:'No reservation: Iko-san will suggest something easy and good nearby.' },
-      { time:'14:45', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'14:45', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'The Ad Museum Tokyo', sub:'Caretta Shiodome · curator’s introduction requested',
         q:'Ad Museum Tokyo', addr:'Caretta Shiodome, 1-8-2 Higashi-Shimbashi, Minato-ku, Tokyo 105-7090',
         notes:'Japan’s only museum of advertising, run by the Yoshida Hideo Memorial Foundation of Dentsu: Edo-period woodblock posters and shop signs, Meiji labels and matchbox art, and the great Japanese television commercials. For the man behind Deutsch Inc. and On Brand, a fascinating hour on how a nation learned to sell. About an hour; the museum closes at 18:00.' },
-      { time:'16:00', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'16:00', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Juttoku · incense', sub:'Bentencho, near Kagurazaka station · open until 17:00',
         q:'Juttoku', addr:'23 Bentencho, Shinjuku-ku, Tokyo 162-0851',
         notes:'The incense boutique from your list: fine Japanese incense, scent for the home and beautiful holders, in a quiet shop a short walk from Kagurazaka. Back at the Aman around 17:30 to rest before dinner.' },
-      { time:'Evening', type:'restaurant', badge:'Being chosen', status:'pending', tbc:true,
-        title:'Dinner · being chosen', sub:'A lively contemporary restaurant, à la carte',
-        notes:'Tomoko-san is choosing a lively, contemporary room for your first full evening, à la carte so everyone orders what they feel like. Details to follow on WhatsApp and here.' }
+      { time:'19:30', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
+        title:'A kaiseki dinner', sub:'Kaiseki · private room · 3 covers',
+        notes:'Our suggestion for your first full evening: a refined seasonal kaiseki in a private room. We share the name once it is secured.',
+        alert:NOSCENT }
     ] },
 
   /* ── DAY 3 · Sat 19 Dec · Nezu, SAVOY, vintage, perfume, Shima ── */
@@ -678,7 +679,7 @@ var DAYS = [
     headline:'Vintage, a bespoke scent and steak at Shima',
     notes:'The Nezu Museum and its garden, pizza at SAVOY, the vintage houses of Omotesando, a perfumer or a designer, Edenworks and the Aoyama shops you asked for, and dinner at Shima.',
     stops:[
-      { time:'10:00', type:'activity', badge:REQ, status:'requested',
+      { time:'10:00', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Nezu Museum', sub:'Minami-Aoyama · opening-time tickets',
         q:'Nezu Museum', addr:'6-5-1 Minami-Aoyama, Minato-ku, Tokyo 107-0062',
         notes:'Japanese and East Asian art in Kengo Kuma’s building, approached along a long bamboo-lined path, and one of Tokyo’s loveliest strolling gardens, with teahouses and stone lanterns among the maples. About an hour, then on to lunch.' },
@@ -687,21 +688,21 @@ var DAYS = [
         facts:['Pizza','3 covers','11:30'],
         q:'SAVOY Azabujuban', addr:'Orient Azabu 1F, 2-20-12 Azabu-Juban, Minato-ku, Tokyo 105-0045',
         notes:'Your must. SAVOY began as a tiny counter with one wood-fired oven and a menu of four pizzas, and still treats the dough with a Japanese obsession: thin, blistered, fragrant and soft at the centre, out of the oven in about a minute. Start with a margherita or a marinara to see the dough at its best, then the house signature, the tuna pizza, which sounds unlikely and is wonderful. Booked for 11:30 for the three of you, about fifteen minutes by car from the Nezu Museum.' },
-      { time:'13:00', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'13:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'AMORE Vintage & Paradise Vintage', sub:'Omotesando · private appointments requested',
         q:'AMORE Vintage AOYAMA', addr:'2F, 5-1-6 Jingumae, Shibuya-ku, Tokyo 150-0001',
         notes:'Tokyo’s best-known vintage houses for Chanel and Hermès, a few minutes apart. AMORE’s archive of vintage Chanel is the deepest anywhere, and Paradise Vintage curates pieces in remarkable condition. Iko-san takes you there straight after lunch and will add independent boutiques around your list as time allows.',
         opts:[['AMORE Vintage Aoyama','Vintage Chanel, Hermès and more · from 10:00','AMORE Vintage AOYAMA'],
               ['AMORE Omotesando','The flagship, a few doors away','AMORE Omotesando'],
               ['Paradise Vintage','Opens at 12:00','Paradise Vintage Tokyo']] },
-      { time:'15:00', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'15:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'A perfumer or a designer · your choice', sub:'Omotesando · atelier appointment',
         q:'THE NOTE BAR Omotesando', addr:'1F-B, 3-4-7 Jingumae, Shibuya-ku, Tokyo 150-0001',
         notes:'Blend a fragrance of your own with a perfumer, choosing from hundreds of natural notes and naming the bottle, or a private appointment with a young Japanese jewellery or fashion designer in their atelier. Tell Iko-san which you prefer.',
         opts:[['The Note Bar','Blend your own fragrance · Omotesando','THE NOTE BAR Omotesando'],
               ['Ann Fragrance atelier','Five notes from 36 bases · Omotesando','ann fragrance Omotesando atelier'],
               ['A young designer’s atelier','Jewellery or fashion · private appointment',null]] },
-      { time:'16:30', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'16:30', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Edenworks, Hakuhodo & ARTS&SCIENCE', sub:'Harajuku, Cat Street & Aoyama at your own pace',
         q:'EW.Pharmacy Harajuku', addr:'Harajuku Quest 1F, 1-13-14 Jingumae, Shibuya-ku, Tokyo 150-0001',
         notes:'The lanes of Omotesando and Cat Street: EW.Pharmacy by Edenworks, the flower pharmacy of dried flowers in glass jars; Hakuhodo’s Minami Aoyama flagship for hand-made Japanese makeup brushes; and the ARTS&SCIENCE shops in Aoyama. Then back to the Aman.',
@@ -722,30 +723,30 @@ var DAYS = [
     headline:'Inside Tokyo’s art world with Joni Waka',
     notes:'A castle garden and matcha in the morning; then Joni Waka takes you inside Tokyo’s art world. The priority of the day is a private artist’s studio.',
     stops:[
-      { time:'09:30', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'09:30', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Ninomaru Garden', sub:'Imperial Palace East Gardens · five minutes from the Aman',
         q:'Ninomaru Garden', addr:'1-1 Chiyoda, Chiyoda-ku, Tokyo 100-0001',
         notes:'Ponds, pines and winter camellias on the grounds of Edo Castle, laid out after a plan by the 17th-century tea master Kobori Enshu, with the stone walls of the old keep above. Free, and quiet on a Sunday morning.' },
-      { time:'10:45', type:'restaurant', badge:REQ, status:'requested', featured:true,
+      { time:'10:45', type:'restaurant', badge:'Suggestion', status:'suggested', featured:true,
         title:'LAMBERT', sub:'Matcha café · Shinjuku',
         facts:['Matcha','3 covers','10:45'],
         q:'LAMBERT', addr:'3-22-15 Hyakunincho, Shinjuku-ku, Tokyo 169-0073',
         notes:'From your list: a matcha café and gallery in a restored 70-year-old wooden house, with tatami, a garden and a koi pond, tucked into a residential street. The matcha is excellent, served pure or as a latte, and the seats inside are very few, so we reserve them for you.' },
-      { time:'12:30', type:'restaurant', badge:'Joni’s choice', status:'pending',
+      { time:'12:30', type:'restaurant', badge:'Suggestion', status:'suggested',
         title:'Lunch with Joni Waka', sub:'Chosen by Joni around the day',
         notes:'Joni Waka picks the place, close to where the afternoon begins.' },
-      { time:'14:00', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'14:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'A private studio visit', sub:'With Joni Waka · the priority of the day',
         facts:['Contemporary art','Private','With the artist'],
         notes:'Joni introduces you to a Japanese contemporary artist in their studio: see the work where it is made and talk with the artist. Joni is choosing the artist around your collection, subject to availability, and we confirm the name in writing.' },
-      { time:'16:00', type:'activity', badge:REQ, status:'requested',
+      { time:'16:00', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Joni’s Tokyo · Nakameguro & Daikanyama', sub:'A private collection or gallery, then the shops',
         q:'Tsutaya Books Daikanyama', addr:'Daikanyama T-Site, 17-5 Sarugakucho, Shibuya-ku, Tokyo 150-0033',
         notes:'A private collection or a gallery opened for you, shaped by Joni on the day, ending in Nakameguro and Daikanyama with the places from your list.',
         opts:[['JANTIQUES','Vintage clothing and textiles · Nakameguro','Jantiques Nakameguro'],
               ['Daikanyama T-Site','The bookshops, art books and magazines','Tsutaya Books Daikanyama'],
               ['Liberta Perfume','Custom perfume lab · Nakameguro','Liberta Perfume Naka-Meguro']] },
-      { time:'19:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+      { time:'19:30', type:'restaurant', badge:'Self-booked', status:'self-booked', featured:true,
         title:'Omotesando Ukai-tei', sub:'Dinner · teppanyaki · Omotesando',
         facts:['Teppanyaki','7 covers','19:30'],
         q:'Omotesando Ukai-tei', addr:'Omotesando GYRE 5F, 5-10-1 Jingumae, Shibuya-ku, Tokyo 150-0001',
@@ -758,7 +759,7 @@ var DAYS = [
     headline:'Toyosu in the morning, then the road to Hakone',
     notes:'The fish market with Tomoko-san and a sushi breakfast, back to the Aman to pack, then an unhurried drive into the mountains with Iko-san, the spa and a kaiseki dinner. Your large luggage is forwarded to Espacio.',
     stops:[
-      { time:'07:30', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'07:30', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'Toyosu fish market, with Tomoko-san', sub:'Intermediate wholesale market · sushi breakfast',
         facts:['Leave the Aman 07:30','With Tomoko-san','Sushi breakfast'],
         q:'Toyosu Fisheries Intermediate Wholesale Market', addr:'6-5-1 Toyosu, Koto-ku, Tokyo 135-0061',
@@ -767,10 +768,10 @@ var DAYS = [
         title:'Back at the Aman', sub:'Pack and check out',
         q:'Aman Tokyo', addr:HOTELS.aman.addr,
         notes:'Time to pack before the drive. Your large luggage is forwarded to Espacio; keep an overnight bag with you.' },
-      { time:'11:30', type:'transport', badge:'With Iko-san', status:'iko',
+      { time:'11:30', type:'transport', badge:'Suggestion', status:'suggested',
         title:'A slow drive to Hakone', sub:'With Iko-san and your driver',
         notes:'About two hours, unhurried, with views of Mount Fuji if the sky is clear.' },
-      { time:'Afternoon', type:'activity', badge:'Optional', status:'pending',
+      { time:'Afternoon', type:'activity', badge:'Optional', status:'suggested',
         title:'Lake Ashi & Hakone Shrine', sub:'If time and the weather allow',
         q:'Hakone Shrine', addr:'80-1 Motohakone, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0522',
         notes:'Fuji across the lake, and the shrine’s red torii standing in the water. If Fuji is hiding, the Hakone Open-Air Museum, with its Picasso pavilion and sculptures in the hills, is a fine alternative.',
@@ -781,10 +782,10 @@ var DAYS = [
         title:'Espacio Hakone', sub:'Miyanoshita · two nights',
         q:HOTELS.espacio.q, addr:HOTELS.espacio.addr,
         notes:'Only nine villas at the bottom of the Hayakawa valley in Dogashima, one of Hakone’s seven historic hot springs, reached by the hotel’s own little funicular down the gorge. Rooms look over the river and the waterfall, each with its own onsen. Booked through FF Global Group.' },
-      { time:'16:30', type:'activity', badge:REQ, status:'requested',
+      { time:'16:30', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Spa treatments at Espacio', sub:'Donny 16:30 · London & Daisy 18:30',
         notes:'The spa has a single treatment room, so the times are staggered. Reserved by us, charged by the hotel.' },
-      { time:'20:00', type:'restaurant', badge:REQ, status:'requested', featured:true,
+      { time:'20:00', type:'restaurant', badge:'Self-booked', status:'self-booked', featured:true,
         title:'Kaiseki at Espacio', sub:'Dinner · Kaiseki · at the hotel',
         facts:['Kaiseki','3 covers','20:00'],
         q:HOTELS.espacio.q, addr:HOTELS.espacio.addr,
@@ -799,23 +800,23 @@ var DAYS = [
       { time:'Morning', type:'hotel', badge:'At leisure', status:'pending',
         title:'Breakfast and the onsen', sub:'Espacio Hakone',
         notes:'A slow morning in the valley.' },
-      { time:'11:00', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'11:00', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Pola Museum of Art', sub:'Sengokuhara · about 1.5 hours',
         q:'Pola Museum of Art', addr:'1285 Kozukayama, Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
         notes:'Monet, Renoir, Picasso and Japanese modern painting in a glass building sunk into the beech forest, with a woodland walk outside. The collection was built by the founder of Pola, the cosmetics house, which makes it a neat companion to the afternoon.' },
-      { time:'13:00', type:'restaurant', badge:REQ, status:'requested', tbc:true,
-        title:'Soba lunch in Hakone', sub:'Hand-made soba at a Hakone house',
-        notes:'A simple, very good soba lunch between the two museums. The name follows with the confirmation.' },
-      { time:'14:15', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'13:00', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
+        title:'A soba lunch in Hakone', sub:'Soba · 3 covers',
+        notes:'Our suggestion: a simple, very good soba lunch between the two museums. We share the name once it is secured.' },
+      { time:'14:15', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Lalique Museum, Hakone', sub:'Sengokuhara · closes 16:00',
         q:'Lalique Museum, Hakone', addr:'186-1 Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
         notes:'René Lalique’s jewellery and glass, including the perfume bottles he designed for François Coty that first made his name: early proof that the bottle can sell the scent.' },
-      { time:'15:20', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'15:20', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'Private tea on the Orient Express', sub:'Lalique’s 1929 Pullman carriage · until 16:00',
         facts:['Private','Tea & dessert','Three guests'],
         q:'Lalique Museum, Hakone', addr:'186-1 Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
         notes:'The museum’s 1929 Orient Express Pullman carriage, lined with more than 150 glass panels by Lalique, reserved for the three of you alone, with tea and dessert on board. Then back to Espacio for the onsen.' },
-      { time:'19:30', type:'restaurant', badge:'Held for you', status:'requested', featured:true,
+      { time:'19:30', type:'restaurant', badge:'Requested', status:'requested', featured:true,
         title:'THE HIRAMATSU, Sengokuhara', sub:'Dinner · Italian tasting menu · Sengokuhara',
         facts:['Italian tasting menu','3 covers','19:30'],
         q:'THE HIRAMATSU HOTELS & RESORTS SENGOKUHARA', addr:'1245-337 Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
@@ -823,26 +824,26 @@ var DAYS = [
         alert:NOSCENT }
     ] },
 
-  /* ── DAY 7 · Wed 23 Dec · Shinkansen, ikebana, teamLab, Gogyo ── */
+  /* ── DAY 7 · Wed 23 Dec · Shinkansen, ikebana, teamLab ── */
   { date:'2026-12-23', dayNum:7, weekday:'Wednesday, 23 December', cities:['Hakone','Kyoto'], hotel:'sixsenses', people:['iko'], occasion:null, feature:true,
     headline:'Bullet train to Kyoto, ikebana and ramen',
     notes:'The Shinkansen to Kyoto, ikebana with a floral artist, then Japan’s largest teamLab or a quiet evening, and an easy ramen dinner. Your luggage travels separately to Six Senses.',
     stops:[
-      { time:'10:00', type:'transport', badge:'With Iko-san', status:'iko',
+      { time:'10:00', type:'transport', badge:'Suggestion', status:'suggested',
         title:'Depart Espacio', sub:'About 40 minutes to Odawara Station',
         q:'Odawara Station', addr:'1-1-1 Shiroyama, Odawara, Kanagawa 250-0045' },
-      { time:'11:00', type:'transport', badge:REQ, status:'requested',
+      { time:'11:00', type:'transport', badge:'Suggestion', status:'suggested',
         title:'Shinkansen to Kyoto', sub:'Green Car · about 2 hours · with Iko-san',
         q:'Odawara Station', addr:'1-1-1 Shiroyama, Odawara, Kanagawa 250-0045',
         notes:'First-class Green Car seats for the four of you. Mount Fuji appears on the right-hand side soon after Odawara: the D seats are at that window. Your Kyoto driver meets you on the platform side of the ticket gates.' },
-      { time:'13:15', type:'restaurant', badge:'On the day', status:'pending',
+      { time:'13:15', type:'restaurant', badge:'Walk-in', status:'walk-in',
         title:'Lunch near Kyoto Station', sub:'Chosen on the day with Iko-san',
         notes:'Something quick and good before the afternoon.' },
-      { time:'14:30', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'14:30', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'Ikebana with a floral artist', sub:'Private session · about 1.5 hours',
         facts:['Ikebana','Private','Your own arrangement'],
         notes:'A private session bringing together traditional ikebana and the work of a contemporary floral artist: the ideas behind it, then an arrangement of your own with seasonal branches and flowers. The floral artist’s fee is invoiced separately; the studio follows with the confirmation.' },
-      { time:'16:30', type:'activity', badge:'Optional', status:'pending',
+      { time:'16:30', type:'activity', badge:'Optional', status:'suggested',
         title:'teamLab Biovortex Kyoto', sub:'Near Kyoto Station · open until 21:00',
         q:'teamLab Biovortex Kyoto', addr:'21-5 Higashikujo Higashiiwamotocho, Minami-ku, Kyoto 601-8006',
         notes:'From your list: teamLab’s largest museum in Japan, a sequence of rooms of light, water and moving images that respond to you. Allow at least two hours. Or straight to Six Senses for a quiet evening.' },
@@ -850,12 +851,9 @@ var DAYS = [
         title:'Six Senses Kyoto', sub:'Higashiyama · three nights',
         q:'Six Senses Kyoto', addr:HOTELS.sixsenses.addr,
         notes:'Calm and wellness-minded, beside the Toyokuni shrine and walking distance from Sanjusangen-do, Kiyomizu and the lanes of Higashiyama. The spa, with its baths and saunas, is one of the best in Kyoto. Booked through FF Global Group.' },
-      { time:'20:00', type:'restaurant', badge:REQ, status:'requested', featured:true,
-        title:'Kyoto Gogyo', sub:'Dinner · Burnt-miso ramen · Nakagyo',
-        facts:['Ramen','3 covers','20:00'],
-        q:'KYOTO GOGYO', addr:'452 Jumonjicho, Nakagyo-ku, Kyoto 604-8121',
-        notes:'Casual and fun after the journey. Gogyo’s famous bowl is kogashi miso: miso scorched in very hot lard until it turns black and smoky, then poured over rich broth and noodles. It looks alarming and tastes deep, bitter-sweet and addictive. Served in a timbered old merchant house; the shoyu version is there for anyone who prefers it lighter.',
-        alert:GRILL }
+      { time:'20:00', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
+        title:'A ramen dinner', sub:'Ramen · casual · 3 covers',
+        notes:'Our suggestion for an easy evening after the journey. We share the name once it is secured.' }
     ] },
 
   /* ── DAY 8 · Thu 24 Dec · Christmas Eve ── */
@@ -863,54 +861,50 @@ var DAYS = [
     headline:'Shoguns, a sword master and a potter',
     notes:'The shogun’s palace and its garden, a private lesson with a sword master, a hands-on hour with a potter in Kiyomizu, and Christmas Eve at one of Kyoto’s great counters.',
     stops:[
-      { time:'09:30', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'09:30', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Nijo Castle · Ninomaru Palace & Garden', sub:'From your list',
         q:'Nijo Castle', addr:'541 Nijojocho, Nakagyo-ku, Kyoto 604-8301',
         notes:'The shoguns’ Kyoto palace, built by Tokugawa Ieyasu in 1603: nightingale floors that sing underfoot to warn of intruders, rooms of painted screens by the Kano school, and the Ninomaru Garden from your list.' },
-      { time:'12:00', type:'restaurant', badge:'On the day', status:'pending',
+      { time:'12:00', type:'restaurant', badge:'Walk-in', status:'walk-in',
         title:'Lunch in Kyoto', sub:'Chosen on the day with Iko-san' },
-      { time:'14:00', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'14:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'A private samurai sword session', sub:'With a sword master · about 1.5 hours',
         facts:['Private','Etiquette, stances, the draw'],
         notes:'A private class with a sword master: the etiquette, the stances and the draw, handling a blade under the instructor’s safety rules. The dojo fee is invoiced separately; the dojo follows with the confirmation.' },
-      { time:'16:00', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'16:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'Ceramics with a potter · Kiyomizu', sub:'Private, hands-on · about 1.5 hours',
         facts:['Kiyomizu-yaki','Private','Finished & shipped'],
         notes:'The lanes below Kiyomizu-dera have fired Kyoto’s Kiyomizu-yaki for four centuries. Shape a piece of your own with a potter, about 20 minutes on foot from Six Senses; it is finished, fired and shipped to you. The potter’s fee is invoiced separately. Back at Six Senses around 17:45 to dress for dinner.' },
-      { time:'18:30', type:'restaurant', badge:REQ, status:'requested', featured:true, counter:true,
-        title:'Gion Sasaki', sub:'Christmas Eve dinner · Kappo · Gion',
-        facts:['Kappo counter','3 covers','18:30 sharp'],
-        q:'Gion Sasaki', addr:'566-27 Komatsucho, Higashiyama-ku, Kyoto 605-0811',
-        notes:'Chef Hiroshi Sasaki’s counter is the most joyful seat in Kyoto: an open kitchen, a team that cooks and talks with the room, and seasonal Kyoto cooking served with real theatre. Every guest starts together at 18:30, so please be there ten minutes early. Christmas Eve seats here are extremely scarce: we have requested them, and if they cannot be confirmed, Tomoko-san will propose a counter of similar standing.',
+      { time:'18:30', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
+        title:'A kappo counter for Christmas Eve', sub:'Kappo counter · 3 covers · all guests start together',
+        notes:'Our suggestion for Christmas Eve: one of Kyoto’s great kappo counters, where the team cooks in front of you and everyone starts together at 18:30. We share the name once it is secured.',
         alert:FRAGRANCE }
     ] },
 
   /* ── DAY 9 · Fri 25 Dec · Christmas Day ── */
   { date:'2026-12-25', dayNum:9, weekday:'Friday, 25 December', cities:['Kyoto'], hotel:'sixsenses', people:['iko'], occasion:'Christmas Day', feature:true,
     headline:'The last Tenjin market of the year',
-    notes:'Kitano Tenmangu’s last market of the year, two great craft houses, lunch at a 560-year-old soba house, your tea ceremony and Higashiyama at dusk, then Christmas dinner.',
+    notes:'Kitano Tenmangu’s last market of the year, two great craft houses, a soba lunch, your tea ceremony and Higashiyama at dusk, then Christmas dinner.',
     stops:[
-      { time:'08:30', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'08:30', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Shimai-Tenjin market', sub:'Kitano Tenmangu · about 1.5 hours',
         q:'Kitano Tenman-gu', addr:'Bakurocho, Kamigyo-ku, Kyoto 602-8386',
         notes:'The market falls on the 25th of every month, and December’s, the shimai-Tenjin, is the last and liveliest of the year: antiques, ceramics, vintage kimono and New Year decorations. Go early, bring cash, and bargain gently.' },
-      { time:'10:30', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'10:30', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Kaikado & Kohchosai Kosuga', sub:'Two of Kyoto’s great craft houses',
         q:'Kaikado', addr:'84-1 Umeminatocho, Shimogyo-ku, Kyoto 600-8127',
         notes:'Kaikado has made hand-formed tea caddies of copper, brass and tin since 1875: the lid slides closed under its own weight and seals perfectly. Kohchosai Kosuga turns Kyoto bamboo into baskets, chopsticks and everyday objects of real beauty.',
         opts:[['Kaikado','Tea caddies since 1875','Kaikado'],
               ['Kaikado Café','Coffee in a 1927 tram-company building, a short walk away','Kaikado Cafe'],
               ['Kohchosai Kosuga','Bamboo · Sanjo','Kohchosai Kosuga Kyoto']] },
-      { time:'12:15', type:'restaurant', badge:REQ, status:'requested', featured:true,
-        title:'Honke Owariya', sub:'Lunch · Soba · since 1465',
-        facts:['Soba','3 covers','12:15'],
-        q:'Honke Owariya Main Branch', addr:'322 Nioumontsukinukecho, Nakagyo-ku, Kyoto 604-0841',
-        notes:'Kyoto’s oldest restaurant began as a confectioner and has been run by one family for sixteen generations; today it is led by Ariko Inaoka, a photographer and the first daughter to head the house. Order the hourai soba: five stacked lacquer trays of buckwheat noodles with a tray of toppings (tempura shrimp, shiitake, omelette, sesame, daikon) to add as you go. Shinise, the old family houses, are among the oldest brands on earth.' },
-      { time:'14:00', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'12:15', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
+        title:'A soba lunch', sub:'Soba · 3 covers',
+        notes:'Our suggestion: soba at one of Kyoto’s old family houses. We share the name once it is secured.' },
+      { time:'14:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'A private tea ceremony', sub:'With a tea master · 2 hours',
         facts:['Chanoyu','Private','Three guests'],
         notes:'Two hours with a tea master in a dedicated tea house, for the three of you alone: the ritual, ceremonial matcha with seasonal sweets, and whisking your own bowl. The tea house follows with the confirmation.' },
-      { time:'16:30', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'16:30', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Higashiyama at dusk', sub:'Ninenzaka & Sannenzaka',
         q:'Ninenzaka', addr:'Ninenzaka, Higashiyama-ku, Kyoto 605-0826',
         notes:'The stone lanes below Kiyomizu-dera, close to Six Senses, as the lanterns come on and the day-trippers leave.',
@@ -928,11 +922,11 @@ var DAYS = [
     headline:'Fushimi Inari, Mariko Mori and sushi',
     notes:'Your last full day: Fushimi Inari in the early morning, the train to Tokyo, Mariko Mori’s retrospective with Joni Waka, and sushi in Ginza. Your luggage is forwarded to Bulgari. Iko-san’s last day with you.',
     stops:[
-      { time:'08:00', type:'activity', badge:'With Iko-san', status:'iko',
+      { time:'08:00', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Fushimi Inari Taisha', sub:'About an hour, before the crowds',
         q:'Fushimi Inari Taisha', addr:'68 Fukakusa Yabunouchicho, Fushimi-ku, Kyoto 612-0882',
         notes:'The vermilion torii tunnels in the quiet of the early morning. Each gate was donated by a business praying for prosperity, with the donor’s name painted on the back: a very Japanese kind of branding. Then on to Kyoto Station.' },
-      { time:'10:30', type:'transport', badge:REQ, status:'requested',
+      { time:'10:30', type:'transport', badge:'Suggestion', status:'suggested',
         title:'Nozomi to Tokyo', sub:'Green Car · about 2 hours 15 minutes · with Iko-san',
         q:'Kyoto Station', addr:'Higashishiokoji Kamadonocho, Shimogyo-ku, Kyoto 600-8216',
         notes:'Fuji is on the left heading east: the A seats are at that window. Your Tokyo driver meets you at Tokyo Station.' },
@@ -940,19 +934,17 @@ var DAYS = [
         title:'Bulgari Hotel Tokyo & lunch', sub:'Tokyo Midtown Yaesu · beside Tokyo Station',
         q:'Bvlgari Hotel Tokyo', addr:HOTELS.bulgari.addr,
         notes:'Your last night, on the top floors of Tokyo Midtown Yaesu, with the lobby on the 40th floor. Lunch at the hotel or nearby, as you like. Booked through FF Global Group.' },
-      { time:'14:00', type:'activity', badge:REQ, status:'requested', featured:true,
+      { time:'14:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'Mariko Mori · All That Shines', sub:'Mori Art Museum, 53F · with Joni Waka',
         facts:['Retrospective','With Joni Waka','Then a gallery or studio'],
         q:'Mori Art Museum', addr:'Roppongi Hills Mori Tower 53F, 6-10-1 Roppongi, Minato-ku, Tokyo 106-6150',
         notes:'The Mori Art Museum’s major retrospective, her first in Japan in more than twenty years: some forty works across three decades, from the early photographs in which she cast herself as a cyber-pop heroine to the luminous later installations, with Tokyo below from the 53rd floor. Then one gallery or studio of Joni’s choosing.' },
-      { time:'17:30', type:'activity', badge:'Optional', status:'pending',
+      { time:'17:30', type:'activity', badge:'Optional', status:'suggested',
         title:'Ginza · vintage watches', sub:'If time allows',
         notes:'Tokyo is the world’s great city for vintage watches, and Ginza’s specialist dealers have vintage Rolex and more in remarkable condition. Purchases are paid in store.' },
-      { time:'19:30', type:'restaurant', badge:REQ, status:'requested', featured:true, counter:true,
-        title:'Sushi Harutaka', sub:'Dinner · Sushi omakase · Ginza',
-        facts:['Sushi omakase','3 covers','19:30'],
-        q:'Ginza Harutaka', addr:'6F, 8-3-1 Ginza, Chuo-ku, Tokyo 104-0061',
-        notes:'Harutaka Takahashi trained at Sukiyabashi Jiro before opening his own counter, now with three Michelin stars. His style is uncompromising Edomae: shari seasoned with a sharp, assertive vinegar that some find bracing and others love, superb chutoro and otoro, and anago that melts. We have requested Harutaka; if it cannot confirm, we book a counter of the same standing.',
+      { time:'19:30', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
+        title:'A sushi omakase', sub:'Sushi omakase · Tokyo · 3 covers',
+        notes:'Our suggestion for your last evening: an Edomae sushi counter. We share the name once it is secured.',
         alert:FRAGRANCE }
     ] },
 
@@ -961,14 +953,14 @@ var DAYS = [
     headline:'A last morning, then home',
     notes:'A last morning of shopping, or simply breakfast and the spa at Bulgari, before your evening flight.',
     stops:[
-      { time:'Morning', type:'activity', badge:'Optional', status:'pending',
+      { time:'Morning', type:'activity', badge:'Optional', status:'suggested',
         title:'Kuramae & Kappabashi', sub:'Craft shops and the kitchen-tool street',
         q:'kakimori', addr:'1-6-2 Misuji, Taito-ku, Tokyo 111-0055',
         notes:'Kuramae’s craft shops: SyuRo for everyday objects (opens at 12:00) and Kakimori for made-to-order notebooks and ink. Most of Kappabashi’s kitchen-tool shops close on Sundays, so only a few will be open.',
         opts:[['Kakimori','Made-to-order notebooks and ink · from 11:00','kakimori'],
               ['SyuRo','Everyday objects · from 12:00','SyuRo'],
               ['Kappabashi','Mostly closed on Sundays','Kappabashi Kitchen Supply Town']] },
-      { time:'Or', type:'activity', badge:'Optional', status:'pending',
+      { time:'Or', type:'activity', badge:'Optional', status:'suggested',
         title:'A last hour in Ginza', sub:'A short walk from Bulgari',
         q:'Ginza Itoya', addr:'2-7-15 Ginza, Chuo-ku, Tokyo 104-0061',
         notes:'Twelve floors of stationery and paper at G.Itoya, the great department stores, and a tsuboyaki-imo sweet potato stop. Or simply breakfast and the spa at Bulgari.' },
@@ -1023,19 +1015,15 @@ var PLACE_IDS = {
   'Kyoto Station':'ChIJ7wKLka4IAWARCByidG5EGrY',
   'Tokyo Station':'ChIJC3Cf2PuLGGAROO00ukl8JwA',
   'teamLab Biovortex Kyoto':'ChIJUW4XawAJAWARO8Dp88_nego',
-  'KYOTO GOGYO':'ChIJ9zIW2JAIAWARozBJ2cctBmQ',
   'Nijo Castle':'ChIJC5srCtQHAWARLy9qkFmHaxA',
-  'Gion Sasaki':'ChIJQ5k9icYIAWARLllXhdR6meY',
   'Kitano Tenman-gu':'ChIJbeDwe-0HAWARGu4ubMH-Jls',
   'Kaikado':'ChIJg39PbJUIAWARf8SlDl6Zec8',
   'Kaikado Cafe':'ChIJfTiJ-rAIAWAR45KCES8LUH4',
   'Kohchosai Kosuga Kyoto':'ChIJ3_L2GpMIAWARZ_2IG36pIdI',
-  'Honke Owariya Main Branch':'ChIJ5epEaYYIAWARvASBVbwnCOM',
   'Ninenzaka':'ChIJlwyrGNAIAWARNb5hUHdZruY',
   'Sannenzaka':'ChIJr_gZonkIAWARB1xyACZNUKM',
   'Fushimi Inari Taisha':'ChIJIW0uPRUPAWAR6eI6dRzKGns',
   'Mori Art Museum':'ChIJg5RCD3eLGGAR6dbIHRM98w8',
-  'Ginza Harutaka':'ChIJ04DI3-iLGGARdv1aRxgdFO0',
   'SyuRo':'ChIJ2dzVprqOGGARjGMuMc-WiQs',
   'kakimori':'ChIJYzGkb7eOGGARNSIHlHC_mbY',
   'Kappabashi Kitchen Supply Town':'ChIJXYV-6JWOGGAR85vIZbM1RCE',
@@ -1069,16 +1057,12 @@ var JA_DIR = {
   'Hakone Shrine':{ name:'箱根神社', en:'Hakone Shrine', addr:'〒250-0522 神奈川県足柄下郡箱根町元箱根80-1', tel:'' },
   'Odawara Station':{ name:'小田原駅', en:'Odawara Station', addr:'〒250-0045 神奈川県小田原市城山1-1-1', tel:'' },
   'Kyoto Station':{ name:'京都駅', en:'Kyoto Station', addr:'〒600-8216 京都府京都市下京区東塩小路釜殿町', tel:'' },
-  'KYOTO GOGYO':{ name:'京都五行', en:'Kyoto Gogyo', addr:'〒604-8121 京都府京都市中京区十文字町452', tel:'' },
   'Nijo Castle':{ name:'元離宮二条城', en:'Nijo Castle', addr:'〒604-8301 京都府京都市中京区二条城町541', tel:'' },
-  'Gion Sasaki':{ name:'祇園 さゝ木', en:'Gion Sasaki', addr:'〒605-0811 京都府京都市東山区小松町566-27', tel:'+81755515000' },
   'Kitano Tenman-gu':{ name:'北野天満宮', en:'Kitano Tenmangu', addr:'〒602-8386 京都府京都市上京区馬喰町', tel:'' },
   'Kaikado':{ name:'開化堂', en:'Kaikado', addr:'〒600-8127 京都府京都市下京区梅湊町84-1', tel:'+81753515788' },
-  'Honke Owariya Main Branch':{ name:'本家尾張屋 本店', en:'Honke Owariya', addr:'〒604-0841 京都府京都市中京区仁王門突抜町322', tel:'+81752313446' },
   'Ninenzaka':{ name:'二寧坂', en:'Ninenzaka', addr:'京都府京都市東山区清水2丁目', tel:'' },
   'Fushimi Inari Taisha':{ name:'伏見稲荷大社', en:'Fushimi Inari Taisha', addr:'〒612-0882 京都府京都市伏見区深草藪之内町68', tel:'' },
   'Mori Art Museum':{ name:'森美術館（六本木ヒルズ森タワー53階）', en:'Mori Art Museum', addr:'〒106-6150 東京都港区六本木6-10-1 六本木ヒルズ森タワー', tel:'' },
-  'Ginza Harutaka':{ name:'鮨 はる高', en:'Sushi Harutaka', addr:'〒104-0061 東京都中央区銀座8-3-1 6F', tel:'+81335731144' },
   'kakimori':{ name:'カキモリ', en:'Kakimori', addr:'〒111-0055 東京都台東区三筋1-6-2', tel:'' },
   'Ginza Itoya':{ name:'銀座 伊東屋 G.Itoya', en:'Ginza Itoya', addr:'〒104-0061 東京都中央区銀座2-7-15', tel:'' }
 };
@@ -1184,11 +1168,7 @@ var WISHLIST = {
     ['Ginza · Itoya · tsuboyaki-imo','Day 11'],
     ['Private driver & guide','Every day']
   ],
-  planning:[
-    { name:'Dinner, Friday 18 December', note:'A lively contemporary restaurant, à la carte' },
-    { name:'Dinner, Sunday 20 December', note:'A relaxed local favourite, open on Sunday' },
-    { name:'Christmas dinner, 25 December', note:'A lively teppanyaki or grill, à la carte' }
-  ],
+  planning:[],
   optional:[
     ['A private visit to a Nishijin silk weaver','Kyoto, in place of Nijo Castle on Day 8'],
     ['A private evening with a maiko','Kyoto, an evening of your choice'],
@@ -1211,9 +1191,7 @@ function renderWishlist(){
   WISHLIST.fromList.forEach(function(w){h+=row(w[0],w[1],'','',null);});
   h+='</div><div class="section-label"><span class="sec-num">2</span>Your tables</div><div class="res-card">';
   tabs.forEach(function(t){var s=t.s;h+=row(s.title,fmtDate(t.date,{weekday:'short',day:'numeric',month:'short'})+' · '+s.time+' · '+(s.sub||'').split(' · ').slice(1).join(' · '),s.status,s.badge,s.q);});
-  h+='</div><div class="section-label"><span class="sec-num">3</span>Being chosen</div><div class="res-card">';
-  WISHLIST.planning.forEach(function(w){h+=row(w.name,w.note,'pending','Being chosen',null);});
-  h+='</div><div class="section-label"><span class="sec-num">4</span>Optional additions</div><div class="res-card">';
+  h+='</div><div class="section-label"><span class="sec-num">3</span>Optional additions</div><div class="res-card">';
   WISHLIST.optional.forEach(function(w){h+=row(w[0],w[1],'','',null);});
   h+='</div><div class="st-foot">Anything else on your list? Message us on WhatsApp.</div>';
   document.getElementById('tab-wishlist').innerHTML=h;
@@ -1373,7 +1351,7 @@ function renderStop(stop,di,si){
   var icon=stop.featured?'':'<span class="stop-icon">'+(ICONS[stop.type]||'📍')+'</span>';
   var dot=pending?'t-pending':'t-'+(stop.type||'restaurant');
   var cls=pending?' is-pending':(stop.featured?' is-feature':'');
-  var title=hidden?'Happy Camper selection':stop.title;
+  var title=stop.title||'Happy Camper selection';
   var h='<div class="stop-item"><div class="stop-time">'+esc((stop.time||'').replace('~','')).replace('–','–<br>')+'</div>'
     +'<div class="stop-dot '+dot+'"></div>'
     +'<div class="stop-card'+cls+'">'
@@ -1489,10 +1467,11 @@ function renderItinerary(){
     +'<div class="section-label"><span class="sec-num">3</span>Your hotels</div>'+routeSummary()
     +'<div class="booking-legend">'
     +'<span class="bl-item"><span class="bl-dot confirmed"></span>Confirmed</span>'
-    +'<span class="bl-item"><span class="bl-dot requested"></span>Requested · being secured</span>'
-    +'<span class="bl-item"><span class="bl-dot iko"></span>With Iko-san</span>'
-    +'<span class="bl-item"><span class="bl-dot self-booked"></span>Hotels · via FF Global Group</span>'
-    +'<span class="bl-item"><span class="bl-dot pending"></span>Open / optional / being chosen</span>'
+    +'<span class="bl-item"><span class="bl-dot requested"></span>Requested</span>'
+    +'<span class="bl-item"><span class="bl-dot walk-in"></span>Walk-in</span>'
+    +'<span class="bl-item"><span class="bl-dot self-booked"></span>Self-booked</span>'
+    +'<span class="bl-item"><span class="bl-dot suggestion"></span>Suggestion</span>'
+    +'<span class="bl-item"><span class="bl-dot pending"></span>At leisure</span>'
     +'</div><div class="section-label"><span class="sec-num">4</span>Daily Itinerary</div>';
 
   var anyToday=DAYS.some(function(d){return d.date===today;});
@@ -1519,7 +1498,7 @@ function renderItinerary(){
     day.stops.forEach(function(s,si){h+=renderStop(s,idx,si);});
     h+='</div></div></div></article>';
   });
-  h+='<div class="st-foot" style="margin-top:14px">Everything marked Requested is being secured now; we confirm each booking to you in writing. Timings are approximate and subject to weather, seasonal access and your preferences.</div>';
+  h+='<div class="st-foot" style="margin-top:14px">Suggestions are our proposal for your approval, and suggested restaurants are named once secured. Requested items are being secured now, and we confirm each booking to you in writing. Self-booked: hotels through FF Global Group and tables booked by your friends. Timings are approximate and subject to weather, seasonal access and your preferences.</div>';
   document.getElementById('tab-itinerary').innerHTML=h;
   paintWeather();
 }
