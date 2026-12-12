@@ -449,7 +449,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v1</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v2</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -545,7 +545,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v1',
+  version: 'v2',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
   startDate: '2026-12-17',
@@ -559,7 +559,7 @@ var CONFIG = {
   /* Key people — header chips and day pills (guides, drivers), not restaurants.
      tel:null → the contact button routes via Gerhard on WhatsApp. nochip:true → no header chip */
   people: {
-    iko: { display:'Iko-san', fullName:'Ikuko Tamura · Iko-san', chip:'🧭 Iko-san · Your chaperone', role:'Your chaperone · every day, 18–26 December', icon:'🧭', tel:null,
+    iko: { display:'Iko-san', fullName:'Ikuko Tamura · Iko-san', chip:'🧭 Iko-san · Your chaperone', role:'Your chaperone · every day, 18–26 December', icon:'🧭', tel:'+818034270884', wa:'818034270884',
       intro:'Iko-san is with you every day from 18 to 26 December, in Tokyo, Hakone and Kyoto. She translates, smooths the way at every door, keeps the days running and knows when to give you space.',
       bio:[
         'Iko-san brings together two worlds of hospitality. She spent ten years with Emirates, the last six in First Class, then worked as a chairman’s personal assistant in Abu Dhabi and as a VIP attendant and private guide for overseas visitors to Japan.',
@@ -1818,7 +1818,8 @@ function renderEmergency(){
     +crow('🌿','ci-n','Tomoko-san · Happy Camper',esc(T.role),'tel:'+T.tel,'cn','📞 Call')
     +crow('🌿','ci-n','Tomoko-san · WhatsApp','+81 90 6158 9006','https://wa.me/'+T.wa,'cw','💬 WhatsApp',true)
     +crow('🌿','ci-n','Gerhard · Happy Camper','WhatsApp · +81 80 6989 2107','https://wa.me/'+G.wa,'cw','💬 WhatsApp',true)
-    +crow('🧭','ci-p','Iko-san · your chaperone','18–26 December · via Gerhard','https://wa.me/'+G.wa,'cw','💬 WhatsApp',true)
+    +crow('🧭','ci-p','Iko-san · your chaperone','+81 80 3427 0884 · 18–26 December','tel:+818034270884','cn','📞 Call')
+    +crow('🧭','ci-p','Iko-san · WhatsApp','+81 80 3427 0884','https://wa.me/818034270884','cw','💬 WhatsApp',true)
     +crow('🚘','ci-p','Your driver','Every day · via Gerhard','https://wa.me/'+G.wa,'cw','💬 WhatsApp',true)
     +'</div>'
     +'<div class="section-label"><span class="sec-num">3</span>Hotels</div><div class="contact-card">'+hotels+'</div>'
