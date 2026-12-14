@@ -198,6 +198,8 @@
     .stop-badge.requested{background-color:#9EEFF5;color:#004D56;border:1px solid rgba(0,77,86,.2)}
     .stop-badge.walk-in{background-color:#FFF2CC;color:#6B5000;border:1px solid rgba(107,80,0,.2)}
     .stop-badge.self-booked{background-color:#F4CCCC;color:#7B1A1A;border:1px solid rgba(123,26,26,.2)}
+    .stop-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .stop-link{display:inline-block;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:500;background-color:#F6E7EC!important;color:#A84862!important;border:1px solid rgba(200,98,124,.25);text-decoration:none!important}
     .stop-badge.suggestion,.stop-badge.suggested{background-color:#BBDEFB!important;color:#0D3C6E!important;border:1px solid rgba(13,60,110,.2)}
     .stop-badge.pending{background-color:#ECEFF1;color:#546E7A;border:1px solid rgba(84,110,122,.22)}
     .stop-badge.iko{background-color:#D9D2E9!important;color:#46307A!important;border:1px solid rgba(70,48,122,.2)}
@@ -456,7 +458,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v6</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v7</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -554,7 +556,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v6',
+  version: 'v7',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
   startDate: '2026-12-17',
@@ -645,33 +647,47 @@ var DAYS = [
         notes:'Decided on the day, depending on how you feel after the journey. We hold no outside table tonight.' }
     ] },
 
-  /* ── DAY 2 · Fri 18 Dec · Printmaker, Ad Museum, Juttoku ── */
+  /* ── DAY 2 · Fri 18 Dec · Tokyo Cultural Experience (plan of 15 Dec 2026) ── */
   { date:'2026-12-18', dayNum:2, weekday:'Friday, 18 December', cities:['Tokyo'], hotel:'aman', people:['iko'], occasion:null, feature:true,
-    headline:'From ukiyo-e to Madison Avenue',
-    notes:'A slow morning, then Japanese advertising from the Edo woodblock print to today: a master printmaker, the Ad Museum Tokyo with a curator, and the incense boutique you asked for.',
+    headline:'Art, architecture, shopping and sukiyaki',
+    notes:'A Tokyo cultural day: lacquerware and a garden at the Nezu Museum, a walk through Tokyo’s contrasting neighbourhoods, old Tokyo in Asakusa, and sukiyaki at a house founded in 1886. Please bring your passports for tax-free shopping. The day is flexible and can be adjusted as you go.',
     stops:[
-      { time:'Morning', type:'hotel', badge:'At leisure', status:'pending',
-        title:'A slow start at the Aman', sub:'Breakfast, the spa, the view',
-        notes:'Nothing planned before noon.' },
-      { time:'12:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
-        title:'A master printmaker’s workshop', sub:'Private session · about 1.5 hours',
-        facts:['Woodblock printing','Private','Print your own sheet'],
-        notes:'The Edo woodblock print was Japan’s first mass medium: kabuki stars, courtesans and sake brewers used it to sell, and its flat colour and bold line went on to shape Western graphic design and pop art. A printer shows you how the great ukiyo-e posters were carved, inked and pressed, then you print a sheet of your own to take home. The printmaker’s fee is invoiced separately; the venue follows with the confirmation.' },
-      { time:'13:30', type:'restaurant', badge:'Walk-in', status:'walk-in',
-        title:'Lunch in Ginza', sub:'Chosen on the day with Iko-san',
-        notes:'No reservation: Iko-san will suggest something easy and good nearby.' },
-      { time:'14:45', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
-        title:'The Ad Museum Tokyo', sub:'Caretta Shiodome · curator’s introduction requested',
-        q:'Ad Museum Tokyo', addr:'Caretta Shiodome, 1-8-2 Higashi-Shimbashi, Minato-ku, Tokyo 105-7090',
-        notes:'Japan’s only museum of advertising, run by the Yoshida Hideo Memorial Foundation of Dentsu: Edo-period woodblock posters and shop signs, Meiji labels and matchbox art, and the great Japanese television commercials. For the man behind Deutsch Inc. and On Brand, a fascinating hour on how a nation learned to sell. About an hour; the museum closes at 18:00.' },
-      { time:'16:00', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Juttoku · incense', sub:'Bentencho, near Kagurazaka station · open until 17:00',
-        q:'Juttoku', addr:'23 Bentencho, Shinjuku-ku, Tokyo 162-0851',
-        notes:'The incense boutique from your list: fine Japanese incense, scent for the home and beautiful holders, in a quiet shop a short walk from Kagurazaka. Back at the Aman around 17:30 to rest before dinner.' },
-      { time:'19:30', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
-        title:'A kaiseki dinner', sub:'Kaiseki · private room · 3 covers',
-        notes:'Our suggestion for your first full evening: a refined seasonal kaiseki in a private room. We share the name once it is secured.',
-        alert:NOSCENT }
+      { time:'10:00', type:'transport', badge:'Logistics', status:'logistics',
+        title:'Depart Aman Tokyo', sub:'With Iko-san and your driver',
+        notes:'Please remember your passports: shops need them for tax-free purchases.' },
+      { time:'10:30', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
+        title:'Nezu Museum', sub:'Carved lacquerware · the Japanese garden',
+        q:'Nezu Museum', addr:'6-5-1 Minami-Aoyama, Minato-ku, Tokyo 107-0062',
+        notes:'An exhibition of exquisite carved lacquerware, then a peaceful stroll through one of Tokyo’s most beautiful Japanese gardens: ponds, teahouses and stone lanterns under the trees, with Kengo Kuma’s building behind you.',
+        links:[['View the exhibition','https://www.nezu-muse.or.jp/en/exhibitions/view-122.html'],['The garden','https://www.nezu-muse.or.jp/en/visit/garden/']] },
+      { time:'12:00', type:'activity', badge:'Suggestion', status:'suggested',
+        title:'Omotesando → Harajuku → Meiji Jingu → Shibuya', sub:'A walk through Tokyo’s contrasting neighbourhoods',
+        q:'Meiji Jingu', addr:'1-1 Yoyogi Kamizonocho, Shibuya-ku, Tokyo 151-8557',
+        notes:'Omotesando for contemporary architecture, luxury boutiques and its tree-lined avenue; Harajuku for creative fashion, independent boutiques and colourful pop culture; the forest calm of Meiji Jingu, the shrine at the heart of the city; and the energy of the Shibuya Crossing. Lunch along the way, wherever appeals. Meiji Jingu closes at 16:10 in December.',
+        opts:[['Omotesando','Architecture, boutiques, the zelkova avenue','Omotesando Hills'],
+              ['Harajuku · Takeshita Street','Creative fashion and pop culture','Takeshita Street'],
+              ['Meiji Jingu','Closes 16:10 in December','Meiji Jingu'],
+              ['Shibuya Crossing','Tokyo’s iconic scramble','Shibuya Scramble Crossing']],
+        links:[['Omotesando','https://www.gotokyo.org/en/destinations/western-tokyo/aoyama-and-omotesando/index.html'],['Harajuku','https://www.gotokyo.org/en/destinations/western-tokyo/harajuku/index.html'],['Meiji Jingu','https://www.meijijingu.or.jp/en/'],['Shibuya Crossing','https://www.gotokyo.org/en/spot/78/index.html']] },
+      { time:'13:00', type:'restaurant', badge:'Walk-in', status:'walk-in',
+        title:'Lunch along the walk', sub:'Chosen on the day with Iko-san',
+        notes:'No reservation: Iko-san will suggest something easy and good on the way.' },
+      { time:'15:45', type:'activity', badge:'Optional', status:'suggested',
+        title:'Kappabashi Kitchenware Town', sub:'Optional · shops close around 17:00',
+        q:'Kappabashi Kitchen Supply Town', addr:'3-18-2 Matsugaya, Taito-ku, Tokyo 110-0036',
+        notes:'Where professional chefs shop: Japanese kitchen knives, handcrafted ceramics, traditional cookware and unique kitchen accessories. Open on weekdays, so Friday is the day.',
+        links:[['Kappabashi & photos','https://www.gotokyo.org/en/spot/59/index.html']] },
+      { time:'16:45', type:'activity', badge:'Suggestion', status:'suggested',
+        title:'Asakusa cultural walk', sub:'Kaminarimon · Nakamise · Sensō-ji · the backstreets',
+        q:'Senso-ji', addr:'2-3-1 Asakusa, Taito-ku, Tokyo 111-0032',
+        notes:'Old Tokyo: the great red lantern of the Kaminarimon Gate, the traditional shops of Nakamise, Sensō-ji, Tokyo’s oldest temple, and the charming backstreets around it. The main hall closes at 17:00, but the grounds stay open and are beautiful lit up after dark.',
+        links:[['Asakusa & photos','https://www.gotokyo.org/en/story/walks-and-tours/asakusa/']] },
+      { time:'18:00', type:'restaurant', badge:'Walk-in', status:'walk-in', featured:true,
+        title:'Yonekyu Honten', sub:'Dinner · Sukiyaki · Asakusa',
+        facts:['Sukiyaki','3 covers','about 18:00'],
+        q:'Gyunabe Yonekyu', addr:'2-17-10 Asakusa, Taito-ku, Tokyo 111-0032',
+        notes:'A historic house founded in 1886, one of the places where Tokyo first learned to eat beef. A drum is struck to announce each arrival, you take off your shoes, and beautifully marbled Japanese beef is simmered at the table in a sweet-savoury warishita, then dipped in raw egg, with tofu, leeks and greens. Old Tokyo atmosphere at its most unpretentious. No reservation; it closes at 20:00, so we aim to arrive by 18:00.',
+        links:[['Restaurant & photos','https://tabelog.com/en/tokyo/A1311/A131102/13003667/']] }
     ] },
 
   /* ── DAY 3 · Sat 19 Dec · Nezu, SAVOY, vintage, perfume, Shima ── */
@@ -1028,7 +1044,13 @@ var PLACE_IDS = {
   'kakimori':'ChIJYzGkb7eOGGARNSIHlHC_mbY',
   'Kappabashi Kitchen Supply Town':'ChIJXYV-6JWOGGAR85vIZbM1RCE',
   'Ginza Itoya':'ChIJKQAKAOSLGGARwGhpOXWgfYo',
-  'Tokyo Midtown Yaesu':'ChIJ7bdA-w2LGGAR_J0QgTXCquw'
+  'Tokyo Midtown Yaesu':'ChIJ7bdA-w2LGGAR_J0QgTXCquw',
+  'Gyunabe Yonekyu':'ChIJO1X9reqOGGARjDtJYItFJTY',
+  'Meiji Jingu':'ChIJ5SZMmreMGGARcz8QSTiJyo8',
+  'Shibuya Scramble Crossing':'ChIJK9EM68qLGGARacmu4KJj5SA',
+  'Senso-ji':'ChIJ8T1GpMGOGGARDYGSgpooDWw',
+  'Takeshita Street':'ChIJlVne8bqMGGARtX5O6ojMvsI',
+  'Omotesando Hills':'ChIJCx6jgqGMGGARpfB5UIap15k'
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -1036,6 +1058,9 @@ var PLACE_IDS = {
    Keyed by q. A stop or hotel shows 🚕 Taxi only when it has an entry here.
 ═══════════════════════════════════════════════════════ */
 var JA_DIR = {
+  'Gyunabe Yonekyu':{ name:'牛鍋 米久本店', en:'Yonekyu Honten', addr:'〒111-0032 東京都台東区浅草2-17-10', tel:'+81338412702' },
+  'Senso-ji':{ name:'浅草寺', en:'Senso-ji', addr:'〒111-0032 東京都台東区浅草2-3-1', tel:'' },
+  'Meiji Jingu':{ name:'明治神宮', en:'Meiji Jingu', addr:'〒151-8557 東京都渋谷区代々木神園町1-1', tel:'' },
   'Aman Tokyo':{ name:'アマン東京', en:'Aman Tokyo', addr:'〒100-0004 東京都千代田区大手町1-5-6 大手町タワー', tel:'+81352243333' },
   'Bvlgari Hotel Tokyo':{ name:'ブルガリ ホテル 東京', en:'Bulgari Hotel Tokyo', addr:'〒104-0028 東京都中央区八重洲2-2-1 東京ミッドタウン八重洲', tel:'+81362623333' },
   'Six Senses Kyoto':{ name:'シックスセンシズ 京都', en:'Six Senses Kyoto', addr:'〒605-0932 京都府京都市東山区妙法院前側町431', tel:'+81755310700' },
@@ -1146,11 +1171,11 @@ function renderDiet(){
 var WISHLIST = {
   fromList:[
     ['AMORE Vintage · Paradise Vintage','Vintage Hermès & Chanel · Day 3'],
-    ['Nezu Museum','Day 3'],
+    ['Nezu Museum','Days 2 & 3'],
     ['Edenworks · Hakuhodo · ARTS&SCIENCE','Day 3'],
     ['The Note Bar · Ann Fragrance','Day 3'],
     ['SAVOY','Pizza lunch · Day 3'],
-    ['Juttoku','Incense · Day 2'],
+    ['Juttoku','Incense · not yet placed'],
     ['Lambert','Matcha · Day 4'],
     ['JANTIQUES · Daikanyama T-Site · Liberta Perfume','Day 4'],
     ['Ninomaru Garden, Tokyo & Kyoto','Days 4 & 8'],
@@ -1164,7 +1189,8 @@ var WISHLIST = {
     ['Higashiyama · Ninenzaka & Sannenzaka','Day 9'],
     ['Fushimi Inari','Day 10'],
     ['Mariko Mori','Day 10'],
-    ['SyuRo · Kakimori · Kappabashi','Day 11'],
+    ['Kappabashi','Day 2 (optional) · Day 11'],
+    ['SyuRo · Kakimori','Day 11'],
     ['Ginza · Itoya · tsuboyaki-imo','Day 11'],
     ['Private driver & guide','Every day']
   ],
@@ -1370,6 +1396,7 @@ function renderStop(stop,di,si){
     stop.opts.forEach(function(o){h+='<div class="opt-item"><div class="opt-info"><div class="opt-name">'+esc(o[0])+'</div>'+(o[1]?'<div class="opt-note">'+esc(o[1])+'</div>':'')+'</div>'+(o[2]?'<a class="opt-map" href="'+gm(o[2])+'" target="_blank" rel="noopener" aria-label="Open '+esc(o[0])+' in Google Maps">📍 Map</a>':'')+'</div>';});
     h+='</div>';
   }
+  if(stop.links&&stop.links.length&&!hidden){h+='<div class="stop-links">';stop.links.forEach(function(l){h+='<a class="stop-link" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';});h+='</div>';}
   if(stop.alert)h+='<div class="stop-alert">⚠ '+esc(stop.alert)+'</div>';
   if(hasLoc){
     var qEsc=esc(stop.q||'').replace(/'/g,'\\\'');
