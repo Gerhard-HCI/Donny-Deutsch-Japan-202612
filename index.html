@@ -458,7 +458,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v8</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v9</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -556,7 +556,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v8',
+  version: 'v9',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -1824,6 +1824,7 @@ function renderUtilities(){
     +'</ul></div>'
     +'<div class="section-label"><span class="sec-num">4</span>Quick Reference</div>'
     +'<div class="util-card"><ul class="info-list">'
+    +(isoToday()>'2026-12-17'?'<li><span class="info-emoji">🛂</span><div class="info-text"><strong>Visit Japan Web</strong>Japan’s official immigration and customs site, where your arrival QR codes are kept. <a href="'+CONFIG.vjw+'" target="_blank" rel="noopener" style="color:#A84862;font-weight:600">Open Visit Japan Web ↗</a></div></li>':'')
     +'<li><span class="info-emoji">🧥</span><div class="info-text"><strong>December weather</strong>Tokyo and Kyoto are cold, dry and bright, around 1–12°C; Hakone is colder, often below freezing at night, and Toyosu in the early morning is chilly. Warm coats, gloves and comfortable walking shoes.</div></li>'
     +'<li><span class="info-emoji">💴</span><div class="info-text"><strong>Cash</strong>Cards are widely accepted, but carry some yen for the Tenjin market, small shops and shrines. 7-Eleven and Japan Post ATMs take foreign cards.</div></li>'
     +'<li><span class="info-emoji">🍶</span><div class="info-text"><strong>Drinking age: 20</strong>The legal drinking age in Japan is 20, and restaurants follow it carefully.</div></li>'
