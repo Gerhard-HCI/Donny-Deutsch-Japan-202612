@@ -458,7 +458,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v7</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v8</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -556,7 +556,8 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v7',
+  version: 'v8',
+  vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
   startDate: '2026-12-17',
@@ -633,6 +634,7 @@ var DAYS = [
       { time:'16:45', type:'flight', badge:'Logistics', status:'logistics',
         title:'Arrive at Haneda · JL 5', sub:'From New York JFK (12:20, 16 Dec) · Haneda Terminal 3 · about 16:45–17:15',
         q:'Haneda Airport Terminal 3', addr:'Haneda Airport Terminal 3, Ota-ku, Tokyo 144-0041',
+        links:[['Visit Japan Web · immigration & customs','https://services.digital.go.jp/en/visit-japan-web']],
         notes:'A VIP airport service meets you and assists through arrival formalities, and your driver waits in the arrivals hall. Your luggage is handled for you. Aman Tokyo is about 30 minutes from Haneda.' },
       { time:'18:00', type:'hotel', badge:'Self-booked', status:'self-booked',
         title:'Aman Tokyo', sub:'Otemachi · your home for the first four nights',
@@ -1448,6 +1450,17 @@ function guideCard(){
   return h;
 }
 
+/* ══════════════ VISIT JAPAN WEB (shown until arrival day) ══════════════ */
+function vjwCard(){
+  return '<div class="vjw-card" style="background-color:#FFF8E6;border:1.5px solid #E0B44C;border-radius:16px;padding:16px 16px 14px;margin:14px 0 4px;box-shadow:0 2px 10px rgba(19,30,54,.06)">'
+    +'<div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#8A5A00;margin-bottom:6px">✈️ Before you fly · each guest</div>'
+    +'<div style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:22px;font-weight:600;color:#141B2D;line-height:1.2;margin-bottom:8px">Visit Japan Web</div>'
+    +'<p style="font-size:13.5px;line-height:1.55;color:#2A3450;margin:0 0 12px">Japan’s official online immigration and customs form. Register each passport and complete the declarations before you leave New York, and you will each receive QR codes to show on arrival at Haneda. It makes immigration and customs much quicker.</p>'
+    +'<a href="'+CONFIG.vjw+'" target="_blank" rel="noopener" style="display:block;text-align:center;background-color:#131E36!important;color:#FFFFFF!important;font-weight:600;font-size:15px;padding:13px 16px;border-radius:12px;text-decoration:none!important">Open Visit Japan Web ↗</a>'
+    +'<div style="font-size:11.5px;color:#55607A;margin-top:8px;text-align:center">Keep the QR codes on your phone, as screenshots, for arrival.</div>'
+    +'</div>';
+}
+
 /* ══════════════ RENDER: ITINERARY ══════════════ */
 function overview(){
   var today=isoToday();
@@ -1489,6 +1502,7 @@ function renderItinerary(){
     +'<h2>'+esc(CONFIG.tripTitle)+'</h2>'
     +'<div class="banner-dates">17 – 27 December 2026 · Three Guests · '+nights+' Nights</div>'
     +'<div class="banner-chips">'+chips.map(function(c,i){return '<span class="banner-chip'+(i===chips.length-1?' rose':'')+'">'+esc(c)+'</span>';}).join('')+'</div></div>'
+    +(today<='2026-12-17'?vjwCard():'')
     +'<div class="section-label"><span class="sec-num">1</span>At a glance</div>'+overview()
     +'<div class="section-label"><span class="sec-num">2</span>Your hosts</div>'+guideCard()
     +'<div class="section-label"><span class="sec-num">3</span>Your hotels</div>'+routeSummary()
