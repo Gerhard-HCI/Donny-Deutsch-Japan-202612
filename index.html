@@ -458,7 +458,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v9</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v10</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -556,7 +556,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v9',
+  version: 'v10',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -692,20 +692,16 @@ var DAYS = [
         links:[['Restaurant & photos','https://tabelog.com/en/tokyo/A1311/A131102/13003667/']] }
     ] },
 
-  /* ── DAY 3 · Sat 19 Dec · Nezu, SAVOY, vintage, perfume, Shima ── */
+  /* ── DAY 3 · Sat 19 Dec · SAVOY, vintage, perfume, Shima ── */
   { date:'2026-12-19', dayNum:3, weekday:'Saturday, 19 December', cities:['Tokyo'], hotel:'aman', people:['iko'], occasion:null, feature:true,
     headline:'Vintage, a bespoke scent and steak at Shima',
-    notes:'The Nezu Museum and its garden, pizza at SAVOY, the vintage houses of Omotesando, a perfumer or a designer, Edenworks and the Aoyama shops you asked for, and dinner at Shima.',
+    notes:'Pizza at SAVOY, the vintage houses of Omotesando, a perfumer or a designer, Edenworks and the Aoyama shops you asked for, and dinner at Shima.',
     stops:[
-      { time:'10:00', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Nezu Museum', sub:'Minami-Aoyama · opening-time tickets',
-        q:'Nezu Museum', addr:'6-5-1 Minami-Aoyama, Minato-ku, Tokyo 107-0062',
-        notes:'Japanese and East Asian art in Kengo Kuma’s building, approached along a long bamboo-lined path, and one of Tokyo’s loveliest strolling gardens, with teahouses and stone lanterns among the maples. About an hour, then on to lunch.' },
       { time:'11:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
         title:'SAVOY', sub:'Lunch · Neapolitan pizza · Azabu-Juban',
         facts:['Pizza','3 covers','11:30'],
         q:'SAVOY Azabujuban', addr:'Orient Azabu 1F, 2-20-12 Azabu-Juban, Minato-ku, Tokyo 105-0045',
-        notes:'Your must. SAVOY began as a tiny counter with one wood-fired oven and a menu of four pizzas, and still treats the dough with a Japanese obsession: thin, blistered, fragrant and soft at the centre, out of the oven in about a minute. Start with a margherita or a marinara to see the dough at its best, then the house signature, the tuna pizza, which sounds unlikely and is wonderful. Booked for 11:30 for the three of you, about fifteen minutes by car from the Nezu Museum.' },
+        notes:'Your must. SAVOY began as a tiny counter with one wood-fired oven and a menu of four pizzas, and still treats the dough with a Japanese obsession: thin, blistered, fragrant and soft at the centre, out of the oven in about a minute. Start with a margherita or a marinara to see the dough at its best, then the house signature, the tuna pizza, which sounds unlikely and is wonderful. Booked for 11:30 for the three of you, about fifteen minutes by car from the Aman.' },
       { time:'13:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'AMORE Vintage & Paradise Vintage', sub:'Omotesando · private appointments requested',
         q:'AMORE Vintage AOYAMA', addr:'2F, 5-1-6 Jingumae, Shibuya-ku, Tokyo 150-0001',
@@ -972,12 +968,11 @@ var DAYS = [
     notes:'A last morning of shopping, or simply breakfast and the spa at Bulgari, before your evening flight.',
     stops:[
       { time:'Morning', type:'activity', badge:'Optional', status:'suggested',
-        title:'Kuramae & Kappabashi', sub:'Craft shops and the kitchen-tool street',
+        title:'Kuramae craft shops', sub:'SyuRo and Kakimori',
         q:'kakimori', addr:'1-6-2 Misuji, Taito-ku, Tokyo 111-0055',
-        notes:'Kuramae’s craft shops: SyuRo for everyday objects (opens at 12:00) and Kakimori for made-to-order notebooks and ink. Most of Kappabashi’s kitchen-tool shops close on Sundays, so only a few will be open.',
+        notes:'Kuramae’s craft shops: SyuRo for everyday objects (opens at 12:00) and Kakimori for made-to-order notebooks and ink.',
         opts:[['Kakimori','Made-to-order notebooks and ink · from 11:00','kakimori'],
-              ['SyuRo','Everyday objects · from 12:00','SyuRo'],
-              ['Kappabashi','Mostly closed on Sundays','Kappabashi Kitchen Supply Town']] },
+              ['SyuRo','Everyday objects · from 12:00','SyuRo']] },
       { time:'Or', type:'activity', badge:'Optional', status:'suggested',
         title:'A last hour in Ginza', sub:'A short walk from Bulgari',
         q:'Ginza Itoya', addr:'2-7-15 Ginza, Chuo-ku, Tokyo 104-0061',
@@ -1173,7 +1168,7 @@ function renderDiet(){
 var WISHLIST = {
   fromList:[
     ['AMORE Vintage · Paradise Vintage','Vintage Hermès & Chanel · Day 3'],
-    ['Nezu Museum','Days 2 & 3'],
+    ['Nezu Museum','Day 2'],
     ['Edenworks · Hakuhodo · ARTS&SCIENCE','Day 3'],
     ['The Note Bar · Ann Fragrance','Day 3'],
     ['SAVOY','Pizza lunch · Day 3'],
@@ -1191,7 +1186,7 @@ var WISHLIST = {
     ['Higashiyama · Ninenzaka & Sannenzaka','Day 9'],
     ['Fushimi Inari','Day 10'],
     ['Mariko Mori','Day 10'],
-    ['Kappabashi','Day 2 (optional) · Day 11'],
+    ['Kappabashi','Day 2 (optional)'],
     ['SyuRo · Kakimori','Day 11'],
     ['Ginza · Itoya · tsuboyaki-imo','Day 11'],
     ['Private driver & guide','Every day']
