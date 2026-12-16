@@ -458,7 +458,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v11</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v12</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -556,7 +556,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v11',
+  version: 'v12',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -588,6 +588,7 @@ var CONFIG = {
       tags:['Curator','Tokyo Art & Culture Foundation','Studios & private collections'] },
     tomoko: { display:'Tomoko-san', fullName:'Tomoko Morikawa', chip:'', nochip:true, role:'Happy Camper founder · Toyosu fish market', icon:'🐟', tel:'+819061589006', wa:'819061589006', bio:null, tags:null },
     driver: { display:'Your driver', fullName:'Private driver', chip:'🚘 Private car & driver · every day', role:'Tokyo, Hakone & Kyoto', icon:'🚘', tel:null, bio:null, tags:null },
+    konaka: { display:'Konaka-san', fullName:'Konaka-san · airport greeter', chip:'', nochip:true, role:'Your VIP greeter · Haneda arrival, 17 December', icon:'🛬', tel:'+819046013149', bio:null, tags:null },
     baba: { display:'Baba-san', fullName:'Baba-san · SKY Limousine', chip:'', nochip:true, role:'Your driver · 17–20 December · Alphard, 葛飾310あ3913', icon:'🚘', tel:'+818037500025', bio:null, tags:null },
     yao: { display:'Yao-san', fullName:'Yao-san · SKY Limousine', chip:'', nochip:true, role:'Luggage car · 17 December · Alphard, 葛飾310あ3907', icon:'🧳', tel:'+817015343280', bio:null, tags:null },
     hishikawa: { display:'Hishikawa-san', fullName:'Hishikawa-san · SKY Limousine', chip:'', nochip:true, role:'Your driver · 21–23 December · Alphard, 葛飾310あ3907', icon:'🚘', tel:'+818087435245', bio:null, tags:null }
@@ -630,7 +631,7 @@ var REQ = 'Requested';
 var DAYS = [
 
   /* ── DAY 1 · Thu 17 Dec · Arrival ── */
-  { date:'2026-12-17', dayNum:1, weekday:'Thursday, 17 December', cities:['Tokyo'], hotel:'aman', people:['baba','yao'], occasion:'Arrival',
+  { date:'2026-12-17', dayNum:1, weekday:'Thursday, 17 December', cities:['Tokyo'], hotel:'aman', people:['konaka','baba','yao'], occasion:'Arrival',
     headline:'Welcome to Tokyo',
     notes:'A gentle first day: a VIP arrival in the late afternoon, time to rest high above the Imperial Palace gardens, and dinner at the hotel. Iko-san joins you tomorrow morning.',
     stops:[
@@ -638,7 +639,7 @@ var DAYS = [
         title:'Arrive at Haneda · JL 5', sub:'From New York JFK (12:20, 16 Dec) · Haneda Terminal 3 · about 16:45–17:15',
         q:'Haneda Airport Terminal 3', addr:'Haneda Airport Terminal 3, Ota-ku, Tokyo 144-0041',
         links:[['Visit Japan Web · immigration & customs','https://services.digital.go.jp/en/visit-japan-web']],
-        notes:'A VIP airport service meets you and assists through arrival formalities, and your driver, Baba-san, waits in the arrivals hall. Your luggage is handled for you and follows in a second car with Yao-san. Aman Tokyo is about 30 minutes from Haneda.' },
+        notes:'Your VIP airport greeter, Konaka-san (090 4601 3149), meets you and assists through arrival formalities, and your driver, Baba-san, waits in the arrivals hall. Your luggage is handled for you and follows in a second car with Yao-san. Aman Tokyo is about 30 minutes from Haneda.' },
       { time:'18:00', type:'hotel', badge:'Self-booked', status:'self-booked',
         title:'Aman Tokyo', sub:'Otemachi · your home for the first four nights',
         q:'Aman Tokyo', addr:HOTELS.aman.addr,
@@ -1884,6 +1885,7 @@ function renderEmergency(){
     +crow('🌿','ci-n','Gerhard · Happy Camper','WhatsApp · +81 80 6989 2107','https://wa.me/'+G.wa,'cw','💬 WhatsApp',true)
     +crow('🧭','ci-p','Iko-san · your chaperone','+81 80 3427 0884 · 18–26 December','tel:+818034270884','cn','📞 Call')
     +crow('🧭','ci-p','Iko-san · WhatsApp','+81 80 3427 0884','https://wa.me/818034270884','cw','💬 WhatsApp',true)
+    +crow('🛬','ci-p','Konaka-san · airport greeter','090 4601 3149 · Haneda arrival, 17 December','tel:+819046013149','cn','📞 Call')
     +crow('🚘','ci-p','Baba-san · your driver','080 3750 0025 · 17–20 December · Alphard 葛飾310あ3913','tel:+818037500025','cn','📞 Call')
     +crow('🧳','ci-p','Yao-san · luggage car','070 1534 3280 · 17 December · Alphard 葛飾310あ3907','tel:+817015343280','cn','📞 Call')
     +crow('🚘','ci-p','Hishikawa-san · your driver','080 8743 5245 · 21–23 December · Alphard 葛飾310あ3907','tel:+818087435245','cn','📞 Call')
