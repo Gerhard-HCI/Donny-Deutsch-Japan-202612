@@ -458,7 +458,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v12</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v13</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -556,7 +556,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v12',
+  version: 'v13',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -633,7 +633,7 @@ var DAYS = [
   /* ── DAY 1 · Thu 17 Dec · Arrival ── */
   { date:'2026-12-17', dayNum:1, weekday:'Thursday, 17 December', cities:['Tokyo'], hotel:'aman', people:['konaka','baba','yao'], occasion:'Arrival',
     headline:'Welcome to Tokyo',
-    notes:'A gentle first day: a VIP arrival in the late afternoon, time to rest high above the Imperial Palace gardens, and dinner at the hotel. Iko-san joins you tomorrow morning.',
+    notes:'A gentle first day: a VIP arrival in the late afternoon, time to rest high above the Imperial Palace gardens, and dinner at the hotel. Iko-san meets you in the lobby tomorrow at 09:30.',
     stops:[
       { time:'16:45', type:'flight', badge:'Logistics', status:'logistics',
         title:'Arrive at Haneda · JL 5', sub:'From New York JFK (12:20, 16 Dec) · Haneda Terminal 3 · about 16:45–17:15',
@@ -658,6 +658,9 @@ var DAYS = [
     headline:'Art, architecture, shopping and sukiyaki',
     notes:'A Tokyo cultural day: lacquerware and a garden at the Nezu Museum, a walk through Tokyo’s contrasting neighbourhoods, old Tokyo in Asakusa, and sukiyaki at a house founded in 1886. Please bring your passports for tax-free shopping. The day is flexible and can be adjusted as you go.',
     stops:[
+      { time:'09:30', type:'hotel', badge:'Logistics', status:'logistics',
+        title:'Iko-san meets you in the lobby', sub:'Aman Tokyo',
+        notes:'Iko-san waits for you in the hotel lobby from 09:30, ready for a 10:00 start.' },
       { time:'10:00', type:'transport', badge:'Logistics', status:'logistics',
         title:'Depart Aman Tokyo', sub:'With Iko-san and your driver',
         notes:'Please remember your passports: shops need them for tax-free purchases.' },
