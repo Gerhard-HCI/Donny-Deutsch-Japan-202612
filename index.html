@@ -458,7 +458,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v13</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v14</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -556,7 +556,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v13',
+  version: 'v14',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -1198,7 +1198,9 @@ var WISHLIST = {
     ['Ginza · Itoya · tsuboyaki-imo','Day 11'],
     ['Private driver & guide','Every day']
   ],
-  planning:[],
+  planning:[
+    ['A private geisha evening','Iko-san is arranging it with the geisha house']
+  ],
   optional:[
     ['A private visit to a Nishijin silk weaver','Kyoto, in place of Nijo Castle on Day 8'],
     ['A private evening with a maiko','Kyoto, an evening of your choice'],
@@ -1221,7 +1223,10 @@ function renderWishlist(){
   WISHLIST.fromList.forEach(function(w){h+=row(w[0],w[1],'','',null);});
   h+='</div><div class="section-label"><span class="sec-num">2</span>Your tables</div><div class="res-card">';
   tabs.forEach(function(t){var s=t.s;h+=row(s.title,fmtDate(t.date,{weekday:'short',day:'numeric',month:'short'})+' · '+s.time+' · '+(s.sub||'').split(' · ').slice(1).join(' · '),s.status,s.badge,s.q);});
-  h+='</div><div class="section-label"><span class="sec-num">3</span>Optional additions</div><div class="res-card">';
+  var sn=3;
+  if(WISHLIST.planning.length){h+='</div><div class="section-label"><span class="sec-num">3</span>Being arranged</div><div class="res-card">';
+    WISHLIST.planning.forEach(function(w){h+=row(w[0],w[1],'pending','Date to be confirmed',null);});sn=4;}
+  h+='</div><div class="section-label"><span class="sec-num">'+sn+'</span>Optional additions</div><div class="res-card">';
   WISHLIST.optional.forEach(function(w){h+=row(w[0],w[1],'','',null);});
   h+='</div><div class="st-foot">Anything else on your list? Message us on WhatsApp.</div>';
   document.getElementById('tab-wishlist').innerHTML=h;
