@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v16</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v17</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v16',
+  version: 'v17',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -658,8 +658,8 @@ var DAYS = [
 
   /* ── DAY 2 · Fri 18 Dec · Tokyo Cultural Experience (plan of 15 Dec 2026) ── */
   { date:'2026-12-18', dayNum:2, weekday:'Friday, 18 December', cities:['Tokyo'], hotel:'aman', people:['iko','baba'], occasion:null, feature:true,
-    headline:'Art, architecture, shopping and sukiyaki',
-    notes:'A Tokyo cultural day: lacquerware and a garden at the Nezu Museum, a walk through Tokyo’s contrasting neighbourhoods, old Tokyo in Asakusa, and sukiyaki at a house founded in 1886. Please bring your passports for tax-free shopping. The day is flexible and can be adjusted as you go.',
+    headline:'Art, architecture, shopping and sushi',
+    notes:'A Tokyo cultural day: lacquerware and a garden at the Nezu Museum, a walk through Tokyo’s contrasting neighbourhoods, old Tokyo in Asakusa, and a sushi counter in Nihonbashi tonight. Please bring your passports for tax-free shopping. The day is flexible and can be adjusted as you go.',
     stops:[
       { time:'09:30', type:'hotel', badge:'Logistics', status:'logistics',
         title:'Iko-san meets you in the lobby', sub:'Aman Tokyo',
@@ -694,12 +694,12 @@ var DAYS = [
         q:'Senso-ji', addr:'2-3-1 Asakusa, Taito-ku, Tokyo 111-0032',
         notes:'Old Tokyo: the great red lantern of the Kaminarimon Gate, the traditional shops of Nakamise, Sensō-ji, Tokyo’s oldest temple, and the charming backstreets around it. The main hall closes at 17:00, but the grounds stay open and are beautiful lit up after dark.',
         links:[['Asakusa & photos','https://www.gotokyo.org/en/story/walks-and-tours/asakusa/']] },
-      { time:'18:00', type:'restaurant', badge:'Walk-in', status:'walk-in', featured:true,
-        title:'Yonekyu Honten', sub:'Dinner · Sukiyaki · Asakusa',
-        facts:['Sukiyaki','3 covers','about 18:00'],
-        q:'Gyunabe Yonekyu', addr:'2-17-10 Asakusa, Taito-ku, Tokyo 111-0032',
-        notes:'A historic house founded in 1886, one of the places where Tokyo first learned to eat beef. A drum is struck to announce each arrival, you take off your shoes, and beautifully marbled Japanese beef is simmered at the table in a sweet-savoury warishita, then dipped in raw egg, with tofu, leeks and greens. Old Tokyo atmosphere at its most unpretentious. No reservation; it closes at 20:00, so we aim to arrive by 18:00.',
-        links:[['Restaurant & photos','https://tabelog.com/en/tokyo/A1311/A131102/13003667/']] }
+      { time:'20:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
+        title:'Sushi Sumito', sub:'Dinner · Sushi omakase · Nihonbashi Hakozakicho',
+        facts:['Sushi omakase','3 covers','20:30'],
+        q:'Sushi Hakozakicho Sumito', addr:'Watakiku Daisan Bldg B1F, 27-2 Nihonbashi Hakozakicho, Chuo-ku, Tokyo 103-0015',
+        notes:'An intimate basement counter in a quiet, decidedly non-touristy corner of Nihonbashi, about ten minutes from the Aman, so there is time to rest and change after Asakusa. Chef Sumito Kurokawa is warm and unhurried, the shari carries a clear vinegar note in the Edomae style, and the sake list is worth exploring. This is the kind of counter people are glad to have found before everyone else does. Your dietary notes have been shared with the chef.',
+        alert:FRAGRANCE }
     ] },
 
   /* ── DAY 3 · Sat 19 Dec · SAVOY, vintage, perfume, Shima ── */
@@ -1053,6 +1053,7 @@ var PLACE_IDS = {
   'Ginza Itoya':'ChIJKQAKAOSLGGARwGhpOXWgfYo',
   'Tokyo Midtown Yaesu':'ChIJ7bdA-w2LGGAR_J0QgTXCquw',
   'Gyunabe Yonekyu':'ChIJO1X9reqOGGARjDtJYItFJTY',
+  'Sushi Hakozakicho Sumito':'ChIJ6yDKuqSJGGARmzeyDHRbf1k',
   'Meiji Jingu':'ChIJ5SZMmreMGGARcz8QSTiJyo8',
   'Shibuya Scramble Crossing':'ChIJK9EM68qLGGARacmu4KJj5SA',
   'Senso-ji':'ChIJ8T1GpMGOGGARDYGSgpooDWw',
@@ -1065,6 +1066,7 @@ var PLACE_IDS = {
    Keyed by q. A stop or hotel shows 🚕 Taxi only when it has an entry here.
 ═══════════════════════════════════════════════════════ */
 var JA_DIR = {
+  'Sushi Hakozakicho Sumito':{ name:'鮨 箱崎町 Sumito', en:'Sushi Sumito', addr:'〒103-0015 東京都中央区日本橋箱崎町27-2 渡菊第三ビル B1F', tel:'+81335272220' },
   'Gyunabe Yonekyu':{ name:'牛鍋 米久本店', en:'Yonekyu Honten', addr:'〒111-0032 東京都台東区浅草2-17-10', tel:'+81338412702' },
   'Senso-ji':{ name:'浅草寺', en:'Senso-ji', addr:'〒111-0032 東京都台東区浅草2-3-1', tel:'' },
   'Meiji Jingu':{ name:'明治神宮', en:'Meiji Jingu', addr:'〒151-8557 東京都渋谷区代々木神園町1-1', tel:'' },
