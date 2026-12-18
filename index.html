@@ -330,6 +330,9 @@
 .dn-show-en{font-size:12px;color:#55607A;margin-top:4px;font-style:italic}
     .cta-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:11px 16px;border-radius:10px;font-size:13px;font-weight:600;background-color:#c8627c!important;color:#FFFFFF!important}
     .diet-person{padding:10px 0;border-bottom:1px solid #ECEEF4}
+    .chef-copy{display:block;width:100%;margin:14px 0 6px;padding:14px 16px;border:0;border-radius:12px;background-color:#06C755!important;color:#FFFFFF!important;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;-webkit-appearance:none}
+    .chef-copy.ok{background-color:#131E36!important;color:#FFFFFF!important}
+    .chef-copy-hint{font-size:12px;color:#55607A;text-align:center;margin-bottom:6px}
     .dt-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #ECEEF4}
     .dt-lbl{flex:0 0 78px;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#55607A;padding-top:5px}
     .dt-chip{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:999px;font-size:12.5px;line-height:1.35}
@@ -458,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v15</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v16</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -556,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v15',
+  version: 'v16',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -1596,9 +1599,40 @@ window.showChef=function(){
     });
     h+='<div class="dc-foot"><div class="dc-jp dc-thanks">どうぞよろしくお願いいたします。</div></div></div>';
   }
+  h+='<button type="button" id="chef-copy" class="chef-copy" onclick="copyChef()">📋 Copy text for LINE or WhatsApp</button>'
+    +'<div class="chef-copy-hint">Copies the Japanese text above, ready to paste into a message to the restaurant.</div>';
   document.getElementById('chef-body').innerHTML=h;
   document.getElementById('chef-modal').classList.add('active');
   document.body.style.overflow='hidden';
+};
+/* Plain-text version of the chef card, for LINE / WhatsApp */
+function chefText(){
+  var j=DIET&&DIET.ja; if(!j)return '';
+  var t=['【お客様の食事制限について】','Dietary requirements · '+CONFIG.guests.join(', '),''];
+  if(j.people){
+    j.people.forEach(function(p){
+      t.push('■ '+p.name[0]+'様（'+p.name[1]+'）');
+      if(p.cannot.length){t.push('以下は召し上がれません：');p.cannot.forEach(function(x){t.push('・'+x);});}
+      if(p.dislike.length){t.push('以下は苦手です（できれば別の食材でお願いいたします）：');p.dislike.forEach(function(x){t.push('・'+x);});}
+      p.notes.forEach(function(n){t.push(n);});
+      t.push('');
+    });
+  } else {
+    t.push('■ '+j.names.map(function(n){return n[0]+'様';}).join('・'));
+    t.push('全員、以下は召し上がれません：');j.cannot.forEach(function(x){t.push('・'+x);});
+    t.push('全員、以下は苦手です（できれば別の食材でお願いいたします）：');j.dislike.forEach(function(x){t.push('・'+x);});
+    j.notes.forEach(function(n){t.push(n);});t.push('');
+  }
+  t.push('どうぞよろしくお願いいたします。');
+  t.push('Happy Camper · '+CONFIG.contacts.tomoko.tel.replace(/^\+81(\d{2})(\d{4})(\d{4})$/,'0$1-$2-$3'));
+  return t.join('\n');
+}
+window.copyChef=function(){
+  var txt=chefText(); if(!txt)return;
+  var btn=document.getElementById('chef-copy');
+  var done=function(){if(btn){btn.textContent='✓ Copied · paste into LINE or WhatsApp';btn.classList.add('ok');setTimeout(function(){btn.textContent='📋 Copy text for LINE or WhatsApp';btn.classList.remove('ok');},2500);}else showToast('Copied');};
+  var fb=function(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';(document.getElementById('chef-body')||document.body).appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,txt.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.parentNode.removeChild(ta);if(ok)done();else showToast('Copy not available');};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,fb);}else fb();
 };
 window.closeChef=function(){
   document.getElementById('chef-modal').classList.remove('active');
