@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v17</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v18</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v17',
+  version: 'v18',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -658,8 +658,8 @@ var DAYS = [
 
   /* ── DAY 2 · Fri 18 Dec · Tokyo Cultural Experience (plan of 15 Dec 2026) ── */
   { date:'2026-12-18', dayNum:2, weekday:'Friday, 18 December', cities:['Tokyo'], hotel:'aman', people:['iko','baba'], occasion:null, feature:true,
-    headline:'Art, architecture, shopping and sushi',
-    notes:'A Tokyo cultural day: lacquerware and a garden at the Nezu Museum, a walk through Tokyo’s contrasting neighbourhoods, old Tokyo in Asakusa, and a sushi counter in Nihonbashi tonight. Please bring your passports for tax-free shopping. The day is flexible and can be adjusted as you go.',
+    headline:'Mori Art Museum, Omotesando and sushi',
+    notes:'As it happened: the Mori Art Museum in the morning, then vintage and Japanese designer shops around Omotesando, the spa at the Aman for Donny, and sushi in Nihonbashi tonight.',
     stops:[
       { time:'09:30', type:'hotel', badge:'Logistics', status:'logistics',
         title:'Iko-san meets you in the lobby', sub:'Aman Tokyo',
@@ -667,38 +667,25 @@ var DAYS = [
       { time:'10:00', type:'transport', badge:'Logistics', status:'logistics',
         title:'Depart Aman Tokyo', sub:'With Iko-san and your driver',
         notes:'Please remember your passports: shops need them for tax-free purchases.' },
-      { time:'10:30', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
-        title:'Nezu Museum', sub:'Carved lacquerware · the Japanese garden',
-        q:'Nezu Museum', addr:'6-5-1 Minami-Aoyama, Minato-ku, Tokyo 107-0062',
-        notes:'An exhibition of exquisite carved lacquerware, then a peaceful stroll through one of Tokyo’s most beautiful Japanese gardens: ponds, teahouses and stone lanterns under the trees, with Kengo Kuma’s building behind you.',
-        links:[['View the exhibition','https://www.nezu-muse.or.jp/en/exhibitions/view-122.html'],['The garden','https://www.nezu-muse.or.jp/en/visit/garden/']] },
-      { time:'12:00', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Omotesando → Harajuku → Meiji Jingu → Shibuya', sub:'A walk through Tokyo’s contrasting neighbourhoods',
-        q:'Meiji Jingu', addr:'1-1 Yoyogi Kamizonocho, Shibuya-ku, Tokyo 151-8557',
-        notes:'Omotesando for contemporary architecture, luxury boutiques and its tree-lined avenue; Harajuku for creative fashion, independent boutiques and colourful pop culture; the forest calm of Meiji Jingu, the shrine at the heart of the city; and the energy of the Shibuya Crossing. Lunch along the way, wherever appeals. Meiji Jingu closes at 16:10 in December.',
-        opts:[['Omotesando','Architecture, boutiques, the zelkova avenue','Omotesando Hills'],
-              ['Harajuku · Takeshita Street','Creative fashion and pop culture','Takeshita Street'],
-              ['Meiji Jingu','Closes 16:10 in December','Meiji Jingu'],
-              ['Shibuya Crossing','Tokyo’s iconic scramble','Shibuya Scramble Crossing']],
-        links:[['Omotesando','https://www.gotokyo.org/en/destinations/western-tokyo/aoyama-and-omotesando/index.html'],['Harajuku','https://www.gotokyo.org/en/destinations/western-tokyo/harajuku/index.html'],['Meiji Jingu','https://www.meijijingu.or.jp/en/'],['Shibuya Crossing','https://www.gotokyo.org/en/spot/78/index.html']] },
-      { time:'13:00', type:'restaurant', badge:'Walk-in', status:'walk-in',
-        title:'Lunch along the walk', sub:'Chosen on the day with Iko-san',
-        notes:'No reservation: Iko-san will suggest something easy and good on the way.' },
-      { time:'15:45', type:'activity', badge:'Optional', status:'suggested',
-        title:'Kappabashi Kitchenware Town', sub:'Optional · shops close around 17:00',
-        q:'Kappabashi Kitchen Supply Town', addr:'3-18-2 Matsugaya, Taito-ku, Tokyo 110-0036',
-        notes:'Where professional chefs shop: Japanese kitchen knives, handcrafted ceramics, traditional cookware and unique kitchen accessories. Open on weekdays, so Friday is the day.',
-        links:[['Kappabashi & photos','https://www.gotokyo.org/en/spot/59/index.html']] },
-      { time:'16:45', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Asakusa cultural walk', sub:'Kaminarimon · Nakamise · Sensō-ji · the backstreets',
-        q:'Senso-ji', addr:'2-3-1 Asakusa, Taito-ku, Tokyo 111-0032',
-        notes:'Old Tokyo: the great red lantern of the Kaminarimon Gate, the traditional shops of Nakamise, Sensō-ji, Tokyo’s oldest temple, and the charming backstreets around it. The main hall closes at 17:00, but the grounds stay open and are beautiful lit up after dark.',
-        links:[['Asakusa & photos','https://www.gotokyo.org/en/story/walks-and-tours/asakusa/']] },
+      { time:'10:00', type:'activity', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'Mori Art Museum', sub:'Roppongi Hills Mori Tower, 53F',
+        q:'Mori Art Museum', addr:'Roppongi Hills Mori Tower 53F, 6-10-1 Roppongi, Minato-ku, Tokyo 106-6150',
+        notes:'The day began with contemporary art on the 53rd floor, with Tokyo spread out below.' },
+      { time:'Late morning', type:'activity', badge:'Confirmed', status:'confirmed',
+        title:'Omotesando · vintage & Japanese designers', sub:'Shopping with Iko-san',
+        q:'Omotesando Hills', addr:'4-12-10 Jingumae, Shibuya-ku, Tokyo 150-0001',
+        notes:'An unhurried wander through Omotesando’s vintage shops and Japanese designer boutiques, with a brief look in at a micro-pig café on the way. Passports for tax-free shopping.' },
+      { time:'Midday', type:'restaurant', badge:'Walk-in', status:'walk-in',
+        title:'Lunch in Omotesando', sub:'Chosen on the day with Iko-san' },
+      { time:'16:30', type:'activity', badge:'Confirmed', status:'confirmed',
+        title:'Spa at the Aman · Donny', sub:'Aman Tokyo',
+        q:'Aman Tokyo', addr:'The Otemachi Tower, 1-5-6 Otemachi, Chiyoda-ku, Tokyo 100-0004',
+        notes:'A treatment at the Aman spa for Donny, then time to rest and change before dinner.' },
       { time:'20:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Sushi Sumito', sub:'Dinner · Sushi omakase · Nihonbashi Hakozakicho',
         facts:['Sushi omakase','3 covers','20:30'],
         q:'Sushi Hakozakicho Sumito', addr:'Watakiku Daisan Bldg B1F, 27-2 Nihonbashi Hakozakicho, Chuo-ku, Tokyo 103-0015',
-        notes:'An intimate basement counter in a quiet, decidedly non-touristy corner of Nihonbashi, about ten minutes from the Aman, so there is time to rest and change after Asakusa. Chef Sumito Kurokawa is warm and unhurried, the shari carries a clear vinegar note in the Edomae style, and the sake list is worth exploring. This is the kind of counter people are glad to have found before everyone else does. Your dietary notes have been shared with the chef.',
+        notes:'An intimate basement counter in a quiet, decidedly non-touristy corner of Nihonbashi, about ten minutes from the Aman, so there is time to rest and change after Asakusa. Chef Sumito Kurokawa is warm and unhurried, the shari carries a clear vinegar note in the Edomae style, and the sake list is worth exploring. This is the kind of counter people are glad to have found before everyone else does. Your dietary notes have been shared, and the chef, who could not have been kinder about it, is preparing the sushi rice with gluten-free soy sauce for London.',
         alert:FRAGRANCE }
     ] },
 
@@ -1180,7 +1167,7 @@ function renderDiet(){
 var WISHLIST = {
   fromList:[
     ['AMORE Vintage · Paradise Vintage','Vintage Hermès & Chanel · Day 3'],
-    ['Nezu Museum','Day 2'],
+    ['Nezu Museum','Not yet placed'],
     ['Edenworks · Hakuhodo · ARTS&SCIENCE','Day 3'],
     ['The Note Bar · Ann Fragrance','Day 3'],
     ['SAVOY','Pizza lunch · Day 3'],
@@ -1198,7 +1185,7 @@ var WISHLIST = {
     ['Higashiyama · Ninenzaka & Sannenzaka','Day 9'],
     ['Fushimi Inari','Day 10'],
     ['Mariko Mori','Day 10'],
-    ['Kappabashi','Day 2 (optional)'],
+    ['Kappabashi','Not yet placed'],
     ['SyuRo · Kakimori','Day 11'],
     ['Ginza · Itoya · tsuboyaki-imo','Day 11'],
     ['Private driver & guide','Every day']
