@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v19</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v20</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v19',
+  version: 'v20',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -744,28 +744,26 @@ var DAYS = [
         alert:NOSCENT }
     ] },
 
-  /* ── DAY 4 · Sun 20 Dec · Ninomaru, Lambert, Joni Waka ── */
+  /* ── DAY 4 · Sun 20 Dec · Omotesando, Grand Hyatt, Joni Waka (Iko agenda 19 Dec) ── */
   { date:'2026-12-20', dayNum:4, weekday:'Sunday, 20 December', cities:['Tokyo'], hotel:'aman', people:['iko','joni','baba'], occasion:'Art day', feature:true,
-    headline:'Inside Tokyo’s art world with Joni Waka',
-    notes:'A castle garden and matcha in the morning; then Joni Waka takes you inside Tokyo’s art world. The priority of the day is a private artist’s studio.',
+    headline:'Omotesando, then Tokyo’s art world with Joni Waka',
+    notes:'A morning of shopping in Omotesando for London and Daisy with Iko-san, then everyone meets Joni Waka at the Grand Hyatt Tokyo at 13:00 for the art afternoon. Donny joins the shopping or goes straight to the Grand Hyatt, as he prefers. The day is flexible and we will play it by ear.',
     stops:[
-      { time:'09:30', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Ninomaru Garden', sub:'Imperial Palace East Gardens · five minutes from the Aman',
-        q:'Ninomaru Garden', addr:'1-1 Chiyoda, Chiyoda-ku, Tokyo 100-0001',
-        notes:'Ponds, pines and winter camellias on the grounds of Edo Castle, laid out after a plan by the 17th-century tea master Kobori Enshu, with the stone walls of the old keep above. Free, and quiet on a Sunday morning.' },
-      { time:'10:45', type:'restaurant', badge:'Suggestion', status:'suggested', featured:true,
-        title:'LAMBERT', sub:'Matcha café · Shinjuku',
-        facts:['Matcha','3 covers','10:45'],
-        q:'LAMBERT', addr:'3-22-15 Hyakunincho, Shinjuku-ku, Tokyo 169-0073',
-        notes:'From your list: a matcha café and gallery in a restored 70-year-old wooden house, with tatami, a garden and a koi pond, tucked into a residential street. The matcha is excellent, served pure or as a latte, and the seats inside are very few, so we reserve them for you.' },
-      { time:'12:30', type:'restaurant', badge:'Suggestion', status:'suggested',
-        title:'Lunch with Joni Waka', sub:'Chosen by Joni around the day',
-        notes:'Joni Waka picks the place, close to where the afternoon begins.' },
-      { time:'14:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
+      { time:'09:45', type:'hotel', badge:'Logistics', status:'logistics',
+        title:'Iko-san meets London & Daisy', sub:'Aman Tokyo lobby' },
+      { time:'10:00', type:'activity', badge:'Suggestion', status:'suggested',
+        title:'Omotesando shopping', sub:'London & Daisy with Iko-san · Donny to be confirmed',
+        q:'Omotesando Hills', addr:'4-12-10 Jingumae, Shibuya-ku, Tokyo 150-0001',
+        notes:'A morning around Omotesando’s boutiques with Iko-san. Donny may join, or meet everyone at the Grand Hyatt at 13:00: to be confirmed. Passports for tax-free shopping.' },
+      { time:'13:00', type:'hotel', badge:'Logistics', status:'logistics',
+        title:'Grand Hyatt Tokyo · meet Joni Waka', sub:'Roppongi Hills · drop-off',
+        q:'Grand Hyatt Tokyo', addr:'6-10-3 Roppongi, Minato-ku, Tokyo 106-0032',
+        notes:'Everyone meets Joni Waka here for the afternoon. Two cars are available for the art afternoon, so the group can split if that suits: Iko-san stays with London and Daisy, and the driver can join Donny after dropping them off.' },
+      { time:'Afternoon', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
         title:'A private studio visit', sub:'With Joni Waka · the priority of the day',
         facts:['Contemporary art','Private','With the artist'],
         notes:'Joni introduces you to a Japanese contemporary artist in their studio: see the work where it is made and talk with the artist. Joni is choosing the artist around your collection, subject to availability, and we confirm the name in writing.' },
-      { time:'16:00', type:'activity', badge:'Suggestion', status:'suggested',
+      { time:'Later', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Joni’s Tokyo · Nakameguro & Daikanyama', sub:'A private collection or gallery, then the shops',
         q:'Tsutaya Books Daikanyama', addr:'Daikanyama T-Site, 17-5 Sarugakucho, Shibuya-ku, Tokyo 150-0033',
         notes:'A private collection or a gallery opened for you, shaped by Joni on the day, ending in Nakameguro and Daikanyama with the places from your list.',
@@ -1057,6 +1055,7 @@ var PLACE_IDS = {
   'Gyunabe Yonekyu':'ChIJO1X9reqOGGARjDtJYItFJTY',
   'Sushi Hakozakicho Sumito':'ChIJ6yDKuqSJGGARmzeyDHRbf1k',
   'HIVE PRELOVED':'ChIJa4N5YTqxZYcRTRbjAzgaVIE',
+  'Grand Hyatt Tokyo':'ChIJSUuI2buJGGARsWTQED5lKJU',
   'Chanel Ginza':'ChIJDxzYF-SLGGARfBgku0Q0luk',
   'Hakuhodo Nihonbashi':'ChIJ7UcK7FeJGGARRuhgvbqTG4s',
   'Akihabara Radio Kaikan':'ChIJ__-AdayOGGAR6EGPwvcpzTA',
@@ -1074,6 +1073,7 @@ var PLACE_IDS = {
    Keyed by q. A stop or hotel shows 🚕 Taxi only when it has an entry here.
 ═══════════════════════════════════════════════════════ */
 var JA_DIR = {
+  'Grand Hyatt Tokyo':{ name:'グランド ハイアット 東京', en:'Grand Hyatt Tokyo', addr:'〒106-0032 東京都港区六本木6-10-3', tel:'+81343331234' },
   'HIVE PRELOVED':{ name:'HIVE PRELOVED', en:'HIVE (vintage)', addr:'〒153-0042 東京都目黒区青葉台3-19-9 第2久保ビル 1F', tel:'+81344004729' },
   'Chanel Ginza':{ name:'シャネル 銀座', en:'Chanel Ginza', addr:'〒104-0061 東京都中央区銀座3-5-3', tel:'' },
   'Sushi Hakozakicho Sumito':{ name:'鮨 箱崎町 Sumito', en:'Sushi Sumito', addr:'〒103-0015 東京都中央区日本橋箱崎町27-2 渡菊第三ビル B1F', tel:'+81335272220' },
@@ -1195,9 +1195,9 @@ var WISHLIST = {
     ['The Note Bar · Ann Fragrance','Day 3'],
     ['SAVOY','Pizza lunch · Day 3'],
     ['Juttoku','Incense · not yet placed'],
-    ['Lambert','Matcha · Day 4'],
+    ['Lambert','Matcha · not yet placed'],
     ['JANTIQUES · Daikanyama T-Site · Liberta Perfume','Day 4'],
-    ['Ninomaru Garden, Tokyo & Kyoto','Days 4 & 8'],
+    ['Ninomaru Garden, Kyoto','Day 8'],
     ['A fish market','Toyosu with Tomoko-san · Day 5'],
     ['Espacio spa','Day 5'],
     ['Ikebana with a floral artist','Day 7'],
