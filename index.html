@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v22</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v23</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v22',
+  version: 'v23',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -796,39 +796,42 @@ var DAYS = [
   /* ── DAY 5 · Mon 21 Dec · Toyosu, drive to Hakone ── */
   { date:'2026-12-21', dayNum:5, weekday:'Monday, 21 December', cities:['Tokyo','Hakone'], hotel:'espacio', people:['iko','tomoko','hishikawa'], occasion:null, feature:true,
     headline:'Toyosu in the morning, then the road to Hakone',
-    notes:'The fish market with Tomoko-san and a sushi breakfast, back to the Aman to pack, then an unhurried drive into the mountains with Iko-san, the spa and a kaiseki dinner. Your large luggage is forwarded to Espacio.',
+    notes:'The fish market first thing, back to the Aman to check out, then the drive to Hakone with Hishikawa-san and a relaxed afternoon at Espacio, with snow already on the ground. Spa treatments, then dinner in your rooms. Your large suitcases go straight to Kyoto.',
     stops:[
-      { time:'07:30', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
-        title:'Toyosu fish market, with Tomoko-san', sub:'Intermediate wholesale market · sushi breakfast',
-        facts:['Leave the Aman 07:30','With Tomoko-san','Sushi breakfast'],
+      { time:'07:30', type:'transport', badge:'Confirmed', status:'confirmed',
+        title:'Leave the Aman for Toyosu', sub:'Arrive at the market about 07:50',
+        notes:'Wear warm layers and flat, closed shoes that can get wet; the market floors are hosed down constantly.' },
+      { time:'07:50', type:'activity', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'Toyosu fish and vegetable market', sub:'Until about 08:50',
+        facts:['07:50 – 08:50','Fish & vegetables','Warm, flat shoes'],
         q:'Toyosu Fisheries Intermediate Wholesale Market', addr:'6-5-1 Toyosu, Koto-ku, Tokyo 135-0061',
-        notes:'Tomoko-san, Happy Camper’s founder, takes you into the nakaoroshi, the intermediate wholesale market where Tokyo’s top chefs buy their fish each morning, then a sushi breakfast. Wear warm layers and flat, closed shoes that can get wet; floors are hosed down constantly.' },
-      { time:'10:15', type:'hotel', badge:'At leisure', status:'pending',
-        title:'Back at the Aman', sub:'Pack and check out',
+        notes:'The market that feeds Tokyo’s kitchens: the nakaoroshi, where the city’s top chefs buy their fish each morning, and the vegetable hall next door. Come early, before the morning trade winds down.' },
+      { time:'08:50', type:'restaurant', badge:'Optional', status:'walk-in',
+        title:'Breakfast at Toritoh', sub:'Casual market counter · poultry specialist since 1907',
+        q:'Toritoh Toyosu', addr:'Fisheries Intermediate Wholesale Market Building 3F, 6-5-1 Toyosu, Koto-ku, Tokyo 135-0061',
+        notes:'A break from the sea of sushi counters: Toritoh is run by a poultry wholesaler founded in 1907, and its oyakodon, chicken and egg over rice, is the one Tokyo chefs queue for. Quick, simple and very good. If you would rather keep the appetite for later, skip it.' },
+      { time:'09:30', type:'hotel', badge:'At leisure', status:'pending',
+        title:'Back at the Aman', sub:'Pack for Hakone',
         q:'Aman Tokyo', addr:HOTELS.aman.addr,
-        notes:'Time to pack before the drive. Your large luggage is forwarded to Espacio; keep an overnight bag with you.' },
-      { time:'11:30', type:'transport', badge:'Suggestion', status:'suggested',
-        title:'To Hakone', sub:'By car with Iko-san · or by train, to be confirmed',
-        notes:'About two hours by car, with views of Mount Fuji if the sky is clear. Snow is forecast overnight on the 20th, so we may take the train instead, with reserved seats, to avoid delays on the roads. We will confirm.' },
-      { time:'Afternoon', type:'activity', badge:'Optional', status:'suggested',
-        title:'Lake Ashi & Hakone Shrine', sub:'If time and the weather allow',
-        q:'Hakone Shrine', addr:'80-1 Motohakone, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0522',
-        notes:'Fuji across the lake, and the shrine’s red torii standing in the water. If Fuji is hiding, the Hakone Open-Air Museum, with its Picasso pavilion and sculptures in the hills, is a fine alternative.',
-        opts:[['Hakone Shrine','The torii in the lake','Hakone Shrine'],
-              ['Lake Ashi','Fuji views on a clear day','Lake Ashi'],
-              ['Hakone Open-Air Museum','If Fuji is hidden','The Hakone Open-Air Museum']] },
-      { time:'16:00', type:'hotel', badge:'Self-booked', status:'self-booked',
-        title:'Espacio Hakone', sub:'Miyanoshita · two nights',
+        notes:'Pack an overnight bag for Hakone. Your large suitcases go straight to Kyoto, so keep with you what you need for two nights.' },
+      { time:'12:00', type:'hotel', badge:'Confirmed', status:'confirmed',
+        title:'Check out of the Aman', sub:'Large suitcases to the bell desk, for Kyoto',
+        q:'Aman Tokyo', addr:HOTELS.aman.addr,
+        notes:'Leave your large suitcases with the bell desk; they are delivered to Six Senses Kyoto and the shipping labels are already prepared. Shopping bags: anything you are taking straight home to the U.S. can stay at the Aman as it is, even in the original paper bags, with no need to pack it. The hotel returns it all to your room when you come back on 26 December.' },
+      { time:'12:20', type:'transport', badge:'Confirmed', status:'confirmed',
+        title:'Drive to Hakone', sub:'By car with Hishikawa-san · Alphard',
+        notes:'About two hours by car, with views of Mount Fuji if the sky is clear. Your driver for the next three days is Hishikawa-san (080 8743 5245, Alphard 葛飾310あ3907). Bring your small bags in the car; pick up snacks and drinks at the Aman before you leave if you like.' },
+      { time:'15:00', type:'hotel', badge:'Self-booked', status:'self-booked',
+        title:'Check in at Espacio', sub:'Miyanoshita · two nights · a relaxed afternoon',
         q:HOTELS.espacio.q, addr:HOTELS.espacio.addr,
-        notes:'Only nine villas at the bottom of the Hayakawa valley in Dogashima, one of Hakone’s seven historic hot springs, reached by the hotel’s own little funicular down the gorge. Rooms look over the river and the waterfall, each with its own onsen. Booked through FF Global Group.' },
-      { time:'16:30', type:'activity', badge:'Suggestion', status:'suggested',
+        notes:'Only nine villas at the bottom of the Hayakawa valley in Dogashima, one of Hakone’s seven historic hot springs, reached by the hotel’s own little funicular down the gorge. Rooms look over the river and the waterfall, each with its own onsen. With snow already on the ground in parts of Hakone, the afternoon is yours at the resort. Booked through FF Global Group.' },
+      { time:'16:30', type:'activity', badge:'Confirmed', status:'confirmed',
         title:'Spa treatments at Espacio', sub:'Donny 16:30 · London & Daisy 18:30',
         notes:'The spa has a single treatment room, so the times are staggered. Reserved by us, charged by the hotel.' },
-      { time:'20:00', type:'restaurant', badge:'Self-booked', status:'self-booked', featured:true,
-        title:'Kaiseki at Espacio', sub:'Dinner · Kaiseki · at the hotel',
-        facts:['Kaiseki','3 covers','20:00'],
+      { time:'20:00', type:'restaurant', badge:'Self-booked', status:'self-booked',
+        title:'In-room dinner', sub:'Dinner at Espacio, in your rooms',
         q:HOTELS.espacio.q, addr:HOTELS.espacio.addr,
-        notes:'The hotel’s kaiseki: a seasonal progression of small courses built on mountain and Sagami Bay produce, served in the calm of the valley. Your dietary preferences are shared with the kitchen in advance.' }
+        notes:'A quiet first night in the mountains: dinner served in your rooms, warm and cosy inside while it is cold in the valley. Your dietary preferences are shared with the kitchen in advance.' }
     ] },
 
   /* ── DAY 6 · Tue 22 Dec · Pola, Lalique, Orient Express, THE HIRAMATSU ── */
@@ -1043,6 +1046,7 @@ var PLACE_IDS = {
   'Tsutaya Books Daikanyama':'ChIJgfjQvk-LGGARqVwq1_ra-dY',
   'Liberta Perfume Naka-Meguro':'ChIJXb9_nNSLGGARvCQeWzKirBI',
   'Toyosu Fisheries Intermediate Wholesale Market':'ChIJlVzTQeCJGGARBJBnw8Oku6M',
+  'Toritoh Toyosu':'ChIJx_PB2fuJGGARrvmS_tnN9Wc',
   'Hakone Shrine':'ChIJtcIqzYuYGWARmuDHR2ij5Ko',
   'Lake Ashi':'ChIJoT-oK-mYGWARy-ItUPA6ekk',
   'The Hakone Open-Air Museum':'ChIJMfOWowSiGWARX2wK6ac5jlg',
@@ -1892,7 +1896,7 @@ function renderUtilities(){
     +'<div class="section-label"><span class="sec-num">3</span>Getting Around</div>'
     +'<div class="util-card"><ul class="info-list">'
     +'<li><span class="info-emoji">🚘</span><div class="info-text"><strong>Your driver, every day</strong>A private car and driver is with you every day: a dedicated vehicle in Tokyo and Hakone, a local one in Kyoto, and every airport and station transfer.</div></li>'
-    +'<li><span class="info-emoji">🧳</span><div class="info-text"><strong>Luggage travels separately</strong>We forward your large cases from hotel to hotel: Aman to Espacio, Espacio to Six Senses, Six Senses to Bulgari. Keep an overnight bag with you on moving days, as cases arrive the next day.</div></li>'
+    +'<li><span class="info-emoji">🧳</span><div class="info-text"><strong>Luggage travels separately</strong>We forward your large cases from hotel to hotel: Aman straight to Six Senses Kyoto (Hakone is two nights from an overnight bag), then Six Senses to Bulgari. Keep an overnight bag with you on moving days, as cases arrive the next day.</div></li>'
     +'<li><span class="info-emoji">🚄</span><div class="info-text"><strong>Shinkansen</strong>Green Car tickets are arranged for you and Iko-san. Mount Fuji is on the right heading west from Odawara (D seats), and on the left heading east from Kyoto (A seats).</div></li>'
     +'<li><span class="info-emoji">🚕</span><div class="info-text"><strong>Show the driver</strong>The <strong>Taxi</strong> button on stops and hotels opens a full-screen card in Japanese: the name, the address and a line asking to be taken there. Hand your phone to the driver.</div></li>'
     +'<li><span class="info-emoji">🚖</span><div class="info-text"><strong>Taxis</strong>The rear door opens and closes by itself; stand clear. Cards are widely accepted; tipping is not. The GO app works well in Tokyo and Kyoto, and your hotel will always call a car for you.</div></li>'
