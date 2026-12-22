@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v23</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v24</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v23',
+  version: 'v24',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -858,18 +858,18 @@ var DAYS = [
         facts:['Private','Tea & dessert','Three guests'],
         q:'Lalique Museum, Hakone', addr:'186-1 Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
         notes:'The museum’s 1929 Orient Express Pullman carriage, lined with more than 150 glass panels by Lalique, reserved for the three of you alone, with tea and dessert on board. Then back to Espacio for the onsen.' },
-      { time:'19:30', type:'restaurant', badge:'Requested', status:'requested', featured:true,
+      { time:'19:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
         title:'THE HIRAMATSU, Sengokuhara', sub:'Dinner · Italian tasting menu · Sengokuhara',
         facts:['Italian tasting menu','3 covers','19:30'],
         q:'THE HIRAMATSU HOTELS & RESORTS SENGOKUHARA', addr:'1245-337 Sengokuhara, Hakone-machi, Ashigarashimo-gun, Kanagawa 250-0631',
-        notes:'Hiramatsu made its name with French and Italian cooking of real seriousness, and its Hakone hotel is a quiet showcase for it: an Italian tasting menu built on local ingredients, with bread people talk about long after. After the main course, a look at the hotel’s paintings, with works by Chagall and Feininger, then dessert upstairs. We hold this table for you.',
+        notes:'Hiramatsu made its name with French and Italian cooking of real seriousness, and its Hakone hotel is a quiet showcase for it: an Italian tasting menu built on local ingredients, with bread people talk about long after. After the main course, a look at the hotel’s paintings, with works by Chagall and Feininger, then dessert upstairs. Your table is confirmed, in the main dining room.',
         alert:NOSCENT }
     ] },
 
   /* ── DAY 7 · Wed 23 Dec · Shinkansen, ikebana, teamLab ── */
   { date:'2026-12-23', dayNum:7, weekday:'Wednesday, 23 December', cities:['Hakone','Kyoto'], hotel:'sixsenses', people:['iko','hishikawa'], occasion:null, feature:true,
-    headline:'Bullet train to Kyoto, ikebana and ramen',
-    notes:'The Shinkansen to Kyoto, ikebana with a floral artist, then Japan’s largest teamLab or a quiet evening, and an easy ramen dinner. Your luggage travels separately to Six Senses.',
+    headline:'Bullet train to Kyoto, ikebana and The Sodoh',
+    notes:'The Shinkansen to Kyoto, ikebana with a floral artist, then Japan’s largest teamLab or a quiet hour, and dinner at The Sodoh in Higashiyama. Your luggage travels separately to Six Senses.',
     stops:[
       { time:'10:00', type:'transport', badge:'Suggestion', status:'suggested',
         title:'Depart Espacio', sub:'About 40 minutes to Odawara Station',
@@ -893,15 +893,17 @@ var DAYS = [
         title:'Six Senses Kyoto', sub:'Higashiyama · three nights',
         q:'Six Senses Kyoto', addr:HOTELS.sixsenses.addr,
         notes:'Calm and wellness-minded, beside the Toyokuni shrine and walking distance from Sanjusangen-do, Kiyomizu and the lanes of Higashiyama. The spa, with its baths and saunas, is one of the best in Kyoto. Booked through FF Global Group.' },
-      { time:'20:00', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
-        title:'A ramen dinner', sub:'Ramen · casual · 3 covers',
-        notes:'Our suggestion for an easy evening after the journey. We share the name once it is secured.' }
+      { time:'Evening', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'The Sodoh Higashiyama', sub:'Dinner · Higashiyama, below the Yasaka Pagoda',
+        facts:['3 covers','Higashiyama','Garden setting'],
+        q:'THE SODOH HIGASHIYAMA KYOTO', addr:'366 Yasaka Kamimachi, Higashiyama-ku, Kyoto 605-0827',
+        notes:'Your first dinner in Kyoto, a few minutes from Six Senses: the 1929 house and atelier of the painter Takeuchi Seihō, set in a garden at the foot of the Yasaka Pagoda. The house is the reason to come, with its old rooms and the lit garden after dark, and the kitchen matches it with seasonal Kyoto produce and very good wagyu. An easy, beautiful first evening after the journey.' }
     ] },
 
   /* ── DAY 8 · Thu 24 Dec · Christmas Eve ── */
   { date:'2026-12-24', dayNum:8, weekday:'Thursday, 24 December', cities:['Kyoto'], hotel:'sixsenses', people:['iko'], occasion:'Christmas Eve', feature:true,
     headline:'Shoguns, a sword master and a potter',
-    notes:'The shogun’s palace and its garden, a private lesson with a sword master, a hands-on hour with a potter in Kiyomizu, and Christmas Eve at one of Kyoto’s great counters.',
+    notes:'The shogun’s palace and its garden, a private lesson with a sword master, a hands-on hour with a potter in Kiyomizu, and an obanzai dinner in Gion for Christmas Eve.',
     stops:[
       { time:'09:30', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Nijo Castle · Ninomaru Palace & Garden', sub:'From your list',
@@ -917,10 +919,9 @@ var DAYS = [
         title:'Ceramics with a potter · Kiyomizu', sub:'Private, hands-on · about 1.5 hours',
         facts:['Kiyomizu-yaki','Private','Finished & shipped'],
         notes:'The lanes below Kiyomizu-dera have fired Kyoto’s Kiyomizu-yaki for four centuries. Shape a piece of your own with a potter, about 20 minutes on foot from Six Senses; it is finished, fired and shipped to you. The potter’s fee is invoiced separately. Back at Six Senses around 17:45 to dress for dinner.' },
-      { time:'18:30', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
-        title:'A kappo counter for Christmas Eve', sub:'Kappo counter · 3 covers · all guests start together',
-        notes:'Our suggestion for Christmas Eve: one of Kyoto’s great kappo counters, where the team cooks in front of you and everyone starts together at 18:30. We share the name once it is secured.',
-        alert:FRAGRANCE }
+      { time:'Evening', type:'restaurant', badge:'Confirmed', status:'confirmed',
+        title:'Obanzai dinner in Gion', sub:'Christmas Eve · Kyoto home cooking · 3 covers',
+        notes:'Christmas Eve the Kyoto way: obanzai, the city’s home cooking, a spread of small seasonal dishes of simmered vegetables, tofu, yuba and fish, built on dashi and made the way Kyoto families have cooked for generations. Gentle, warm and very Kyoto, in the lanes of Gion.' }
     ] },
 
   /* ── DAY 9 · Fri 25 Dec · Christmas Day ── */
@@ -1047,6 +1048,7 @@ var PLACE_IDS = {
   'Liberta Perfume Naka-Meguro':'ChIJXb9_nNSLGGARvCQeWzKirBI',
   'Toyosu Fisheries Intermediate Wholesale Market':'ChIJlVzTQeCJGGARBJBnw8Oku6M',
   'Toritoh Toyosu':'ChIJx_PB2fuJGGARrvmS_tnN9Wc',
+  'THE SODOH HIGASHIYAMA KYOTO':'ChIJdeIDXMUIAWARR5_dz5gha20',
   'Hakone Shrine':'ChIJtcIqzYuYGWARmuDHR2ij5Ko',
   'Lake Ashi':'ChIJoT-oK-mYGWARy-ItUPA6ekk',
   'The Hakone Open-Air Museum':'ChIJMfOWowSiGWARX2wK6ac5jlg',
