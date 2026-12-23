@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v24</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v25</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v24',
+  version: 'v25',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -868,36 +868,49 @@ var DAYS = [
 
   /* ── DAY 7 · Wed 23 Dec · Shinkansen, ikebana, teamLab ── */
   { date:'2026-12-23', dayNum:7, weekday:'Wednesday, 23 December', cities:['Hakone','Kyoto'], hotel:'sixsenses', people:['iko','hishikawa'], occasion:null, feature:true,
-    headline:'Bullet train to Kyoto, ikebana and The Sodoh',
-    notes:'The Shinkansen to Kyoto, ikebana with a floral artist, then Japan’s largest teamLab or a quiet hour, and dinner at The Sodoh in Higashiyama. Your luggage travels separately to Six Senses.',
+    headline:'Hakone to Kyoto, shopping and a lovely evening',
+    notes:'By car to Mishima and the bullet train to Kyoto, then straight into the shops: A.PRESSE and KAPITAL, check-in at Six Senses, Buly for the girls while Papa relaxes, and dinner at KURO in the old house of The Sodoh. Your luggage is already on its way to Six Senses.',
     stops:[
-      { time:'10:00', type:'transport', badge:'Suggestion', status:'suggested',
-        title:'Depart Espacio', sub:'About 40 minutes to Odawara Station',
-        q:'Odawara Station', addr:'1-1-1 Shiroyama, Odawara, Kanagawa 250-0045' },
-      { time:'11:00', type:'transport', badge:'Suggestion', status:'suggested',
-        title:'Shinkansen to Kyoto', sub:'Green Car · about 2 hours · with Iko-san',
-        q:'Odawara Station', addr:'1-1-1 Shiroyama, Odawara, Kanagawa 250-0045',
-        notes:'First-class Green Car seats for the four of you. Mount Fuji appears on the right-hand side soon after Odawara: the D seats are at that window. Your Kyoto driver meets you on the platform side of the ticket gates.' },
-      { time:'13:15', type:'restaurant', badge:'Walk-in', status:'walk-in',
-        title:'Lunch near Kyoto Station', sub:'Chosen on the day with Iko-san',
-        notes:'Something quick and good before the afternoon.' },
-      { time:'14:30', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
-        title:'Ikebana with a floral artist', sub:'Private session · about 1.5 hours',
-        facts:['Ikebana','Private','Your own arrangement'],
-        notes:'A private session bringing together traditional ikebana and the work of a contemporary floral artist: the ideas behind it, then an arrangement of your own with seasonal branches and flowers. The floral artist’s fee is invoiced separately; the studio follows with the confirmation.' },
-      { time:'16:30', type:'activity', badge:'Optional', status:'suggested',
-        title:'teamLab Biovortex Kyoto', sub:'Near Kyoto Station · open until 21:00',
-        q:'teamLab Biovortex Kyoto', addr:'21-5 Higashikujo Higashiiwamotocho, Minami-ku, Kyoto 601-8006',
-        notes:'From your list: teamLab’s largest museum in Japan, a sequence of rooms of light, water and moving images that respond to you. Allow at least two hours. Or straight to Six Senses for a quiet evening.' },
-      { time:'18:30', type:'hotel', badge:'Self-booked', status:'self-booked',
-        title:'Six Senses Kyoto', sub:'Higashiyama · three nights',
+      { time:'11:15', type:'transport', badge:'Confirmed', status:'confirmed',
+        title:'Arrive at Mishima Station', sub:'By car from Espacio with Hishikawa-san',
+        q:'Mishima Station', addr:'16-1 Ichibancho, Mishima, Shizuoka 411-0036',
+        notes:'Your last drive with Hishikawa-san. The station is small and easy; there is a shop on the platform for snacks and drinks for the train.' },
+      { time:'11:47', type:'transport', badge:'Confirmed', status:'confirmed',
+        title:'Bullet train to Kyoto', sub:'Mishima → Kyoto · 1 hr 50 min',
+        q:'Mishima Station', addr:'16-1 Ichibancho, Mishima, Shizuoka 411-0036',
+        notes:'Mount Fuji appears on the right-hand side soon after Mishima if the sky is clear.' },
+      { time:'13:37', type:'transport', badge:'Confirmed', status:'confirmed',
+        title:'Arrive in Kyoto · meet your driver', sub:'Straight to A.PRESSE · 20 min by car',
+        q:'Kyoto Station', addr:'Higashishiokoji Kamadonocho, Shimogyo-ku, Kyoto 600-8216',
+        notes:'Your Kyoto driver meets you at the station and stays with you for the afternoon and the evening.' },
+      { time:'14:00', type:'activity', badge:'Shopping', status:'suggested', featured:true,
+        title:'A.PRESSE KYOTO', sub:'Menswear in an old Kyoto house · closes 18:00',
+        q:'A.PRESSE KYOTO', addr:'352 Oicho, Nakagyo-ku, Kyoto 604-0972',
+        notes:'A.PRESSE, the Tokyo label that remakes classic American and European menswear with Japanese precision, in a traditional machiya: part of the collection is in a tatami room, so shoes come off, and there is an old wood-fired hearth and a small garden. It is dark and cool inside, so keep a layer on. The shop usually closes on Wednesdays; we are confirming today’s opening, and if it is closed your driver goes straight on to KAPITAL.' },
+      { time:'Next', type:'activity', badge:'Shopping', status:'suggested',
+        title:'KAPITAL Kyoto', sub:'10 min by car · open until 20:00',
+        q:'KAPITAL Kyoto', addr:'352 Iseyacho, Nakagyo-ku, Kyoto 604-8066',
+        notes:'The Okayama denim house: indigo, boro patchwork and hand-finished pieces, with staff who will happily hem jeans for you while you wait.' },
+      { time:'Check-in', type:'hotel', badge:'Self-booked', status:'self-booked',
+        title:'Six Senses Kyoto', sub:'Higashiyama · three nights · 20 min by car',
         q:'Six Senses Kyoto', addr:HOTELS.sixsenses.addr,
         notes:'Calm and wellness-minded, beside the Toyokuni shrine and walking distance from Sanjusangen-do, Kiyomizu and the lanes of Higashiyama. The spa, with its baths and saunas, is one of the best in Kyoto. Booked through FF Global Group.' },
-      { time:'Evening', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
-        title:'The Sodoh Higashiyama', sub:'Dinner · Higashiyama, below the Yasaka Pagoda',
-        facts:['3 covers','Higashiyama','Garden setting'],
-        q:'THE SODOH HIGASHIYAMA KYOTO', addr:'366 Yasaka Kamimachi, Higashiyama-ku, Kyoto 605-0827',
-        notes:'Your first dinner in Kyoto, a few minutes from Six Senses: the 1929 house and atelier of the painter Takeuchi Seihō, set in a garden at the foot of the Yasaka Pagoda. The house is the reason to come, with its old rooms and the lit garden after dark, and the kitchen matches it with seasonal Kyoto produce and very good wagyu. An easy, beautiful first evening after the journey.' }
+      { time:'After', type:'activity', badge:'Optional', status:'suggested',
+        title:'Girls: Buly Kyoto · Papa: relax', sub:'Kyoto BAL, ground floor · 15 min by car each way',
+        q:'Buly Kyoto BAL', addr:'Kyoto BAL 1F, 251 Yamazakicho, Nakagyo-ku, Kyoto 604-8032',
+        notes:'Officine Universelle Buly, the Paris apothecary of perfumes, balms and combs, with a calligrapher in the shop who hand-letters your purchases. Back at the hotel before the dinner pickup. Papa: perhaps a quiet hour at the hotel and the spa.' },
+      { time:'18:50', type:'transport', badge:'Confirmed', status:'confirmed',
+        title:'Hotel pickup for dinner', sub:'10 min by car',
+        notes:'Your driver collects you at Six Senses.' },
+      { time:'19:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'KURO KYOTO', sub:'À la carte dinner · at The Sodoh, Higashiyama',
+        facts:['À la carte','19:00','The Sodoh'],
+        q:'KURO KYOTO', addr:'The Sodoh Higashiyama, 366 Yasaka Kamimachi, Higashiyama-ku, Kyoto 605-0827',
+        notes:'Your first dinner in Kyoto, in the 1929 house and atelier of the painter Takeuchi Seihō, set in a garden below the Yasaka Pagoda, with lanterns lining the path from the gate. KURO is a refined, relaxed Japanese kitchen rather than a hushed counter: order à la carte and share. Ask for the temaki, the grilled sesame tofu, the crab cream croquette and the clay-pot rice. Good sake and cocktails too.' },
+      { time:'After', type:'activity', badge:'Optional', status:'suggested',
+        title:'A stroll, or Fushimi Inari at night', sub:'20 min by car from the restaurant',
+        q:'Fushimi Inari Taisha', addr:'68 Fukakusa Yabunouchicho, Fushimi-ku, Kyoto 612-0882',
+        notes:'Either a slow walk through the lanes around the Yasaka Pagoda, or the vermilion torii of Fushimi Inari, lit and almost empty at night. Warm shoes; the paths are uneven.' }
     ] },
 
   /* ── DAY 8 · Thu 24 Dec · Christmas Eve ── */
@@ -1049,6 +1062,11 @@ var PLACE_IDS = {
   'Toyosu Fisheries Intermediate Wholesale Market':'ChIJlVzTQeCJGGARBJBnw8Oku6M',
   'Toritoh Toyosu':'ChIJx_PB2fuJGGARrvmS_tnN9Wc',
   'THE SODOH HIGASHIYAMA KYOTO':'ChIJdeIDXMUIAWARR5_dz5gha20',
+  'KURO KYOTO':'ChIJr-spH9oJAWAR6fMY21hVs8g',
+  'A.PRESSE KYOTO':'ChIJlYD6BAAJAWARC8uRNkAz7Cg',
+  'KAPITAL Kyoto':'ChIJGfu_zoMJAWARsfYiEh-F2PA',
+  'Buly Kyoto BAL':'ChIJWSJyDFQJAWARO0rVLIHQyig',
+  'Mishima Station':'ChIJx-WU34SaGWARnwBTFWSgWUM',
   'Hakone Shrine':'ChIJtcIqzYuYGWARmuDHR2ij5Ko',
   'Lake Ashi':'ChIJoT-oK-mYGWARy-ItUPA6ekk',
   'The Hakone Open-Air Museum':'ChIJMfOWowSiGWARX2wK6ac5jlg',
@@ -1112,6 +1130,8 @@ var JA_DIR = {
   'Meiji Jingu':{ name:'明治神宮', en:'Meiji Jingu', addr:'〒151-8557 東京都渋谷区代々木神園町1-1', tel:'' },
   'Aman Tokyo':{ name:'アマン東京', en:'Aman Tokyo', addr:'〒100-0004 東京都千代田区大手町1-5-6 大手町タワー', tel:'+81352243333' },
   'Bvlgari Hotel Tokyo':{ name:'ブルガリ ホテル 東京', en:'Bulgari Hotel Tokyo', addr:'〒104-0028 東京都中央区八重洲2-2-1 東京ミッドタウン八重洲', tel:'+81362623333' },
+  'KURO KYOTO':{ name:'KURO KYOTO（ザ ソウドウ 東山 京都 内）', en:'KURO KYOTO', addr:'〒605-0827 京都府京都市東山区八坂上町366', tel:'+81755413331' },
+  'Buly Kyoto BAL':{ name:'オフィシーヌ・ユニヴェルセル・ビュリー 京都', en:'Buly Kyoto', addr:'〒604-8032 京都府京都市中京区山崎町251 京都BAL 1F', tel:'+81752863584' },
   'Six Senses Kyoto':{ name:'シックスセンシズ 京都', en:'Six Senses Kyoto', addr:'〒605-0932 京都府京都市東山区妙法院前側町431', tel:'+81755310700' },
   'ESPACIO HAKONE GEIHINNKAN Rin-Po-Ki-Ryu':{ name:'ESPACIO 箱根迎賓館 麟鳳亀龍', en:'Espacio Hakone', addr:'〒250-0404 神奈川県足柄下郡箱根町宮ノ下72', tel:'+81460879200' },
   'Haneda Airport Terminal 3':{ name:'羽田空港 第3ターミナル', en:'Haneda Airport Terminal 3', addr:'〒144-0041 東京都大田区羽田空港2丁目', tel:'' },
