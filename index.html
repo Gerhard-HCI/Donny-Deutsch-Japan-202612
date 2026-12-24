@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v26</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v27</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v26',
+  version: 'v27',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -915,8 +915,8 @@ var DAYS = [
 
   /* ── DAY 8 · Thu 24 Dec · Christmas Eve ── */
   { date:'2026-12-24', dayNum:8, weekday:'Thursday, 24 December', cities:['Kyoto'], hotel:'sixsenses', people:['iko'], occasion:'Christmas Eve', feature:true,
-    headline:'Shoguns, a sword master and a potter',
-    notes:'The shogun’s palace and its garden, a private lesson with a sword master, a hands-on hour with a potter in Kiyomizu, and an obanzai dinner in Gion for Christmas Eve.',
+    headline:'Shoguns, a sword master, a potter and a geisha evening',
+    notes:'The shogun’s palace and its garden, a private lesson with a sword master, a hands-on hour with a potter in Kiyomizu, an obanzai dinner in Gion for Christmas Eve, and a private geisha evening after dinner.',
     stops:[
       { time:'09:30', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Nijo Castle · Ninomaru Palace & Garden', sub:'From your list',
@@ -934,7 +934,11 @@ var DAYS = [
         notes:'The lanes below Kiyomizu-dera have fired Kyoto’s Kiyomizu-yaki for four centuries. Shape a piece of your own with a potter, about 20 minutes on foot from Six Senses; it is finished, fired and shipped to you. The potter’s fee is invoiced separately. Back at Six Senses around 17:45 to dress for dinner.' },
       { time:'Evening', type:'restaurant', badge:'Confirmed', status:'confirmed',
         title:'Obanzai dinner in Gion', sub:'Christmas Eve · Kyoto home cooking · 3 covers',
-        notes:'Christmas Eve the Kyoto way: obanzai, the city’s home cooking, a spread of small seasonal dishes of simmered vegetables, tofu, yuba and fish, built on dashi and made the way Kyoto families have cooked for generations. Gentle, warm and very Kyoto, in the lanes of Gion.' }
+        notes:'Christmas Eve the Kyoto way: obanzai, the city’s home cooking, a spread of small seasonal dishes of simmered vegetables, tofu, yuba and fish, built on dashi and made the way Kyoto families have cooked for generations. Gentle, warm and very Kyoto, in the lanes of Gion.' },
+      { time:'Before 21:00', type:'activity', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'A private geisha evening', sub:'After dinner · Gion · with Iko-san',
+        facts:['Private','Gion','After dinner'],
+        notes:'After dinner, Iko-san takes you to the meeting point before 21:00, and a member of the restaurant staff walks you on to the geisha house. A rare, private evening in Gion: conversation, music and dance, and the games that geiko and maiko play with their guests.' }
     ] },
 
   /* ── DAY 9 · Fri 25 Dec · Christmas Day ── */
@@ -1259,7 +1263,6 @@ var WISHLIST = {
     ['Private driver & guide','Every day']
   ],
   planning:[
-    ['A private geisha evening','Iko-san is arranging it with the geisha house']
   ],
   optional:[
     ['A private visit to a Nishijin silk weaver','Kyoto, in place of Nijo Castle on Day 8'],
