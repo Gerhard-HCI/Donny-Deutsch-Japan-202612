@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v25</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v26</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v25',
+  version: 'v26',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -582,8 +582,8 @@ var CONFIG = {
         'When a free hour opens up, she will know the café or the boutique around the corner. In Hakone she travels with you too, while leaving you time for the spa and the onsen.'
       ],
       tags:['Ex-Emirates First Class','Ryokan omotenashi','Japanese & English','Tokyo · Hakone · Kyoto'] },
-    joni: { display:'Joni Waka', fullName:'Joni Waka', chip:'🎨 Joni Waka · Art days', role:'Your guide to the art world · 20 & 26 December', icon:'🎨', tel:null,
-      intro:'Joni Waka shapes your two art days himself: a private artist’s studio on Sunday 20 December, and Mariko Mori’s retrospective on Saturday 26 December.',
+    joni: { display:'Joni Waka', fullName:'Joni Waka', chip:'🎨 Joni Waka · Art days', role:'Your guide to the art world · 20 December', icon:'🎨', tel:null,
+      intro:'Joni Waka shapes your art day himself: a private artist’s studio on Sunday 20 December.',
       bio:[
         'Joni Waka is one of Tokyo’s most distinctive cultural figures: an art-world insider, curator and storyteller. As director of the Tokyo Art & Culture Foundation, he bridges Japan’s contemporary creative scene with international collectors and museums, and has worked with the Guggenheim, MoMA, Tate and LACMA.',
         'His value lies in the people he can introduce: artists, architects, designers and master craftsmen, and studios and private collections rarely open to visitors. For a collector of Warhol, Basquiat and Haring, he has chosen the studio visit around your collection.'
@@ -973,10 +973,10 @@ var DAYS = [
         alert:GRILL }
     ] },
 
-  /* ── DAY 10 · Sat 26 Dec · Fushimi Inari, Mariko Mori, sushi ── */
-  { date:'2026-12-26', dayNum:10, weekday:'Saturday, 26 December', cities:['Kyoto','Tokyo'], hotel:'bulgari', people:['iko','joni'], occasion:'Art day', feature:true,
-    headline:'Fushimi Inari, Mariko Mori and sushi',
-    notes:'Your last full day: Fushimi Inari in the early morning, the train to Tokyo, Mariko Mori’s retrospective with Joni Waka, and sushi in Ginza. Your luggage is forwarded to Bulgari. Iko-san’s last day with you.',
+  /* ── DAY 10 · Sat 26 Dec · Fushimi Inari, Tokyo, sushi ── */
+  { date:'2026-12-26', dayNum:10, weekday:'Saturday, 26 December', cities:['Kyoto','Tokyo'], hotel:'bulgari', people:['iko'], occasion:null, feature:true,
+    headline:'Fushimi Inari, back to Tokyo and sushi',
+    notes:'Your last full day: Fushimi Inari in the early morning, the train to Tokyo, an afternoon at your own pace, and sushi in Ginza. Your luggage is forwarded to Bulgari. Iko-san’s last day with you.',
     stops:[
       { time:'08:00', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Fushimi Inari Taisha', sub:'About an hour, before the crowds',
@@ -990,11 +990,6 @@ var DAYS = [
         title:'Bulgari Hotel Tokyo & lunch', sub:'Tokyo Midtown Yaesu · beside Tokyo Station',
         q:'Bvlgari Hotel Tokyo', addr:HOTELS.bulgari.addr,
         notes:'Your last night, on the top floors of Tokyo Midtown Yaesu, with the lobby on the 40th floor. Lunch at the hotel or nearby, as you like. Booked through FF Global Group.' },
-      { time:'14:00', type:'activity', badge:'Suggestion', status:'suggested', featured:true,
-        title:'Mariko Mori · All That Shines', sub:'Mori Art Museum, 53F · with Joni Waka',
-        facts:['Retrospective','With Joni Waka','Then a gallery or studio'],
-        q:'Mori Art Museum', addr:'Roppongi Hills Mori Tower 53F, 6-10-1 Roppongi, Minato-ku, Tokyo 106-6150',
-        notes:'The Mori Art Museum’s major retrospective, her first in Japan in more than twenty years: some forty works across three decades, from the early photographs in which she cast herself as a cyber-pop heroine to the luminous later installations, with Tokyo below from the 53rd floor. Then one gallery or studio of Joni’s choosing.' },
       { time:'17:30', type:'activity', badge:'Optional', status:'suggested',
         title:'Ginza · vintage watches', sub:'If time allows',
         notes:'Tokyo is the world’s great city for vintage watches, and Ginza’s specialist dealers have vintage Rolex and more in remarkable condition. Purchases are paid in store.' },
@@ -1257,7 +1252,7 @@ var WISHLIST = {
     ['Kaikado · Kohchosai Kosuga','Day 9'],
     ['Higashiyama · Ninenzaka & Sannenzaka','Day 9'],
     ['Fushimi Inari','Day 10'],
-    ['Mariko Mori','Day 10'],
+    ['Mariko Mori','Mori Art Museum · Day 2'],
     ['Kappabashi','Not yet placed'],
     ['SyuRo · Kakimori','Day 11'],
     ['Ginza · Itoya · tsuboyaki-imo','Day 11'],
@@ -1567,7 +1562,7 @@ function routeSummary(){
 function renderItinerary(){
   var today=isoToday();
   var nights=DAYS.filter(function(d){return !!d.hotel;}).length;
-  var chips=['👥 '+CONFIG.guests.join(' · '),'🧭 With Iko-san every day','🎨 Two art days with Joni Waka','🎄 Christmas in Kyoto'];
+  var chips=['👥 '+CONFIG.guests.join(' · '),'🧭 With Iko-san every day','🎨 An art day with Joni Waka','🎄 Christmas in Kyoto'];
   var h='<div class="trip-banner">'
     +'<div class="trip-banner-kana">A Private Journey · Happy Camper</div>'
     +'<h2>'+esc(CONFIG.tripTitle)+'</h2>'
