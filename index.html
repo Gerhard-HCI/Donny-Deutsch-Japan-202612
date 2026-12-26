@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v28</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v29</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v28',
+  version: 'v29',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -980,7 +980,7 @@ var DAYS = [
   /* ── DAY 10 · Sat 26 Dec · Fushimi Inari, Tokyo, sushi ── */
   { date:'2026-12-26', dayNum:10, weekday:'Saturday, 26 December', cities:['Kyoto','Tokyo'], hotel:'bulgari', people:['iko'], occasion:null, feature:true,
     headline:'Back to Tokyo, then an easy afternoon',
-    notes:'A relaxed morning, the bullet train back to Tokyo and a short walk to Bulgari. After check-in the car and Iko-san are on standby, and we play the afternoon by ear. Dinner at Ushigoro, awaiting confirmation. Iko-san’s last day with you.',
+    notes:'A relaxed morning, the bullet train back to Tokyo and a short walk to Bulgari. After check-in the car and Iko-san are on standby, and we play the afternoon by ear. Dinner at Matsunozushi in Omori-kaigan, a friend’s recommendation. Iko-san’s last day with you.',
     stops:[
       { time:'11:30', type:'hotel', badge:'Confirmed', status:'confirmed',
         title:'Check out of Six Senses', sub:'Higashiyama, Kyoto',
@@ -1005,9 +1005,12 @@ var DAYS = [
       { time:'Afternoon', type:'activity', badge:'At leisure', status:'pending',
         title:'Play it by ear', sub:'Car and Iko-san on standby',
         notes:'Rest at the hotel, or head out with Iko-san and the car if you feel like it: Ginza and its vintage watch dealers are a few minutes away.' },
-      { time:'Evening', type:'restaurant', badge:'Requested', status:'requested', featured:true,
-        title:'Ushigoro', sub:'Dinner · wagyu yakiniku · awaiting confirmation',
-        notes:'Your last dinner in Japan: Ushigoro is Tokyo’s benchmark for wagyu yakiniku, with only top-grade A5 beef, each cut grilled for you at the table by your own server, from the tongue to the marbled sirloin. Elegant, smoke-free and celebratory. We confirm the time and the details as soon as the restaurant replies.' }
+      { time:'Evening', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'Matsunozushi, Omori-kaigan', sub:'Dinner · Edomae sushi omakase · Shinagawa',
+        facts:['Sushi omakase','3 covers','A friend’s recommendation'],
+        q:'Omorikaigan Matsunozushi', addr:'3-31-14 Minami-Oi, Shinagawa-ku, Tokyo 140-0013',
+        notes:'Your last dinner in Japan, on a friend’s recommendation: a long-established family sushi house in Omori-kaigan, south of the centre and about 25 minutes by car from Bulgari. A traditional Edomae omakase of very fresh fish, served with real warmth by the chef and his team, and a small garden to step into between courses. A lovely, personal way to end the trip.',
+        alert:FRAGRANCE }
     ] },
 
   /* ── DAY 11 · Sun 27 Dec · Departure ── */
@@ -1073,6 +1076,7 @@ var PLACE_IDS = {
   'KAPITAL Kyoto':'ChIJGfu_zoMJAWARsfYiEh-F2PA',
   'Buly Kyoto BAL':'ChIJWSJyDFQJAWARO0rVLIHQyig',
   'Mishima Station':'ChIJx-WU34SaGWARnwBTFWSgWUM',
+  'Omorikaigan Matsunozushi':'ChIJ2QZbV8xhGGARzidHR_gLMqg',
   'Hakone Shrine':'ChIJtcIqzYuYGWARmuDHR2ij5Ko',
   'Lake Ashi':'ChIJoT-oK-mYGWARy-ItUPA6ekk',
   'The Hakone Open-Air Museum':'ChIJMfOWowSiGWARX2wK6ac5jlg',
@@ -1136,6 +1140,7 @@ var JA_DIR = {
   'Meiji Jingu':{ name:'明治神宮', en:'Meiji Jingu', addr:'〒151-8557 東京都渋谷区代々木神園町1-1', tel:'' },
   'Aman Tokyo':{ name:'アマン東京', en:'Aman Tokyo', addr:'〒100-0004 東京都千代田区大手町1-5-6 大手町タワー', tel:'+81352243333' },
   'Bvlgari Hotel Tokyo':{ name:'ブルガリ ホテル 東京', en:'Bulgari Hotel Tokyo', addr:'〒104-0028 東京都中央区八重洲2-2-1 東京ミッドタウン八重洲', tel:'+81362623333' },
+  'Omorikaigan Matsunozushi':{ name:'大森海岸 松乃鮨', en:'Matsunozushi, Omori-kaigan', addr:'〒140-0013 東京都品川区南大井3-31-14', tel:'+81337615622' },
   'KURO KYOTO':{ name:'KURO KYOTO（ザ ソウドウ 東山 京都 内）', en:'KURO KYOTO', addr:'〒605-0827 京都府京都市東山区八坂上町366', tel:'+81755413331' },
   'Buly Kyoto BAL':{ name:'オフィシーヌ・ユニヴェルセル・ビュリー 京都', en:'Buly Kyoto', addr:'〒604-8032 京都府京都市中京区山崎町251 京都BAL 1F', tel:'+81752863584' },
   'Six Senses Kyoto':{ name:'シックスセンシズ 京都', en:'Six Senses Kyoto', addr:'〒605-0932 京都府京都市東山区妙法院前側町431', tel:'+81755310700' },
