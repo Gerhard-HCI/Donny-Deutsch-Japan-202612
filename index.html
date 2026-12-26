@@ -461,7 +461,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v27</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v28</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -559,7 +559,7 @@
    Dining follows the Confirmation tab (12-reservation table programme).
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v27',
+  version: 'v28',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo, Hakone & Kyoto',
   client: 'Donny Deutsch',
@@ -979,28 +979,35 @@ var DAYS = [
 
   /* ── DAY 10 · Sat 26 Dec · Fushimi Inari, Tokyo, sushi ── */
   { date:'2026-12-26', dayNum:10, weekday:'Saturday, 26 December', cities:['Kyoto','Tokyo'], hotel:'bulgari', people:['iko'], occasion:null, feature:true,
-    headline:'Fushimi Inari, back to Tokyo and sushi',
-    notes:'Your last full day: Fushimi Inari in the early morning, the train to Tokyo, an afternoon at your own pace, and sushi in Ginza. Your luggage is forwarded to Bulgari. Iko-san’s last day with you.',
+    headline:'Back to Tokyo, then an easy afternoon',
+    notes:'A relaxed morning, the bullet train back to Tokyo and a short walk to Bulgari. After check-in the car and Iko-san are on standby, and we play the afternoon by ear. Dinner at Ushigoro, awaiting confirmation. Iko-san’s last day with you.',
     stops:[
-      { time:'08:00', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Fushimi Inari Taisha', sub:'About an hour, before the crowds',
-        q:'Fushimi Inari Taisha', addr:'68 Fukakusa Yabunouchicho, Fushimi-ku, Kyoto 612-0882',
-        notes:'The vermilion torii tunnels in the quiet of the early morning. Each gate was donated by a business praying for prosperity, with the donor’s name painted on the back: a very Japanese kind of branding. Then on to Kyoto Station.' },
-      { time:'10:30', type:'transport', badge:'Suggestion', status:'suggested',
-        title:'Nozomi to Tokyo', sub:'Green Car · about 2 hours 15 minutes · with Iko-san',
+      { time:'11:30', type:'hotel', badge:'Confirmed', status:'confirmed',
+        title:'Check out of Six Senses', sub:'Higashiyama, Kyoto',
+        q:'Six Senses Kyoto', addr:HOTELS.sixsenses.addr,
+        notes:'Your large luggage is forwarded to Bulgari.' },
+      { time:'11:40', type:'transport', badge:'Confirmed', status:'confirmed',
+        title:'Depart the hotel · 11:40 sharp', sub:'By car to Kyoto Station',
         q:'Kyoto Station', addr:'Higashishiokoji Kamadonocho, Shimogyo-ku, Kyoto 600-8216',
-        notes:'Fuji is on the left heading east: the A seats are at that window. Your Tokyo driver meets you at Tokyo Station.' },
-      { time:'13:00', type:'hotel', badge:'Self-booked', status:'self-booked',
-        title:'Bulgari Hotel Tokyo & lunch', sub:'Tokyo Midtown Yaesu · beside Tokyo Station',
+        notes:'Please be ready on time: the train leaves at 12:13.' },
+      { time:'12:13', type:'transport', badge:'Confirmed', status:'confirmed',
+        title:'Bullet train to Tokyo', sub:'Kyoto → Tokyo · with Iko-san',
+        q:'Kyoto Station', addr:'Higashishiokoji Kamadonocho, Shimogyo-ku, Kyoto 600-8216',
+        notes:'Fuji is on the left heading east, if the sky is clear.' },
+      { time:'14:24', type:'transport', badge:'Confirmed', status:'confirmed',
+        title:'Arrive at Tokyo Station', sub:'Walk to Bulgari with the hotel team',
+        q:'Tokyo Station', addr:'1 Marunouchi, Chiyoda-ku, Tokyo 100-0005',
+        notes:'The Bulgari team meets you and walks you over; the hotel is in Tokyo Midtown Yaesu, right beside the station.' },
+      { time:'Check-in', type:'hotel', badge:'Self-booked', status:'self-booked',
+        title:'Bulgari Hotel Tokyo', sub:'Tokyo Midtown Yaesu · your last night',
         q:'Bvlgari Hotel Tokyo', addr:HOTELS.bulgari.addr,
-        notes:'Your last night, on the top floors of Tokyo Midtown Yaesu, with the lobby on the 40th floor. Lunch at the hotel or nearby, as you like. Booked through FF Global Group.' },
-      { time:'17:30', type:'activity', badge:'Optional', status:'suggested',
-        title:'Ginza · vintage watches', sub:'If time allows',
-        notes:'Tokyo is the world’s great city for vintage watches, and Ginza’s specialist dealers have vintage Rolex and more in remarkable condition. Purchases are paid in store.' },
-      { time:'19:30', type:'restaurant', badge:'Suggestion', status:'suggestion', tbc:true,
-        title:'A sushi omakase', sub:'Sushi omakase · Tokyo · 3 covers',
-        notes:'Our suggestion for your last evening: an Edomae sushi counter. We share the name once it is secured.',
-        alert:FRAGRANCE }
+        notes:'Your last night, on the top floors of Tokyo Midtown Yaesu, with the lobby on the 40th floor. Booked through FF Global Group.' },
+      { time:'Afternoon', type:'activity', badge:'At leisure', status:'pending',
+        title:'Play it by ear', sub:'Car and Iko-san on standby',
+        notes:'Rest at the hotel, or head out with Iko-san and the car if you feel like it: Ginza and its vintage watch dealers are a few minutes away.' },
+      { time:'Evening', type:'restaurant', badge:'Requested', status:'requested', featured:true,
+        title:'Ushigoro', sub:'Dinner · wagyu yakiniku · awaiting confirmation',
+        notes:'Your last dinner in Japan: Ushigoro is Tokyo’s benchmark for wagyu yakiniku, with only top-grade A5 beef, each cut grilled for you at the table by your own server, from the tongue to the marbled sirloin. Elegant, smoke-free and celebratory. We confirm the time and the details as soon as the restaurant replies.' }
     ] },
 
   /* ── DAY 11 · Sun 27 Dec · Departure ── */
